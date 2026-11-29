@@ -339,7 +339,7 @@ body{background:inherit;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.card,.article,.feature-link{transition:none}}
 
 /* V10: preserve tablet layout contract and explicit contrast on graphite surfaces. */
-@media(min-width:761px) and (max-width:1199px){
+@media(min-width:761px){
  .home-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home-highlights>.panel:first-child,.home-highlights>.panel:last-child{grid-column:auto}
 }
