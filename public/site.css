@@ -350,3 +350,32 @@ html:not([data-theme=dark]) .hero .hero-feature :is(.feature-top,.feature-dots,.
 .hero .feature-link:nth-of-type(3) .feature-icon{color:#08634e}
 html:not([data-theme=dark]) .home-highlights>.panel:first-child :is(h2,p,.section-kicker){color:#fff}
 .home-highlights>.panel:first-child .primary{background:#174fc0;color:#fff;border:1px solid #91baff}
+
+/* V10.1 — cohesive mobile-first graphite interface, explicit Safari text paint. */
+html[data-theme] .hero h1 .gradient-text,html .hero h1 .gradient-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#a9cbff;color:#a9cbff}
+html[data-theme] .brand span:not(.brand-mark),html .brand span:not(.brand-mark){color:var(--accent)}
+html[data-theme] .hero .eyebrow,html .hero .eyebrow{color:#c6d6ef;letter-spacing:.09em}
+html[data-theme] .hero .searchbar,html .hero .searchbar{background:#fff;border:1px solid #dce5f2;box-shadow:none;padding:5px;border-radius:14px;display:flex;flex-direction:row;align-items:center}
+html[data-theme] .hero .searchbar input,html .hero .searchbar input{background:#fff;color:#17243a;min-width:0;width:0;flex:1;padding:12px;font-size:16px}
+html[data-theme] .hero .searchbar input::placeholder,html .hero .searchbar input::placeholder{color:#52647c}
+.hero .searchbar button{flex:none;padding:10px 14px;font-size:16px;min-height:44px;border-radius:10px}
+html[data-theme] .hero .hero-feature{background:#18283e;border-color:#536985}
+html[data-theme] .hero .feature-link{background:#223750;color:#f4f7ff;border-color:#526987}
+html[data-theme] .hero .feature-link strong{color:#f4f7ff}
+html[data-theme] .hero .feature-link small{color:#d5e2f5}
+html[data-theme] .hero .feature-heading{color:#f4f7ff}
+@media(max-width:760px){
+ .hero{padding-block:26px 30px}
+ .hero-layout{gap:20px}
+ .hero h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}
+ .hero .eyebrow{font-size:11px}
+ .hero .hero-content>p{font-size:16px;line-height:1.5;margin:12px 0}
+ .hero .searchbar{margin-top:18px}
+ .hero .search-info{font-size:12px;line-height:1.4;margin-top:10px}
+ .hero .hero-chips{margin-top:14px;gap:6px}
+ .hero .hero-chips a{font-size:12px;padding:8px 10px}
+ .hero .hero-feature{padding:16px;border-radius:16px}
+ .hero .feature-heading{margin:12px 0;font-size:20px}
+ .mobile-bottom-nav a[href="/ai/"] svg{color:#a9cbff}
+ .mobile-bottom-nav{background:#111c2c;border-top-color:#43556e}
+}
