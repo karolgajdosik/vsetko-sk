@@ -294,3 +294,59 @@ html[data-theme=dark] :where(a,button,input,select,textarea,summary):focus-visib
   html[data-theme=dark] .top nav a[aria-current=page],
   html[data-theme=dark] .nav-more[open] summary {background:#494674;color:#fff}
 }
+
+/* V10 Graphite — shared visual foundation; preserve functional layouts. */
+html:not([data-theme=dark]){--ink:#17243a;--accent:#1755c5;--line:#dce4ef;--surface:#fff;--muted:#52647c;background:#f3f6fb}
+html[data-theme=dark]{--ink:#edf3ff;--accent:#91baff;--line:#34435b;--surface:#182335;--muted:#b7c6db;background:#101827}
+body{background:inherit;color:var(--ink)}
+.top,.footer{background:var(--surface);border-color:var(--line)}
+.brand,.card h3,.article h3{color:var(--ink)}
+.brand span:not(.brand-mark),.section-kicker,.section-link{color:var(--accent)}
+.top nav a{color:var(--ink)}
+.top nav a:hover,.top nav a[aria-current=page]{background:var(--line);color:var(--ink)}
+.card,.article,.panel,.smart-guide-link,.live-data-card{background:var(--surface);border-color:var(--line);border-radius:20px;box-shadow:none}
+.card:hover,.article:hover{border-color:var(--accent)}
+.primary,.searchbar button{background:#174fc0;color:#fff;box-shadow:none}
+.primary:hover,.searchbar button:hover{background:#103b96;color:#fff}
+.hero{background:radial-gradient(ellipse at 85% 15%,#203f79 0,transparent 55%),linear-gradient(125deg,#101827,#17243b);color:#f4f7ff;padding-block:clamp(40px,7vw,100px)}
+.hero:before{display:none}
+.hero-layout{gap:clamp(24px,5vw,70px)}
+.hero h1{color:#f4f7ff;font-size:clamp(2.2rem,5.5vw,4.6rem);letter-spacing:-.045em;line-height:1.08}
+.hero .gradient-text{background:none;color:#91baff}
+.hero p,.hero .search-info,.hero .eyebrow{color:#c6d6ef}
+.hero .searchbar{background:#fff;border-color:#b9c9e2;box-shadow:0 12px 40px #0003}
+.hero .searchbar input{background:#fff;color:#17243a}
+.hero .hero-chips a{background:#233550;border-color:#526987;color:#f0f5ff}
+.hero .hero-chips span{color:#a7c7ff}
+.hero .hero-feature{background:#1b2a42;border:1px solid #536985;transform:none;box-shadow:0 24px 70px #0003;color:#f4f7ff}
+.hero .hero-art,.home-highlights .highlight-art,.section-photo{display:none}
+.hero .feature-top,.hero .feature-bottom,.hero .feature-dots,.hero .feature-link small{color:#c6d6ef}
+.hero .feature-link{background:#233550;border-color:#526987;color:#f4f7ff}
+.hero .feature-link>span:last-child{color:#a7c7ff}
+.home-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-highlights .panel{margin:0;min-width:0;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start}
+.home-highlights .panel:first-child{grid-column:span 2;background:linear-gradient(125deg,#172a49,#244b85);color:#fff;border-color:#385b8e}
+.home-highlights .panel:first-child :is(p,.section-kicker,h2){color:#f0f5ff}
+.home-highlights .panel:last-child{grid-column:span 2}
+.home-highlights .panel .primary{margin-top:auto}
+.home-highlights .panel h2{overflow-wrap:anywhere}
+.home-highlights .panel .hero-chips{margin-top:auto}
+.home-quick .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.home-quick .emoji{background:var(--line);border-radius:12px}
+.calculator-panel .result{border:1px solid var(--line);border-radius:18px}
+@media(max-width:900px){.home-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.home-highlights .panel:last-child{grid-column:span 1}}
+@media(max-width:760px){.hero-layout,.home-highlights{grid-template-columns:minmax(0,1fr)}.home-highlights .panel:first-child,.home-highlights .panel:last-child{grid-column:auto}.hero h1{letter-spacing:-.035em}.hero .hero-feature{padding:18px}.hero .searchbar button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.card,.article,.feature-link{transition:none}}
+
+/* V10: preserve tablet layout contract and explicit contrast on graphite surfaces. */
+@media(min-width:761px){
+ .home-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-highlights>.panel:first-child,.home-highlights>.panel:last-child{grid-column:auto}
+}
+.hero .hero-feature .hero-art,.home-highlights>.panel .highlight-art{display:none}
+html:not([data-theme=dark]) .hero .hero-feature :is(.feature-top,.feature-dots,.feature-bottom,.feature-link small){color:#e0eaff}
+.hero .hero-chips a:hover,.hero .hero-chips a:focus-visible{background:#344e75;color:#fff}
+.hero .feature-link:nth-of-type(2) .feature-icon{color:#14577e}
+.hero .feature-link:nth-of-type(3) .feature-icon{color:#08634e}
+html:not([data-theme=dark]) .home-highlights>.panel:first-child :is(h2,p,.section-kicker){color:#fff}
+.home-highlights>.panel:first-child .primary{background:#174fc0;color:#fff;border:1px solid #91baff}
