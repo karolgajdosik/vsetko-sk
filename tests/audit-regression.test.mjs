@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import { isActiveNav } from '../src/lib/navigation.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('AI search splits on whitespace and removes Slovak accents',()=>{
  const source=read('src/pages/ai.astro');
@@ -35,22 +36,23 @@ test('suite uses local ISO dates instead of locale-specific date strings',()=>{
  assert.match(source,/function localDateISO\(/);
  assert.doesNotMatch(source,/toLocaleDateString\('en-CA'\)/);
 });
-test('header contains a more-menu and versioned CSS asset',()=>{
- const source=read('src/layouts/Base.astro');
- assert.match(source,/class="nav-more"/);
+test('header contains discovery and tools menus and versioned CSS assets',()=>{
+ const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
+ assert.equal((source.match(/class="orbit-dropdown"/g) || []).length, 2);
+ assert.match(source,/design-v10\.css\?v=10\.2\.1/);
  assert.match(source,/site\.css\?v=4\.\d+\.\d+/);
 });
 
-test('all key portal sections use contextual photographic headers',()=>{
+test('all pages inherit the shared V10 design rather than hidden photographic headers',()=>{
  const source=read('src/layouts/Base.astro');
- for(const section of ['financie','kalkulacky','auto','urady','navody','sprievodca','sluzby','nastroje','data','ai']){
-  assert.ok(source.includes(section+':['),section+' should have an image');
- }
- assert.match(source,/class="section-photo"/);
+ assert.match(source, /<SiteHeader \/>/);
+ assert.match(source, /data-design="v10\.2"/);
+ assert.match(source, /<link rel="stylesheet" href="\/design-v10\.css/);
+ assert.doesNotMatch(source, /images\.unsplash\.com/);
 });
 
 test('mobile navigation provides five direct functional section links',()=>{
- const source=read('src/layouts/Base.astro');
+ const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.match(source,/class="mobile-bottom-nav"/);
  assert.match(source,/class="mobile-quick-actions"/);
  for(const href of ['/sluzby/','/kalkulacky/','/ai/','/navody/','/moje-centrum/'])assert.ok(source.includes('href="'+href+'"'));
@@ -60,7 +62,7 @@ test('mobile navigation provides five direct functional section links',()=>{
 });
 
 test('mobile accessibility controls and guide index are functional',()=>{
- const source=read('src/layouts/Base.astro');
+ const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.match(source,/id="mobile-theme-toggle"/);
  assert.match(source,/id="mobile-font-up"/);
  assert.match(source,/getElementById\('mobile-theme-toggle'\)/);
@@ -76,7 +78,7 @@ test('sitemap includes all main navigable section indexes and key comparison too
 });
 
 test('page titles use current brand and theme toggle exposes accessible state',()=>{
- const base=read('src/layouts/Base.astro');
+ const base=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.match(base,/title === 'VŠETKO24.sk'/);
  assert.match(base,/id="mobile-theme-toggle" aria-pressed="false"/);
  assert.match(base,/noindex,follow/);
@@ -137,9 +139,12 @@ test('mobile search has accessible results and touch-friendly controls',()=>{
 });
 
 test('navigation highlights parent sections on nested routes without marking homepage',()=>{
- const source=read('src/layouts/Base.astro');
- assert.match(source,/const activeNav=\(href\)=>href==='\/'\?path==='\/':path===href\|\|path\.startsWith\(href\)/);
- assert.match(source,/aria-current=\{activeNav\(href\)\?'page':undefined\}/);
+ assert.equal(isActiveNav('/financie/porovnanie-hypotek/', '/financie/'), true);
+ assert.equal(isActiveNav('/financie/porovnanie-hypotek/', '/'), false);
+ assert.equal(isActiveNav('/', '/'), true);
+ assert.equal(isActiveNav('/auto/', '/financie/'), false);
+ assert.equal(isActiveNav('/domacnost/', '/domacnost/'), true);
+ assert.match(read('src/components/SiteHeader.astro'), /aria-current=\{active\(href\)/);
 });
 
 test('finance hub exposes verified task-first links to published calculators',()=>{

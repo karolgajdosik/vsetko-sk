@@ -1,0 +1,14 @@
+---
+const {name, class: className = ''} = Astro.props;
+const paths = {
+ search: 'M21 21l-5-5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0',
+ arrow: 'M4 12h16m-7-7 7 7-7 7',
+ home: 'M3 10 12 2l9 8v12H3Z',
+ document: 'M14 2H5v20h14V7ZM14 2v6h5M8 12h8M8 16h8',
+ calendar: 'M4 5h16v16H4ZM8 2v6m8-6v6M4 10h16',
+ coins: 'M21 5c0 2-4 3-9 3S3 7 3 5s4-3 9-3 9 1 9 3ZM3 5v14c0 2 4 3 9 3s9-1 9-3V5M3 10c0 2 4 3 9 3s9-1 9-3M3 15c0 2 4 3 9 3s9-1 9-3',
+ car: 'M3 11 5 4h14l2 7M3 11h18v8H3ZM6 19v3m12-3v3M6 15h2m8 0h2',
+ office: 'M2 8 12 2l10 6ZM4 10v9m5-9v9m6-9v9m5-9v9M2 22h20M3 19h18',
+};
+---
+<svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] || paths.arrow}/></svg>

@@ -1,3 +1,4 @@
+import { checkV10Design } from './v10-design.mjs';
 import { checkOfflineNavigation } from './v4-pwa-acceptance.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
@@ -237,6 +238,7 @@ try {
   assert.ok(await page.getByText('Hlásenie uvidia ľudia s prístupom do repozitára.',{exact:false}).isVisible(),'Private repository feedback visibility warning must be visible');
   await page.close();
  }
+ await checkV10Design(browser, base);
  await checkV4Tools(browser, base);
  await checkV3Acceptance(browser, base);
  await checkKeyboardAudit(browser, base);
