@@ -14,10 +14,10 @@ try {
   await page.locator('.hero-art').evaluate(img=>img.decode());
   const info=await page.evaluate(()=>{
    const nav=document.querySelector('#site-nav'),header=document.querySelector('.top'),tiles=document.querySelector('.home-highlights');
-   const links=[...nav.querySelectorAll(':scope > a')];
+   const links=[...nav.querySelectorAll(':scope > a, :scope > details')];
    const rects=links.map(el=>el.getBoundingClientRect());
    return {scroll:document.documentElement.scrollWidth,viewport:innerWidth,headerHeight:header.getBoundingClientRect().height,
-    navVisible:getComputedStyle(nav).display!=='none',rows:new Set(rects.map(r=>Math.round(r.top))).size,
+    navVisible:getComputedStyle(nav).display!=='none',rows:new Set(rects.map(r=>Math.round(r.top+r.height/2))).size,
     tilesColumns:tiles?getComputedStyle(tiles).gridTemplateColumns.split(' ').length:0};
   });
   assert.ok(info.scroll<=width+1,`Horizontal overflow at ${width}px: ${JSON.stringify(info)}`);

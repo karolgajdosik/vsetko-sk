@@ -109,6 +109,7 @@ html[data-theme] .orbit-site :is(.primary,.finder-input button,.assistant-floati
 html[data-theme] .orbit-site :is(.primary,.finder-input button,.assistant-floating):hover{background:#1841c9;color:#fff}
 html[data-theme] .orbit-site :is(.tag,.office-tag){background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);border-radius:7px}
 html[data-theme] .orbit-site :is(.section-kicker,.section-link,.budget-output,.result strong){color:var(--accent)}
+html[data-theme] .orbit-site .data-preview .section-kicker{color:#b8d2ff;font-size:.875rem}
 html[data-theme] .orbit-site :is(.notice,.result){background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid var(--line);border-left:3px solid #4275ff;color:var(--ink);border-radius:12px}
 html[data-theme] .orbit-site :is(.result p,.notice p){color:var(--muted)}
 html[data-theme] .orbit-site :is(input,select,textarea){accent-color:#2455ed}
