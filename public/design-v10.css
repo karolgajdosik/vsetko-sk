@@ -1,7 +1,7 @@
 /* Approved V10 concept: shared navigation and design, with a homepage orbital hero. */
 .orbit-home{--orbit-bg:#070c14;--orbit-white:#f7f9ff;--orbit-muted:#c6cedd;--orbit-blue:#2455ff}
 .orbit-home .wrap{max-width:1280px}
-.orbit-site .orbit-header{background:#070c14;color:#f7f9ff;border-bottom:1px solid #253040;box-shadow:none}
+html[data-theme] .orbit-site .orbit-header{background:#070c14;color:#f7f9ff;border-bottom:1px solid #253040;box-shadow:none}
 .orbit-header .topinner{display:flex;min-height:88px;gap:24px;flex-wrap:nowrap}
 .orbit-header .brand{color:#fff;font-size:1.6rem;letter-spacing:-.07em;display:flex;align-items:center;gap:14px;flex-shrink:0}
 .orbit-brand-mark{display:block;position:relative;width:37px;height:36px;flex:none}
@@ -135,3 +135,13 @@ html[data-theme] .orbit-site .home-highlights>.panel:first-child{background:line
 html[data-theme] .orbit-site .home-highlights>.panel:first-child :is(h2,p,.section-kicker){color:#fff}
 @media(max-width:760px){.orbit-site .main{padding-top:28px}.orbit-site .main>h1{font-size:clamp(2rem,8vw,2.8rem)}.orbit-site .footer .footinner{display:grid;gap:20px}.orbit-site .footer .footinner>span{display:block;line-height:1.8}}
 @media print{.orbit-site .orbit-header,.orbit-site .mobile-bottom-nav,.orbit-site .assistant-floating{display:none}.orbit-site{background:#fff;color:#000}}
+
+/* Topic hubs share the same palette as calculators and guides. */
+html[data-theme] .orbit-site .auto-hub{--auto-accent:var(--accent)}
+html[data-theme=light] .orbit-site .offices{--accent:#184bd4}
+html[data-theme=dark] .orbit-site .offices{--accent:#9bb9ff}
+html[data-theme] .orbit-site :is(.auto-card,.auto-filter,.auto-info){background:var(--surface);border-color:var(--line);color:var(--ink);border-radius:16px}
+html[data-theme] .orbit-site :is(.auto-hero,.offices-hero) h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:850;letter-spacing:-.045em;color:var(--ink)}
+html[data-theme] .orbit-site :is(.auto-hub,.offices) .eyebrow{color:var(--accent);font-size:.875rem}
+html[data-theme] .orbit-site :is(.auto-hero-actions,.offices-nav)>a.primary,
+html[data-theme] .orbit-site :is(.auto-pills,.offices-pills) button[aria-pressed=true]{background:#2455ed;border-color:#577df4;color:#fff}
