@@ -10,7 +10,7 @@ export async function checkMobileMenu(browser, origin) {
       const menu = page.locator('#site-nav');
       await menu.waitFor();
       await page.screenshot({ path: 'production-mobile-menu-' + theme + '.png' });
-      await menu.locator('summary').click();
+      await menu.locator('summary').first().click();
       const samples = await menu.locator('a, summary').evaluateAll(nodes => {
         function luminance(rgb) {
           const linear = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
@@ -33,7 +33,7 @@ export async function checkMobileMenu(browser, origin) {
       });
       for (const [label, ratio] of samples) assert.ok(ratio >= 4.5, theme + ' menu ' + label + ': ' + ratio);
       console.log('PASS mobile menu', theme, 'minimum contrast', Math.min(...samples.map(sample => sample[1])).toFixed(2));
-      await menu.locator('summary').click();
+      await menu.locator('summary').first().click();
       await page.keyboard.press('Escape');
     }
     const blocks = await page.locator('.footinner > span').evaluateAll(nodes => nodes.map(node => {

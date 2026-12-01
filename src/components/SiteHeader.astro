@@ -1,0 +1,26 @@
+---
+import { isActiveNav } from '../lib/navigation.mjs';
+const path = Astro.url.pathname;
+const active = (href: string) => isActiveNav(path, href);
+const discover = [['/financie/','Financie'],['/auto/','Auto'],['/urady/','Úrady'],['/sprievodca/','Životné situácie'],['/navody/','Návody'],['/data/','Dáta'],['/novinky/','Nové nástroje'],['/faq/','Časté otázky']];
+const tools = [['/sluzby/','Všetky služby'],['/kalkulacky/','Kalkulačky'],['/hladat/','Hľadať'],['/ai/','VŠETKO AI'],['/moje-centrum/','Moje centrum'],['/kalendar/','Kalendár'],['/dokumenty/','Dokumenty'],['/moje-situacie/','Moje situácie'],['/centrum-uspor/','Centrum úspor'],['/zaloha/','Záloha údajov'],['/rozhodovanie/','Rozhodovanie']];
+---
+<header class="top orbit-header"><div class="wrap topinner">
+  <a class="brand" href="/" aria-label="VŠETKO24.sk – domov"><i class="orbit-brand-mark" aria-hidden="true"></i>VŠETKO24</a>
+  <div class="mobile-quick-actions"><button type="button" id="mobile-theme-toggle" aria-pressed="false" aria-label="Prepnúť tmavý režim">◐</button><button type="button" id="mobile-font-up" aria-label="A+ – Zväčšiť písmo">A+</button></div>
+  <button class="mobile-menu-toggle" type="button" aria-label="Otvoriť navigáciu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Hlavná navigácia">
+    <div class="mobile-core-links" aria-label="Hlavné témy"><a href="/financie/" aria-current={active("/financie/") ? "page" : undefined}>Financie</a><a href="/auto/" aria-current={active("/auto/") ? "page" : undefined}>Auto</a><a href="/urady/" aria-current={active("/urady/") ? "page" : undefined}>Úrady</a></div>
+    <details class="orbit-dropdown"><summary>Objavovať <span aria-hidden="true">⌄</span></summary><div>{discover.map(([href,label])=><a href={href} aria-current={active(href) ? "page" : undefined}>{label}</a>)}</div></details>
+    <details class="orbit-dropdown"><summary>Nástroje <span aria-hidden="true">⌄</span></summary><div>{tools.map(([href,label])=><a href={href} aria-current={active(href) ? "page" : undefined}>{label}</a>)}</div></details>
+    <a href="/domacnost/" aria-current={active("/domacnost/") ? "page" : undefined}>Moja domácnosť</a>
+    <a class="orbit-open-center" href="/moje-centrum/" aria-current={active("/moje-centrum/") ? "page" : undefined}>Otvoriť centrum</a>
+  </nav>
+  <div class="access-tools" role="group" aria-label="Nastavenia zobrazenia"><button type="button" id="theme-toggle" aria-label="Prepnúť tmavý režim" aria-pressed="false">◐</button><button type="button" id="font-down" aria-label="A− – Zmenšiť písmo">A−</button><button type="button" id="font-up" aria-label="A+ – Zväčšiť písmo">A+</button><button type="button" id="font-reset" aria-label="Obnoviť veľkosť písma">↺</button></div>
+</div></header>
+<script>
+const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.orbit-dropdown'));
+menus.forEach(menu => menu.addEventListener('toggle', () => { if (menu.open) menus.filter(other => other !== menu).forEach(other => other.open = false); }));
+document.addEventListener('click', event => menus.forEach(menu => { if (!menu.contains(event.target as Node)) menu.open = false; }));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } }); });
+</script>
