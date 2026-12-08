@@ -3,8 +3,16 @@ import Base from '../../layouts/Base.astro';
 import WorkspaceTransfer from '../../components/WorkspaceTransfer.astro';
 import {photoFor} from '../../lib/editorial-photos.mjs';
 import catalog from '../../data/calculators.json';
+import guides from '../../data/calculator-guides.json';
+import {calculate} from '../../lib/calculations.mjs';
 export function getStaticPaths(){return catalog.map(tool=>({params:{slug:tool.slug},props:{tool}}));}
 const {tool}=Astro.props;
+const guide=(guides as Record<string, any>)[tool.kind];
+const nf=new Intl.NumberFormat('sk-SK',{maximumFractionDigits:2});
+const fieldText=(field:{label:string,value:number})=>{const m=/^(.*?) \((.*)\)$/.exec(field.label);if(m&&(m[2]==='€'||m[2]==='%'))return `${m[1]} ${nf.format(field.value)} ${m[2]}`;return `${field.label}: ${nf.format(field.value)}`;};
+const formatResult=(value:number,unit:string)=>unit==='months'?`${nf.format(value)} mes.`:unit==='percent'?`${nf.format(value)} %`:unit==='kwh'?`${nf.format(value)} kWh`:unit==='km'?`${nf.format(value)} km`:`${nf.format(value)} €`;
+let example='';
+if(guide){const [a,b]=calculate(tool.kind,Object.fromEntries(tool.fields.map((f:any)=>[f.id,f.value])));const [l1,l2]=guide.labels;const units:Record<string,[string,string]>={reserve:['months','eur'],downpayment:['eur','percent'],charging:['eur','kwh'],mileage:['km','km']};const [u1,u2]=units[tool.kind]??['eur','eur'];const lower=(t:string)=>/^[A-ZÁ-Ž]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);if(Number.isFinite(a)&&Number.isFinite(b))example=`Pri predvolených hodnotách (${tool.fields.map(fieldText).join(', ')}) je výsledok: ${lower(l1)} ${formatResult(a,u1)}, ${lower(l2)} ${formatResult(b,u2)}.`;}
 ---
 <Base title={/kalkula/i.test(tool.title) ? tool.title : `${tool.title} – kalkulačka`} description={tool.description} updated="22. 10. 2026">
 <main class="wrap main" id="obsah"><p class="eyebrow"><a href="/kalkulacky/">Kalkulačky</a> / {tool.category}</p><h1>{tool.title}</h1><p class="intro">{tool.description}</p>
@@ -14,6 +22,8 @@ const {tool}=Astro.props;
 <div class="result" aria-live="polite" style="margin-top:24px"><p>Výsledok</p><strong id="primary-result">—</strong><p id="secondary-result">—</p></div>
 <p class="note">Výpočet je orientačný. Porovnanie EV a benzínu zahŕňa iba energiu, nie všetky náklady vlastníctva. Sadzby a ceny sú ilustračné vstupy, nie aktuálne ponuky. Model nezohľadňuje všetky poplatky, dane ani individuálne podmienky. Pri výpočtoch úverov predpokladá nemennú sadzbu.</p></section>
 {["loan","savings","downpayment"].includes(tool.kind) && <WorkspaceTransfer mode={tool.kind} />}
+{guide && <section class="panel calculator-guide" aria-labelledby="calc-how"><h2 id="calc-how">Ako sa výpočet počíta</h2>{guide.how.map((p:string)=><p>{p}</p>)}{example && <><h3>Príklad</h3><p>{example}</p></>}<h3>Praktické tipy</h3><ul>{guide.tips.map((t:string)=><li>{t}</li>)}</ul></section>}
+{guide && <section class="panel calculator-faq" aria-labelledby="calc-faq"><h2 id="calc-faq">Časté otázky</h2>{guide.faq.map((f:any)=><><h3>{f.q}</h3><p>{f.a}</p></>)}<h3>Súvisiace</h3><ul>{guide.related.map((r:any)=><li><a href={r.url}>{r.label}</a></li>)}</ul></section>}
 <p><a href="/kalkulacky/">← Všetky kalkulačky</a></p></main>
 <script>
 import {calculate} from '../../lib/calculations.mjs';
