@@ -5,7 +5,7 @@ const SOURCE_HOSTS = new Set([
   'beta.skgeodesy.sk', 'rpmn.nbs.sk', 'www.zsdis.sk', 'www.mindop.sk',
   'www.slov-lex.sk', 'static.slov-lex.sk', 'www.justice.gov.sk',
   'zsedrive.sk', 'www.mzv.sk', 'pes.minv.sk', 'www.zrsr.sk',
-  'nove.slovensko.sk', 'www.nove.slovensko.sk', 'www.financnasprava.sk',
+  'nove.slovensko.sk', 'www.nove.slovensko.sk', 'www.financnasprava.sk', 'podpora.financnasprava.sk',
   'socpoist.sk', 'www.socpoist.sk', 'www.ives.sk', 'mirri.gov.sk',
   'www.employment.gov.sk', 'www.skgeodesy.sk', 'kataster.vugk.sk',
   'kataster.skgeodesy.sk'

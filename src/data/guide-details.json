@@ -940,5 +940,149 @@
       "Doklad si odložte aj po úspešnom overení platnosti."
     ],
     "outcome": "Máte overenú platnosť správne zadanej známky a uložené potvrdenie o nákupe."
+  },
+  "rocne-zuctovanie-dane": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Potvrdenia o zdaniteľných príjmoch od všetkých zamestnávateľov za rok 2026.",
+      "Údaje o deťoch a manželke alebo manželovi, ak uplatňujete bonus alebo nezdaniteľnú časť.",
+      "Informácia, či ste mali v roku 2026 aj iné zdaniteľné príjmy ako mzdu."
+    ],
+    "detailed": [
+      {
+        "title": "Overte, či máte nárok",
+        "body": "Zúčtovanie vykoná zamestnávateľ, ak ste mali iba príjmy zo zamestnania. Pri iných zdaniteľných príjmoch podávate priznanie sami do 31. 3. 2027.",
+        "where": "Vlastný prehľad príjmov za rok 2026."
+      },
+      {
+        "title": "Zozbierajte potvrdenia",
+        "body": "Od predchádzajúcich zamestnávateľov si vyžiadajte potvrdenie o zdaniteľných príjmoch do 5. 2. 2027. Zamestnávateľ ho má vydať do 10. 2. 2027.",
+        "where": "Mzdová účtáreň predchádzajúceho zamestnávateľa."
+      },
+      {
+        "title": "Podajte žiadosť",
+        "body": "Do 15. 2. 2027 odovzdajte žiadosť o ročné zúčtovanie zamestnávateľovi, u ktorého ste pracovali k 31. 12. 2026, spolu so všetkými potvrdeniami.",
+        "where": "Mzdová účtáreň alebo personálne oddelenie."
+      },
+      {
+        "title": "Skontrolujte výsledok",
+        "body": "Zamestnávateľ zúčtovanie vykoná do 31. 3. 2027 a doklad vám doručí do 30. 4. 2027. Preplatok dostanete pri výplate za apríl 2027.",
+        "where": "Doklad o vykonaní ročného zúčtovania a výplatná páska za apríl."
+      }
+    ],
+    "pitfalls": [
+      "Zmeškanie termínu 15. 2. 2027 neznamená stratu preplatku, ale musíte podať daňové priznanie sami.",
+      "Chýbajúce potvrdenie od predchádzajúceho zamestnávateľa zúčtovanie zdrží.",
+      "Pri vedľajšom príjme mimo zamestnania zamestnávateľ zúčtovanie nevykoná."
+    ],
+    "outcome": "Máte podanú žiadosť s potvrdeniami a viete, kedy a v akej výške dostanete preplatok alebo doplatíte daň."
+  },
+  "danove-priznanie-zamestnanca": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Potvrdenia o zdaniteľných príjmoch za rok 2026.",
+      "Prístup na portál Finančnej správy alebo tlačivo pre rok 2026.",
+      "IBAN na vrátenie preplatku."
+    ],
+    "detailed": [
+      {
+        "title": "Vyberte typ priznania",
+        "body": "Typ A je pre daňovníkov iba s príjmami zo zamestnania. Pri príjmoch zo živnosti, prenájmu alebo iných zdrojoch podávate typ B.",
+        "where": "Poučenie Finančnej správy k priznaniu za rok 2026."
+      },
+      {
+        "title": "Vyplňte príjmy a odpočty",
+        "body": "Z potvrdení prepíšte príjmy, poistné a zrazené preddavky. Uplatnite nezdaniteľnú časť a daňový bonus, ak na ne máte nárok.",
+        "where": "Elektronický formulár alebo tlačivo typu A."
+      },
+      {
+        "title": "Rozhodnite o podiele dane",
+        "body": "V oddiele VIII môžete poukázať 2 % alebo 3 % dane jednej organizácii zo zoznamu prijímateľov.",
+        "where": "Oddiel VIII priznania typu A."
+      },
+      {
+        "title": "Podajte a zaplaťte",
+        "body": "Priznanie podajte do 31. 3. 2027 a v rovnakej lehote zaplaťte prípadnú daň. Pri preplatku v priznaní vyplňte žiadosť o jeho vrátenie.",
+        "where": "Portál Finančnej správy alebo daňový úrad podľa trvalého pobytu."
+      }
+    ],
+    "pitfalls": [
+      "Neúplné sčítanie príjmov od viacerých zamestnávateľov.",
+      "Zabudnutá žiadosť o vrátenie preplatku v priznaní.",
+      "Podanie po lehote bez oznámenia o predĺžení môže viesť k pokute."
+    ],
+    "outcome": "Priznanie je podané včas, daň zaplatená alebo preplatok požadovaný na váš účet."
+  },
+  "poukazanie-2-percent-dane": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Vybraná organizácia zo zoznamu prijímateľov.",
+      "Potvrdenie o zaplatení dane od zamestnávateľa.",
+      "Potvrdenie o dobrovoľníckej činnosti, ak poukazujete 3 %."
+    ],
+    "detailed": [
+      {
+        "title": "Vyberte prijímateľa",
+        "body": "Organizácia musí byť v zozname prijímateľov podielu zaplatenej dane na rok 2027. Skontrolujte jej názov a IČO.",
+        "where": "Zoznam prijímateľov zverejnený Notárskou komorou SR."
+      },
+      {
+        "title": "Vyžiadajte si potvrdenie",
+        "body": "Spolu so žiadosťou o ročné zúčtovanie požiadajte zamestnávateľa o potvrdenie o zaplatení dane. Vydá ho do 15. 4. 2027.",
+        "where": "Mzdová účtáreň zamestnávateľa."
+      },
+      {
+        "title": "Vyplňte vyhlásenie",
+        "body": "Do vyhlásenia uveďte sumu zodpovedajúcu 2 % alebo 3 % zaplatenej dane podľa potvrdenia a údaje organizácie.",
+        "where": "Tlačivo vyhlásenia pre zdaňovacie obdobie 2026."
+      },
+      {
+        "title": "Podajte do termínu",
+        "body": "Vyhlásenie s potvrdením podajte do 30. 4. 2027 na ktorýkoľvek daňový úrad alebo elektronicky.",
+        "where": "Daňový úrad alebo portál Finančnej správy."
+      }
+    ],
+    "pitfalls": [
+      "Podanie po 30. 4. 2027 sa už nezohľadní.",
+      "Chybné IČO organizácie.",
+      "3 % bez písomného potvrdenia o aspoň 40 hodinách dobrovoľníctva."
+    ],
+    "outcome": "Podiel vašej dane za rok 2026 je poukázaný zvolenej organizácii."
+  },
+  "danovy-bonus-na-dieta": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Dátumy narodenia detí.",
+      "Odhad ročného základu dane za rok 2026.",
+      "Dohoda s druhým rodičom o uplatnení bonusu."
+    ],
+    "detailed": [
+      {
+        "title": "Určte mesačnú sumu",
+        "body": "Za každé dieťa do 15 rokov je bonus 100 € mesačne, od 15 do 18 rokov 50 € mesačne. Vyššia suma patrí naposledy za mesiac, v ktorom dieťa dovŕši 15 rokov.",
+        "where": "Kalkulačka daňového bonusu."
+      },
+      {
+        "title": "Uplatnite bonus počas roka",
+        "body": "Zamestnávateľ vypláca bonus mesačne na základe podpísaného vyhlásenia na zdanenie príjmov.",
+        "where": "Vyhlásenie u zamestnávateľa."
+      },
+      {
+        "title": "Skontrolujte strop a krátenie",
+        "body": "Pri ročnom zúčtovaní sa bonus obmedzí percentom z čiastkového základu dane a pri základe dane nad 27 432 € sa kráti o desatinu rozdielu na každé dieťa.",
+        "where": "Ročné zúčtovanie alebo daňové priznanie."
+      },
+      {
+        "title": "Vyrovnajte rozdiel",
+        "body": "Ak vám počas roka vyplatili viac, ako je ročný nárok, rozdiel sa zúčtuje. Ak menej, doplatok dostanete po zúčtovaní.",
+        "where": "Doklad o ročnom zúčtovaní alebo rozhodnutie správcu dane."
+      }
+    ],
+    "pitfalls": [
+      "Uplatnenie bonusu na to isté dieťa za ten istý mesiac oboma rodičmi.",
+      "Prehliadnutý percentuálny strop pri nízkom príjme.",
+      "Prehliadnuté krátenie pri vyššom príjme."
+    ],
+    "outcome": "Viete, aký bonus vám za rok 2026 patrí, a máte ho správne uplatnený u zamestnávateľa alebo v priznaní."
   }
 }
