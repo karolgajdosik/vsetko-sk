@@ -1,0 +1,602 @@
+{
+  "loan": {
+    "how": [
+      "Mesačná splátka sa počíta anuitným vzorcom: splátka je počas celej doby rovnaká, ale na začiatku v nej tvorí väčšiu časť úrok a neskôr istina. Celkové úroky sú rozdiel medzi súčtom všetkých splátok a požičanou sumou.",
+      "Kalkulačka predpokladá nemennú úrokovú sadzbu a mesačné splácanie. Nezahŕňa poplatky za poskytnutie a vedenie úveru ani poistenie schopnosti splácať, preto pri porovnávaní ponúk sledujte aj RPMN a celkovú splatnú sumu zo zmluvy."
+    ],
+    "tips": [
+      "Porovnávajte ponuky pri rovnakej výške úveru a rovnakej splatnosti, inak čísla nie sú porovnateľné.",
+      "Dlhšia splatnosť znižuje splátku, ale zvyšuje celkové úroky.",
+      "Pred podpisom si overte poplatok za predčasné splatenie a podmienky zľavy z úroku."
+    ],
+    "faq": [
+      {
+        "q": "Prečo je RPMN vyššia ako úroková sadzba?",
+        "a": "RPMN zahŕňa okrem úroku aj povinné poplatky a náklady spojené s úverom. Je preto lepším ukazovateľom na porovnanie ponúk ako samotný úrok."
+      },
+      {
+        "q": "Môžem úver splatiť skôr?",
+        "a": "Áno, spotrebný úver možno splatiť predčasne. Veriteľ môže účtovať náhradu nákladov v rozsahu, ktorý určuje zákon a zmluva."
+      }
+    ],
+    "related": [
+      {
+        "label": "Návod: spotrebný úver bez prekvapení",
+        "url": "/navody/spotrebny-uver/"
+      },
+      {
+        "label": "Návod: úrok a RPMN",
+        "url": "/navody/urok-a-rpmn/"
+      },
+      {
+        "label": "Kalkulačka refinancovania",
+        "url": "/kalkulacky/refinancovanie/"
+      }
+    ],
+    "labels": [
+      "Mesačná splátka",
+      "Celkové úroky",
+      "eur"
+    ]
+  },
+  "refi": {
+    "how": [
+      "Kalkulačka vypočíta anuitnú splátku pri pôvodnej a novej úrokovej sadzbe pre rovnaký zostatok a zostávajúcu dobu splácania. Rozdiel splátok je mesačná úspora, vynásobená počtom zostávajúcich mesiacov dáva úsporu za celé obdobie.",
+      "Výsledok nezahŕňa poplatky za predčasné splatenie, znalecký posudok, vklad záložného práva do katastra ani poplatky novej banky. Tie od úspory odpočítajte, aby ste videli skutočný prínos."
+    ],
+    "tips": [
+      "Najvýhodnejšie je refinancovať pri konci fixácie, keď býva predčasné splatenie bez poplatku.",
+      "Pýtajte sa aj súčasnej banky, často ponúkne lepšiu sadzbu na udržanie klienta.",
+      "Porovnajte ponuky pri rovnakej dĺžke fixácie."
+    ],
+    "faq": [
+      {
+        "q": "Oplatí sa refinancovať pri malom rozdiele sadzieb?",
+        "a": "Pri vysokom zostatku a dlhej dobe splácania môže aj malý rozdiel znamenať významnú sumu. Od úspory však odpočítajte všetky jednorazové náklady prechodu."
+      },
+      {
+        "q": "Môžem pri refinancovaní skrátiť splatnosť?",
+        "a": "Áno. Nižšiu sadzbu môžete využiť na rýchlejšie splatenie pri podobnej splátke. Kalkulačka počíta s rovnakou zostávajúcou dobou."
+      }
+    ],
+    "related": [
+      {
+        "label": "Návod: refinancovanie úveru",
+        "url": "/navody/refinancovanie-uveru/"
+      },
+      {
+        "label": "Návod: koniec fixácie hypotéky",
+        "url": "/navody/fixacia-hypoteky/"
+      },
+      {
+        "label": "Porovnanie troch hypoték",
+        "url": "/financie/porovnanie-hypotek/"
+      }
+    ],
+    "labels": [
+      "Úspora mesačne",
+      "Úspora za celé obdobie",
+      "eur"
+    ]
+  },
+  "savings": {
+    "how": [
+      "Kalkulačka počíta budúcu hodnotu pravidelných mesačných vkladov pri mesačnom zložení výnosu. Ročné zhodnotenie sa rozdelí na 12 mesiacov a každý vklad sa zhodnocuje od mesiaca, keď ho vložíte.",
+      "Výsledok neodráža dane z výnosu, poplatky ani kolísanie hodnoty investícií. Pri investičných produktoch zhodnotenie nie je zaručené a môže byť aj záporné."
+    ],
+    "tips": [
+      "Nastavte si trvalý príkaz hneď po výplate, aby sporenie nezáviselo od vôle.",
+      "Pri dlhom horizonte rozhoduje najmä pravidelnosť a výška poplatkov.",
+      "Rezervu na nečakané výdavky držte oddelene od dlhodobého sporenia."
+    ],
+    "faq": [
+      {
+        "q": "Aké zhodnotenie mám zadať?",
+        "a": "Pri sporiacom účte alebo termínovanom vklade použite aktuálnu sadzbu banky. Pri investíciách zadávajte konzervatívny odhad a výsledok berte ako modelový scenár."
+      },
+      {
+        "q": "Zahŕňa výpočet daň z úrokov?",
+        "a": "Nie. Úroky z vkladov v bankách sa na Slovensku zdaňujú zrážkovou daňou, preto bude skutočný výnos nižší."
+      }
+    ],
+    "related": [
+      {
+        "label": "Návod: bezpečné sporenie",
+        "url": "/navody/bezpecne-sporenie/"
+      },
+      {
+        "label": "Kalkulačka zloženého úročenia",
+        "url": "/kalkulacky/zlozene-urocenie/"
+      },
+      {
+        "label": "Kalkulačka inflácie",
+        "url": "/kalkulacky/inflacia/"
+      }
+    ],
+    "labels": [
+      "Budúca hodnota",
+      "Vložené prostriedky",
+      "eur"
+    ]
+  },
+  "compound": {
+    "how": [
+      "Zložené úročenie znamená, že výnos sa každý rok pripočíta k vkladu a v ďalšom roku sa zhodnocuje aj on. Kalkulačka počíta vzorcom vklad × (1 + zhodnotenie)^roky.",
+      "Výpočet predpokladá rovnaké zhodnotenie každý rok, bez poplatkov, daní a ďalších vkladov či výberov. Skutočný vývoj investícií kolíše."
+    ],
+    "tips": [
+      "Aj rozdiel jedného percentuálneho bodu zhodnotenia alebo poplatku robí po rokoch veľký rozdiel.",
+      "Porovnajte výsledok s infláciou, aby ste videli reálny rast kúpnej sily.",
+      "Pri pravidelných vkladoch použite kalkulačku sporenia."
+    ],
+    "faq": [
+      {
+        "q": "Aký je rozdiel medzi jednoduchým a zloženým úročením?",
+        "a": "Pri jednoduchom úročení sa úrok počíta stále len z pôvodnej sumy. Pri zloženom aj z už pripísaných úrokov, preto suma rastie rýchlejšie."
+      },
+      {
+        "q": "Je zhodnotenie zaručené?",
+        "a": "Pri vkladoch v banke je úrok daný zmluvou. Pri investíciách nie je výnos zaručený a hodnota môže aj klesnúť."
+      }
+    ],
+    "related": [
+      {
+        "label": "Kalkulačka sporenia",
+        "url": "/kalkulacky/sporenie/"
+      },
+      {
+        "label": "Kalkulačka inflácie",
+        "url": "/kalkulacky/inflacia/"
+      },
+      {
+        "label": "Návod: bezpečné sporenie",
+        "url": "/navody/bezpecne-sporenie/"
+      }
+    ],
+    "labels": [
+      "Budúca hodnota",
+      "Výnos",
+      "eur"
+    ]
+  },
+  "inflation": {
+    "how": [
+      "Budúca cena sa počíta ako dnešná cena × (1 + inflácia)^roky. Druhý výsledok ukazuje, akú hodnotu bude mať dnešná suma v dnešných cenách po zvolenom počte rokov, teda koľko z nej inflácia „zje“.",
+      "Kalkulačka počíta s rovnakou infláciou každý rok. Skutočná inflácia sa medziročne mení a ceny jednotlivých tovarov a služieb rastú rôzne rýchlo."
+    ],
+    "tips": [
+      "Úspory na bežnom účte bez úroku pri inflácii reálne strácajú hodnotu.",
+      "Pri plánovaní cieľov o 10 a viac rokov počítajte s vyššou budúcou cenou.",
+      "Aktuálnu mieru inflácie zverejňuje Štatistický úrad SR."
+    ],
+    "faq": [
+      {
+        "q": "Akú infláciu mám zadať?",
+        "a": "Pre dlhodobý odhad sa často používa cieľ Európskej centrálnej banky okolo 2 % ročne. Pre konzervatívny scenár zadajte vyššiu hodnotu."
+      },
+      {
+        "q": "Ako sa chrániť pred infláciou?",
+        "a": "Rezervu držte na účte s úrokom a dlhodobé úspory v produktoch, ktorých očakávaný výnos prevyšuje infláciu, s vedomím ich rizika."
+      }
+    ],
+    "related": [
+      {
+        "label": "Kalkulačka zloženého úročenia",
+        "url": "/kalkulacky/zlozene-urocenie/"
+      },
+      {
+        "label": "Kalkulačka sporenia",
+        "url": "/kalkulacky/sporenie/"
+      },
+      {
+        "label": "Ukazovatele Slovenska",
+        "url": "/data/ukazovatele/"
+      }
+    ],
+    "labels": [
+      "Budúca cena pri inflácii",
+      "Kúpna sila dnešnej sumy po období",
+      "eur"
+    ]
+  },
+  "reserve": {
+    "how": [
+      "Počet mesiacov sa počíta ako rezerva vydelená nevyhnutnými mesačnými výdavkami. Výsledok ukazuje, ako dlho by ste vydržali bez príjmu pri nezmenených výdavkoch.",
+      "Do výdavkov zahrňte iba to, čo treba platiť aj v ťažkej situácii: bývanie, energie, jedlo, dopravu, splátky a poistenie."
+    ],
+    "tips": [
+      "Častým orientačným cieľom sú 3 až 6 mesiacov výdavkov, pri nestabilnom príjme viac.",
+      "Rezervu držte na dostupnom účte, nie v investícii s kolísavou hodnotou.",
+      "Po použití rezervy si naplánujte jej doplnenie."
+    ],
+    "faq": [
+      {
+        "q": "Koľko by mala mať rezerva?",
+        "a": "Záleží od stability príjmu, počtu ľudí v domácnosti a záväzkov. Zamestnanec s istým príjmom môže mať menšiu rezervu ako živnostník s kolísavými príjmami."
+      },
+      {
+        "q": "Patrí do rezervy aj kreditná karta?",
+        "a": "Nie. Úverový limit je dlh, nie vlastná úspora."
+      }
+    ],
+    "related": [
+      {
+        "label": "Návod: finančná rezerva",
+        "url": "/navody/financna-rezerva/"
+      },
+      {
+        "label": "Návod: rodinný finančný plán",
+        "url": "/navody/rodinny-financny-plan/"
+      },
+      {
+        "label": "Finančný prehľad domácnosti",
+        "url": "/financie/prehlad/"
+      }
+    ],
+    "labels": [
+      "Počet mesiacov rezervy",
+      "Celková rezerva",
+      "months"
+    ]
+  },
+  "downpayment": {
+    "how": [
+      "Potrebný úver je cena nehnuteľnosti mínus vlastné zdroje. Podiel vlastných zdrojov je ich percento z ceny nehnuteľnosti.",
+      "Banky na Slovensku podľa pravidiel NBS spravidla poskytujú hypotéku najviac do 80 % hodnoty zabezpečenia, len časť úverov môže ísť do 90 %. Hodnota zabezpečenia vychádza zo znaleckého posudku a môže sa líšiť od kúpnej ceny."
+    ],
+    "tips": [
+      "Okrem vlastných zdrojov na kúpu počítajte s poplatkami: znalecký posudok, vklad do katastra, právne služby a zariadenie.",
+      "Overte si, či vám príjem stačí na splátku aj pri vyššej sadzbe po skončení fixácie.",
+      "Porovnajte aspoň tri ponuky bánk."
+    ],
+    "faq": [
+      {
+        "q": "Koľko vlastných peňazí potrebujem na hypotéku?",
+        "a": "Bežne aspoň 20 % hodnoty nehnuteľnosti plus vedľajšie náklady kúpy. Presné podmienky určí banka podľa vašej situácie a znaleckého posudku."
+      },
+      {
+        "q": "Ako vypočítam splátku hypotéky?",
+        "a": "Výšku úveru z tejto kalkulačky zadajte do porovnania hypoték, kde uvidíte splátku a úroky pri rôznych sadzbách."
+      }
+    ],
+    "related": [
+      {
+        "label": "Porovnanie troch hypoték",
+        "url": "/financie/porovnanie-hypotek/"
+      },
+      {
+        "label": "Návod: prvá hypotéka",
+        "url": "/navody/hypoteka-prva-ziadost/"
+      },
+      {
+        "label": "Celkové náklady na bývanie",
+        "url": "/kalkulacky/naklady-na-byvanie/"
+      }
+    ],
+    "labels": [
+      "Potrebný úver",
+      "Podiel vlastných zdrojov",
+      "percent"
+    ]
+  },
+  "travel": {
+    "how": [
+      "Celkové náklady sú súčet dopravy, ubytovania a denných výdavkov vynásobených počtom dní. Priemer na deň vydelí celkovú sumu počtom dní.",
+      "Do denných výdavkov zahrňte jedlo, vstupy, miestnu dopravu a drobné nákupy pre všetkých cestujúcich."
+    ],
+    "tips": [
+      "Pridajte rezervu približne 10 % na nečakané výdavky.",
+      "Pri ceste autom si cenu paliva spočítajte v kalkulačke ceny jazdy a nezabudnite na diaľničné známky.",
+      "Pred odchodom skontrolujte platnosť cestovných dokladov všetkých cestujúcich."
+    ],
+    "faq": [
+      {
+        "q": "Koľko si mám mesačne odkladať?",
+        "a": "Vydeľte celkovú sumu počtom mesiacov do odchodu. Výsledok je suma, ktorú stačí mesačne odložiť."
+      },
+      {
+        "q": "Patrí do rozpočtu aj cestovné poistenie?",
+        "a": "Áno, pripočítajte ho k doprave alebo denným výdavkom, rovnako ako poplatky za batožinu či parkovanie."
+      }
+    ],
+    "related": [
+      {
+        "label": "Kalkulačka ceny jazdy autom",
+        "url": "/kalkulacky/cena-cesty/"
+      },
+      {
+        "label": "Návod: výmena cestovného pasu",
+        "url": "/navody/vymena-cestovneho-pasu/"
+      },
+      {
+        "label": "Sprievodca: plánujem cestu",
+        "url": "/sprievodca/dovolenka/"
+      }
+    ],
+    "labels": [
+      "Celkové náklady",
+      "Priemer na deň",
+      "eur"
+    ]
+  },
+  "trip": {
+    "how": [
+      "Cena jazdy sa počíta ako dĺžka trasy / 100 × spotreba × cena za liter alebo kWh. Druhý výsledok je cena na 100 km, ktorú môžete porovnať s inými autami alebo vlakom.",
+      "Pri elektromobile zadajte spotrebu v kWh na 100 km a cenu za kWh. Na verejných nabíjačkách je cena za kWh zvyčajne vyššia ako doma."
+    ],
+    "tips": [
+      "Spotrebu berte z palubného počítača alebo vlastných záznamov, nie z katalógu.",
+      "V zime a pri diaľničnej rýchlosti je spotreba vyššia.",
+      "Pri ceste do zahraničia pripočítajte diaľničné poplatky a parkovanie."
+    ],
+    "faq": [
+      {
+        "q": "Ako rozpočítať cenu medzi spolucestujúcich?",
+        "a": "Výslednú sumu vydeľte počtom osôb. Pri spoločnej jazde sa často delí len cena paliva, nie opotrebenie auta."
+      },
+      {
+        "q": "Zahŕňa výpočet diaľničnú známku?",
+        "a": "Nie. Kalkulačka počíta len cenu paliva alebo elektriny."
+      }
+    ],
+    "related": [
+      {
+        "label": "Kalkulačka ročného nájazdu",
+        "url": "/kalkulacky/rocny-najazd/"
+      },
+      {
+        "label": "Návod: diaľničná známka",
+        "url": "/navody/dialnicna-znamka/"
+      },
+      {
+        "label": "Rozpočet na dovolenku",
+        "url": "/kalkulacky/rozpocet-na-dovolenku/"
+      }
+    ],
+    "labels": [
+      "Cena energie alebo paliva na trase",
+      "Cena na 100 km",
+      "eur"
+    ]
+  },
+  "charging": {
+    "how": [
+      "Cena nabitia je množstvo nabitej energie v kWh × cena za kWh. Ak poznáte iba percentá batérie, vynásobte kapacitu batérie podielom, ktorý dobíjate.",
+      "Pri nabíjaní vznikajú straty, najmä pri pomalom nabíjaní striedavým prúdom. Zo siete sa tak odoberie o niečo viac energie, než pribudne v batérii."
+    ],
+    "tips": [
+      "Doma porovnajte cenu za kWh vo vašej sadzbe, nočný tarif býva lacnejší.",
+      "Na verejných staniciach sledujte aj poplatky za minútu alebo blokovanie stanice.",
+      "Na dlhých cestách nabíjajte zvyčajne do 80 %, ďalšie nabíjanie býva pomalšie."
+    ],
+    "faq": [
+      {
+        "q": "Koľko stojí nabitie elektromobilu doma?",
+        "a": "Zadajte cenu za kWh z vašej faktúry za elektrinu vrátane distribúcie a daní. Pri batérii 60 kWh a cene 0,20 € za kWh je to orientačne 12 € za plné nabitie bez strát."
+      },
+      {
+        "q": "Kde nájdem nabíjačky?",
+        "a": "Prehľad verejných nabíjacích staníc nájdete v sekcii Dáta na tomto portáli."
+      }
+    ],
+    "related": [
+      {
+        "label": "Mapa nabíjacích staníc",
+        "url": "/data/nabijacky/"
+      },
+      {
+        "label": "Porovnanie taríf nabíjania",
+        "url": "/auto/porovnanie-tarif-nabijania/"
+      },
+      {
+        "label": "Návod: domáce nabíjanie",
+        "url": "/navody/domace-nabijanie/"
+      }
+    ],
+    "labels": [
+      "Cena nabitia",
+      "Množstvo energie (kWh)",
+      "kwh"
+    ]
+  },
+  "compare": {
+    "how": [
+      "Ročné náklady na palivo a elektrinu sa počítajú ako nájazd / 100 × spotreba × cena. Výsledok ukazuje, o koľko viac zaplatíte za benzín ako za elektrinu pri rovnakom nájazde.",
+      "Porovnanie zahŕňa iba energiu. Celkové náklady vlastníctva ovplyvňuje aj kúpna cena, pokles hodnoty, servis, poistenie a daň, ktoré porovnáte v rozšírenej kalkulačke."
+    ],
+    "tips": [
+      "Ak nabíjate najmä doma, použite cenu za kWh z faktúry, pri verejných staniciach vyššiu.",
+      "Pri nízkom ročnom nájazde je úspora na energii malá a rozhoduje kúpna cena.",
+      "Zohľadnite vyššiu zimnú spotrebu elektromobilu."
+    ],
+    "faq": [
+      {
+        "q": "Kedy sa elektromobil oplatí?",
+        "a": "Pri vyššom nájazde a lacnom nabíjaní doma. Rozhodnutie však závisí aj od kúpnej ceny a hodnoty auta po rokoch, preto použite aj porovnanie celkových nákladov."
+      },
+      {
+        "q": "Zahŕňa výpočet servis?",
+        "a": "Nie, iba energiu. Servis a ďalšie položky nájdete v porovnaní EV, benzínu a dieselu."
+      }
+    ],
+    "related": [
+      {
+        "label": "Porovnanie EV, benzínu a dieselu",
+        "url": "/auto/porovnanie-nakladov/"
+      },
+      {
+        "label": "Návod: kúpa elektromobilu",
+        "url": "/navody/kupa-elektromobilu/"
+      },
+      {
+        "label": "Kalkulačka ceny nabíjania",
+        "url": "/kalkulacky/cena-nabijania/"
+      }
+    ],
+    "labels": [
+      "Rozdiel benzín mínus EV za rok",
+      "EV energia za rok",
+      "eur"
+    ]
+  },
+  "lease": {
+    "how": [
+      "Financovaná suma je cena auta mínus akontácia. Mesačná splátka sa počíta anuitne zo zostávajúcej sumy pri zvolenom úroku a splatnosti, celkové úroky sú súčet splátok a akontácie mínus cena auta.",
+      "Výpočet nezahŕňa poplatky leasingovej spoločnosti, povinné havarijné poistenie, zostatkovú hodnotu pri operatívnom leasingu ani ďalšie služby v cene."
+    ],
+    "tips": [
+      "Porovnajte ponuky podľa RPMN a celkovej sumy, nie iba podľa mesačnej splátky.",
+      "Vyššia akontácia znižuje splátku aj úroky.",
+      "Overte si, kto je počas leasingu vlastníkom auta a aké sú podmienky predčasného ukončenia."
+    ],
+    "faq": [
+      {
+        "q": "Je lepší leasing alebo úver?",
+        "a": "Záleží od celkových nákladov, poistenia a vlastníctva vozidla. Pri úvere ste vlastníkom hneď, pri finančnom leasingu až po splatení."
+      },
+      {
+        "q": "Musím mať pri leasingu havarijné poistenie?",
+        "a": "Leasingové spoločnosti ho spravidla vyžadujú. Jeho cenu pripočítajte k mesačným nákladom."
+      }
+    ],
+    "related": [
+      {
+        "label": "Návod: leasing alebo úver",
+        "url": "/navody/leasing-alebo-uver/"
+      },
+      {
+        "label": "Hodnota auta a zostatok úveru",
+        "url": "/auto/hodnota-a-uver/"
+      },
+      {
+        "label": "Kalkulačka splátky úveru",
+        "url": "/kalkulacky/splatka-uveru/"
+      }
+    ],
+    "labels": [
+      "Mesačná splátka",
+      "Celkové úroky (bez poplatkov)",
+      "eur"
+    ]
+  },
+  "depreciation": {
+    "how": [
+      "Odhadovaná hodnota sa počíta ako kúpna cena × (1 − ročný pokles)^roky. Pokles hodnoty je rozdiel medzi kúpnou cenou a odhadovanou hodnotou.",
+      "Skutočná trhová cena závisí od značky, výbavy, nájazdu, stavu a dopytu. Nové autá zvyčajne strácajú najviac v prvých rokoch."
+    ],
+    "tips": [
+      "Pokles hodnoty je často najväčšia položka nákladov na auto, väčšia ako palivo.",
+      "Pravidelný servis so záznamami pomáha udržať vyššiu predajnú cenu.",
+      "Porovnajte odhad s inzerátmi podobných áut."
+    ],
+    "faq": [
+      {
+        "q": "Aký ročný pokles mám zadať?",
+        "a": "Orientačne sa pri nových autách uvádza vyšší pokles v prvých rokoch a nižší neskôr. Pre vlastný odhad porovnajte ceny rovnakého modelu rôzneho veku v inzerátoch."
+      },
+      {
+        "q": "Prečo je to dôležité pri úvere?",
+        "a": "Ak hodnota auta klesá rýchlejšie ako zostatok úveru, pri predaji nemusí suma stačiť na jeho splatenie."
+      }
+    ],
+    "related": [
+      {
+        "label": "Hodnota auta a zostatok úveru",
+        "url": "/auto/hodnota-a-uver/"
+      },
+      {
+        "label": "Porovnanie celkových nákladov na auto",
+        "url": "/auto/porovnanie-nakladov/"
+      },
+      {
+        "label": "Návod: predaj vozidla",
+        "url": "/navody/predaj-vozidla/"
+      }
+    ],
+    "labels": [
+      "Odhadovaná hodnota",
+      "Pokles hodnoty",
+      "eur"
+    ]
+  },
+  "service": {
+    "how": [
+      "Ročná rezerva je súčet nákladov na servis, pneumatiky a ďalšie výdavky. Mesačná rezerva je ročná suma vydelená dvanástimi.",
+      "Do iných výdavkov zahrňte STK a emisnú kontrolu, diaľničnú známku, umývanie, drobné opravy a výmenu stieračov či bateriek."
+    ],
+    "tips": [
+      "Mesačnú sumu odkladajte na samostatný účet, veľké výdavky vás potom neprekvapia.",
+      "Staršie auto potrebuje vyššiu rezervu na nečakané opravy.",
+      "Termíny servisu, STK a PZP si zapíšte do kalendára."
+    ],
+    "faq": [
+      {
+        "q": "Koľko si odkladať na servis auta?",
+        "a": "Záleží od veku auta, nájazdu a značky. Vychádzajte z faktúr za posledné roky a pripočítajte rezervu na nečakané opravy."
+      },
+      {
+        "q": "Patrí sem aj PZP?",
+        "a": "Môžete ho pripočítať do iných výdavkov, ak chcete mať všetky ročné platby za auto v jednej rezerve."
+      }
+    ],
+    "related": [
+      {
+        "label": "Servisný denník auta",
+        "url": "/nastroje/auto-ev/"
+      },
+      {
+        "label": "Návod: príprava na STK",
+        "url": "/navody/stk-priprava/"
+      },
+      {
+        "label": "Kalendár povinností",
+        "url": "/kalendar/"
+      }
+    ],
+    "labels": [
+      "Rezerva mesačne",
+      "Rezerva ročne",
+      "eur"
+    ]
+  },
+  "mileage": {
+    "how": [
+      "Kilometre za obdobie sa počítajú ako týždenný nájazd × počet týždňov. Priemer mesačne vydelí výsledok dvanástimi.",
+      "Ak jazdíte nepravidelne, spočítajte týždenný priemer z niekoľkých mesiacov alebo z rozdielu stavu tachometra."
+    ],
+    "tips": [
+      "Ročný nájazd potrebujete pri výbere leasingu, poistenia aj pri porovnaní elektromobilu s benzínom.",
+      "Pri operatívnom leasingu sa prekročenie dohodnutého nájazdu doplatí.",
+      "Výsledok použite v kalkulačke EV verzus benzín."
+    ],
+    "faq": [
+      {
+        "q": "Aký je bežný ročný nájazd?",
+        "a": "Záleží od dochádzania do práce. Najpresnejšie je vychádzať z vlastných údajov z tachometra."
+      },
+      {
+        "q": "Prečo na nájazde záleží?",
+        "a": "Ovplyvňuje spotrebu, servisné intervaly, opotrebenie pneumatík aj predajnú cenu auta."
+      }
+    ],
+    "related": [
+      {
+        "label": "Kalkulačka EV verzus benzín",
+        "url": "/kalkulacky/ev-vs-benzin/"
+      },
+      {
+        "label": "Kalkulačka servisného rozpočtu",
+        "url": "/kalkulacky/servisny-rozpocet/"
+      },
+      {
+        "label": "Kalkulačka ceny jazdy autom",
+        "url": "/kalkulacky/cena-cesty/"
+      }
+    ],
+    "labels": [
+      "Kilometre za obdobie",
+      "Priemer mesačne (km)",
+      "km"
+    ]
+  }
+}

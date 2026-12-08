@@ -1,12 +1,25 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import CompletionMetrics from '../components/CompletionMetrics.astro';
-const {title='VŠETKO24.sk',description='Praktické návody a kalkulačky pre Slovensko.',updated,sourceLinks=[],image}=Astro.props;
+import metaDescriptions from '../data/meta-descriptions.json';
+const {title='VŠETKO24.sk',description: pageDescription='Praktické návody a kalkulačky pre Slovensko.',updated,sourceLinks=[],image}=Astro.props;
 const path=Astro.url.pathname;
 const section=path.split('/').filter(Boolean)[0] ?? '';
 const canonical = new URL(path, Astro.site ?? 'https://vsetko24.sk').href;
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN; // Leave unset when Pages injects Web Analytics automatically.
 const fullTitle = title === 'VŠETKO24.sk' ? title : `${title} | VŠETKO24.sk`;
+// Longer search-result descriptions per path; the page's own description stays for on-page cards.
+const description = (metaDescriptions as Record<string, string>)[path] ?? pageDescription;
+// Guides render their own BreadcrumbList next to the Article markup.
+const sectionNames: Record<string, string> = {financie:'Financie',kalkulacky:'Kalkulačky',sprievodca:'Životné situácie',sluzby:'Služby',nastroje:'Nástroje',data:'Dáta',auto:'Auto',energie:'Energie',vyriesit:'Vyriešiť','moje-kontrolne-zoznamy':'Moje kontrolné zoznamy'};
+const segments = path.split('/').filter(Boolean);
+const origin = Astro.site ?? new URL('https://vsetko24.sk');
+const crumbItems = segments.length === 0 || section === 'navody' || section === '404' ? [] : [
+  {name:'VŠETKO24.sk', url:new URL('/', origin).href},
+  ...segments.slice(0, -1).map((segment, i) => ({name: sectionNames[segment] ?? segment, url: new URL('/' + segments.slice(0, i + 1).join('/') + '/', origin).href})),
+  {name: title, url: canonical}
+];
+const breadcrumbJson = crumbItems.length > 1 ? JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbItems.map((item, i) => ({'@type':'ListItem',position:i + 1,name:item.name,item:item.url}))}) : null;
 ---
 <!doctype html>
 <html lang="sk" data-theme="auto">
@@ -38,6 +51,7 @@ const fullTitle = title === 'VŠETKO24.sk' ? title : `${title} | VŠETKO24.sk`;
 <meta property="og:image:alt" content="VŠETKO24.sk – návody, kalkulačky a osobné centrum pre život na Slovensku" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>{fullTitle}</title>
+{breadcrumbJson && <script type="application/ld+json" set:html={breadcrumbJson} />}
 {analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:analyticsToken})}></script>}
 </head>
 <body class:list={["orbit-site", path === "/" ? "orbit-home" : "orbit-inner"]} data-design="v10.2">
