@@ -11,7 +11,7 @@ const fullTitle = title === 'VŠETKO24.sk' ? title : `${title} | VŠETKO24.sk`;
 // Longer search-result descriptions per path; the page's own description stays for on-page cards.
 const description = (metaDescriptions as Record<string, string>)[path] ?? pageDescription;
 // Guides render their own BreadcrumbList next to the Article markup.
-const sectionNames: Record<string, string> = {financie:'Financie',kalkulacky:'Kalkulačky',sprievodca:'Životné situácie',sluzby:'Služby',nastroje:'Nástroje',data:'Dáta',auto:'Auto',energie:'Energie',vyriesit:'Vyriešiť','moje-kontrolne-zoznamy':'Moje kontrolné zoznamy'};
+const sectionNames: Record<string, string> = {financie:'Financie',kalkulacky:'Kalkulačky',sprievodca:'Životné situácie',sluzby:'Služby',nastroje:'Nástroje',data:'Dáta',auto:'Auto',energie:'Energie',vyriesit:'Vyriešiť','moje-centrum':'Moje centrum','kontrolne-zoznamy':'Kontrolné zoznamy'};
 const segments = path.split('/').filter(Boolean);
 const origin = Astro.site ?? new URL('https://vsetko24.sk');
 const crumbItems = segments.length === 0 || section === 'navody' || section === '404' ? [] : [

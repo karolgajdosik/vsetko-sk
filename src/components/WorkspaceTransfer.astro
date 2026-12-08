@@ -11,7 +11,7 @@ const notes = {
 <section class="panel workspace-transfer" data-workspace-mode={mode} aria-labelledby={'workspace-transfer-'+mode}>
   <h2 id={'workspace-transfer-'+mode}>Prepojiť s mojím prípadom</h2>
   <p>{notes[mode]}</p>
-  <p class="note">Hodnoty sa prenesú až po stlačení príslušného tlačidla. Uloženie pridá vybrané údaje do aktívneho prípadu v tomto prehliadači. <a href="/moje-situacie/">Vybrať alebo vytvoriť prípad</a>.</p>
+  <p class="note">Hodnoty sa prenesú až po stlačení príslušného tlačidla. Uloženie pridá vybrané údaje do aktívneho prípadu v tomto prehliadači. <a href="/moje-centrum/situacie/">Vybrať alebo vytvoriť prípad</a>.</p>
   <p data-transfer-case role="status"></p>
   <details><summary>Hodnoty z prípadu, ktoré sa použijú</summary><ul data-transfer-preview></ul></details>
   <div class="transfer-actions"><button type="button" data-transfer-apply>Použiť hodnoty z prípadu</button>{mode!=='savings' && <button type="button" data-transfer-save>Uložiť vybrané hodnoty do prípadu</button>}</div>

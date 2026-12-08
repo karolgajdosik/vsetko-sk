@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import { documentCatalog } from '../lib/document-catalog.mjs';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
+import { documentCatalog } from '../../lib/document-catalog.mjs';
 ---
 <Base title="Centrum dokumentov – vzory pre Word a PDF" description="Vytvorte si jednoduchú žiadosť, čestné vyhlásenie alebo odovzdávací protokol a uložte vo formáte Word alebo PDF. Bez registrácie a odosielania údajov.">
-<main class="wrap main documents" id="obsah"><p class="eyebrow">Dokumenty · Bez registrácie</p><h1>Generátor dokumentov</h1><p><a href="/domacnost/">Osobné centrum domácnosti – prepojené údaje, dokumenty a plán</a></p><p class="intro">Vyplňte údaje a pripravte si dokument na úpravu vo Worde, tlač alebo uloženie do PDF. Údaje sa spracujú iba vo vašom prehliadači a nikam sa neodosielajú.</p>
+<main class="wrap main documents" id="obsah"><MojeCentrumTabs /><p class="eyebrow">Dokumenty · Bez registrácie</p><h1>Generátor dokumentov</h1><p><a href="/moje-centrum/domacnost/">Osobné centrum domácnosti – prepojené údaje, dokumenty a plán</a></p><p class="intro">Vyplňte údaje a pripravte si dokument na úpravu vo Worde, tlač alebo uloženie do PDF. Údaje sa spracujú iba vo vašom prehliadači a nikam sa neodosielajú.</p>
 <section class="panel document-catalog" aria-labelledby="catalog-heading">
 <h2 id="catalog-heading">Centrum dokumentov</h2>
 <p>Nájdite vhodný nástroj podľa situácie. Vzory vyplníte v existujúcich generátoroch; PDF aj Word stiahnete priamo; k dispozícii zostáva aj tlač. Nejde o úložisko súborov ani elektronické podanie na úrad.</p>
@@ -22,7 +23,7 @@ import { documentCatalog } from '../lib/document-catalog.mjs';
 <p id="document-empty" hidden>Nenašiel sa žiadny dokument. Skúste kratší výraz alebo inú oblasť.</p>
 <p class="note">Nahrávanie ani archiváciu osobných dokumentov tu neponúkame. Vyplnený obsah sa neukladá ako profil ani neposiela na náš server. Pri povinnom úradnom tlačive použite formulár príslušnej inštitúcie.</p>
 </section>
-<section class="panel case-draft" aria-labelledby="case-draft-title"><h2 id="case-draft-title">Pripraviť dokument zo situácie</h2><p>Vyberte uloženú situáciu. Až po potvrdení sa jej názov a vybrané hodnoty prenesú do upraviteľnej žiadosti. Meno a adresáta doplníte sami; obsah dokumentu sa neukladá.</p><label for="doc-case">Moja situácia</label><select id="doc-case"><option value="">Vyberte situáciu</option></select><button type="button" id="doc-load-case">Pripraviť návrh zo situácie</button><p id="doc-case-status" role="status"></p><a href="/moje-situacie/">Spravovať moje situácie</a></section>
+<section class="panel case-draft" aria-labelledby="case-draft-title"><h2 id="case-draft-title">Pripraviť dokument zo situácie</h2><p>Vyberte uloženú situáciu. Až po potvrdení sa jej názov a vybrané hodnoty prenesú do upraviteľnej žiadosti. Meno a adresáta doplníte sami; obsah dokumentu sa neukladá.</p><label for="doc-case">Moja situácia</label><select id="doc-case"><option value="">Vyberte situáciu</option></select><button type="button" id="doc-load-case">Pripraviť návrh zo situácie</button><p id="doc-case-status" role="status"></p><a href="/moje-centrum/situacie/">Spravovať moje situácie</a></section>
 <section class="panel contract-draft" id="contract-draft" hidden><h2>Dokument zo zmluvy</h2><p id="contract-draft-info"></p><button type="button" id="contract-draft-load">Prevziať údaje do návrhu výpovede</button><p id="contract-draft-status" role="status"></p></section>
 <section class="panel" id="case-draft" hidden>
   <h2>Dokument z prípadu</h2>
@@ -35,12 +36,12 @@ import { documentCatalog } from '../lib/document-catalog.mjs';
 <p class="note">Toto sú iba všeobecné vzory. Nepoužívajte ich ako náhradu povinného úradného formulára, právneho poradenstva ani dokumentu s požadovanou formou podpisu alebo osvedčenia. Pred použitím overte náležitosti u príslušnej inštitúcie.</p></section>
 <section class="panel preview-panel"><h2>Náhľad dokumentu</h2><article id="document-preview" class="paper" aria-label="Náhľad dokumentu"><h2 id="print-heading"></h2><p id="print-sender"></p><p id="print-recipient"></p><p id="print-subject"></p><div id="print-body"></div><p id="print-date"></p><p class="signature">........................................................<br/>Podpis</p></article></section></main>
 <script>
-import { createWordDocument } from '../lib/document-word.mjs';
-import { createPdfDocument } from '../lib/document-pdf.mjs';
-import { caseDocumentDraft, documentHeadings, documentMissingFields, documentTemplate } from '../lib/document-case.mjs';
-import { isCaseDate } from '../lib/case-follow-up.mjs';
-import { readWorkspace } from '../lib/workspace-store.mjs';
-import { matchesDocumentSearch } from '../lib/document-catalog.mjs';
+import { createWordDocument } from '../../lib/document-word.mjs';
+import { createPdfDocument } from '../../lib/document-pdf.mjs';
+import { caseDocumentDraft, documentHeadings, documentMissingFields, documentTemplate } from '../../lib/document-case.mjs';
+import { isCaseDate } from '../../lib/case-follow-up.mjs';
+import { readWorkspace } from '../../lib/workspace-store.mjs';
+import { matchesDocumentSearch } from '../../lib/document-catalog.mjs';
 const el=(id:string)=>document.getElementById(id)!;const input=(id:string)=>(el(id) as HTMLInputElement).value.trim();const type=el('doc-type') as HTMLSelectElement;
 const headings:Record<string,string> = documentHeadings;
 function update(){const kind=type.value;el('print-heading').textContent=headings[kind]||'Dokument';el('print-sender').textContent='Vyhotovil/a: '+(input('doc-sender')||'—');el('print-recipient').textContent=(kind==='handover'?'Druhá strana: ':'Adresát: ')+(input('doc-recipient')||'—');el('print-subject').textContent='Predmet: '+(input('doc-subject')||'—')+(input('doc-reference')?' · Identifikácia: '+input('doc-reference'):'');const body=el('print-body');body.replaceChildren();const p=document.createElement('p');p.textContent=(kind==='statement'?'Týmto čestne vyhlasujem, že: ':kind==='handover'?'Zmluvné strany zaznamenávajú odovzdanie: ':kind==='request'?'Žiadam o nasledovné: ':'')+(input('doc-body')||'—');body.append(p);const raw=input('doc-date');const date=raw?new Date(raw+'T12:00:00'):null;el('print-date').textContent=(input('doc-place')||'Miesto neuvedené')+', '+(date&&!Number.isNaN(date.getTime())?date.toLocaleDateString('sk-SK'):'dátum neuvedený');}

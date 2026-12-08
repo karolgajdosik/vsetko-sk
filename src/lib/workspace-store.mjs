@@ -18,9 +18,9 @@ export const CASE_TEMPLATES = {
   { id:'budget', title:'Dopad na rozpočet domácnosti', href:'/financie/prehlad/' },
   { id:'costs', title:'Náklady na prevádzku auta', href:'/kalkulacky/naklady-na-auto/' },
   { id:'checklist', title:'Kontrola vozidla pred kúpou', href:'/navody/kontrola-vozidla-pred-kupou/' },
-  { id:'documents', title:'Pripraviť dokument z prípadu', href:'/dokumenty/' },
+  { id:'documents', title:'Pripraviť dokument z prípadu', href:'/moje-centrum/dokumenty/' },
   { id:'transfer', title:'Postup prepisu auta', href:'/navody/prepis-auta/' },
-  { id:'calendar', title:'Pridať vlastný poistný alebo servisný termín', href:'/kalendar/' },
+  { id:'calendar', title:'Pridať vlastný poistný alebo servisný termín', href:'/moje-centrum/kalendar/' },
   { id:'vehicle', title:'Začať evidenciu prevádzky auta', href:'/auto/moje-auto/' },
  ] },
  home: { title: 'Kúpa bývania', steps: [
@@ -30,16 +30,16 @@ export const CASE_TEMPLATES = {
   { id:'compare', title:'Porovnať ponuky hypoték', href:'/financie/porovnanie-hypotek/' },
   { id:'costs', title:'Celkové náklady na bývanie', href:'/kalkulacky/naklady-na-byvanie/' },
   { id:'checklist', title:'Kontrolný zoznam pred kúpou', href:'/kupa-nehnutelnosti/' },
-  { id:'documents', title:'Pripraviť žiadosť alebo protokol', href:'/dokumenty/' },
-  { id:'calendar', title:'Uložiť vlastný termín', href:'/kalendar/' },
+  { id:'documents', title:'Pripraviť žiadosť alebo protokol', href:'/moje-centrum/dokumenty/' },
+  { id:'calendar', title:'Uložiť vlastný termín', href:'/moje-centrum/kalendar/' },
  ] },
  savings: { title: 'Zníženie výdavkov domácnosti', steps: [
   { id:'budget', title:'Zmapovať príjmy a výdavky', href:'/financie/prehlad/' },
-  { id:'compare', title:'Vyhodnotiť čistú úsporu po poplatkoch', href:'/centrum-uspor/' },
+  { id:'compare', title:'Vyhodnotiť čistú úsporu po poplatkoch', href:'/moje-centrum/uspory/' },
   { id:'reserve', title:'Prepočítať finančnú rezervu', href:'/kalkulacky/financna-rezerva/' },
   { id:'savings', title:'Naplánovať pravidelné sporenie', href:'/kalkulacky/sporenie/' },
-  { id:'documents', title:'Pripraviť žiadosť alebo výpoveď služby', href:'/dokumenty/' },
-  { id:'calendar', title:'Uložiť dátum kontroly zmluvy', href:'/kalendar/' },
+  { id:'documents', title:'Pripraviť žiadosť alebo výpoveď služby', href:'/moje-centrum/dokumenty/' },
+  { id:'calendar', title:'Uložiť dátum kontroly zmluvy', href:'/moje-centrum/kalendar/' },
  ] },
 };
 export const emptyWorkspace = () => ({ version: 1, activeCaseId: null, cases: [] });

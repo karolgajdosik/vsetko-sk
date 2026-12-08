@@ -1,12 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
 ---
 <Base title="Šifrovaná záloha osobného priestoru" description="Preneste svoje situácie, termíny, rozpočet a evidenciu auta medzi zariadeniami v šifrovanom súbore. Bez účtu a bez odosielania údajov.">
-<main class="wrap main backup" id="obsah">
+<main class="wrap main backup" id="obsah"><MojeCentrumTabs />
   <p class="eyebrow">VŠETKO24 · Váš osobný priestor</p>
   <h1>Šifrovaná záloha a prenos údajov</h1>
   <p class="intro">Pokračujte na inom zariadení alebo si bezpečne odložte svoj postup. Súbor sa vytvorí aj otvorí iba v tomto prehliadači.</p>
-  <p><a href="/moje-situacie/">Moje rozpracované situácie</a> · <a href="/moj-prehlad/">Osobný prehľad</a></p>
+  <p><a href="/moje-centrum/situacie/">Moje rozpracované situácie</a> · <a href="/moje-centrum/prehlad/">Osobný prehľad</a></p>
   <aside class="panel note"><h2>Čo záloha obsahuje</h2><p>Domácnosť V9 vrátane priložených súborov, verzií dokumentov, platieb a životných situácií. Staršie zálohy bez sekcie V9 ju zachovajú. Prípady V7 (zdražená služba, reklamácia nákupu a koniec zmluvy) vrátane histórie a výsledkov, porovnania rozhodnutí V6, zmluvy a ročné výdavky, situácie V5 a ich výpočtové vstupy, úlohy, termíny a rozpočet z Môjho centra, obľúbené odkazy a témy, evidenciu auta a postup v piatich kontrolných zoznamoch. Staršia záloha V5 neprepíše záznamy V6 ani V7; záloha V6 neprepíše záznamy V7. Neobsahuje surové CSV transakcie, miestne počítadlá, vyplnené dokumenty, heslá, účty ani súbory stiahnuté do zariadenia.</p><p>Záloha je zašifrovaná pomocou AES-256-GCM a hesla odvodeného cez PBKDF2-SHA256 (210 000 iterácií). Heslo si uschovajte oddelene: bez neho zálohu neobnovíme. Zdieľaním súboru aj hesla sprístupníte jeho údaje príjemcovi.</p></aside>
   <section class="panel" aria-labelledby="backup-export-title">
     <h2 id="backup-export-title">1. Uložiť šifrovanú zálohu</h2>
@@ -40,7 +41,7 @@ import Base from '../layouts/Base.astro';
 </main>
 </Base>
 <script>
-import { BACKUP_MAX_BYTES, collectBackup, encryptBackup, decryptBackup, backupSummary, snapshotBackupStorage, restoreBackup, mergeBackup } from '../lib/workspace-backup.mjs';
+import { BACKUP_MAX_BYTES, collectBackup, encryptBackup, decryptBackup, backupSummary, snapshotBackupStorage, restoreBackup, mergeBackup } from '../../lib/workspace-backup.mjs';
 const el = (id:string) => document.getElementById(id)!;
 const field = (id:string) => el(id) as HTMLInputElement;
 const button = (id:string) => el(id) as HTMLButtonElement;

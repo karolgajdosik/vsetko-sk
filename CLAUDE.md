@@ -18,7 +18,7 @@ Tento súbor je pre každého, kto na projekte pracuje (Claude aj ľudí). Ak je
 
 | Cesta | Obsah |
 | --- | --- |
-| `src/pages/` | Stránky a routy. Dynamické: `navody/[slug]`, `kalkulacky/[slug]`, `nastroje/[slug]`, `sluzby/`, `sprievodca/`, `vyriesit/`. `sitemap.xml.ts`, `robots.txt.ts`. |
+| `src/pages/` | Stránky a routy. Dynamické: `navody/[slug]`, `kalkulacky/[slug]`, `nastroje/[slug]`, `sluzby/`, `sprievodca/`, `vyriesit/`. Osobné nástroje (kalendár, dokumenty, zmluvy, domácnosť, záloha…) sú pod `moje-centrum/` so spoločnými kartami `MojeCentrumTabs.astro`; staré adresy presmerúva `public/_redirects` (301). `sitemap.xml.ts`, `robots.txt.ts`. |
 | `src/layouts/Base.astro` | Spoločný layout, metadáta, téma, verzia CSS (`?v=`). |
 | `src/components/` | Zdieľané Astro komponenty (hlavička, kontakt, dôveryhodnosť obsahu…). |
 | `src/lib/` | Logika: kalkulačky (`calculations.mjs`), vyhľadávanie, osobné centrum, zmluvy, zálohy, export dokumentov. |

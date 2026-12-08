@@ -1,12 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import { CASE_TEMPLATES, VALUE_FIELDS } from '../lib/workspace-store.mjs';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
+import { CASE_TEMPLATES, VALUE_FIELDS } from '../../lib/workspace-store.mjs';
 ---
 <Base title="Moje rozpracované situácie" description="Kúpa auta, bývania a úspory domácnosti. Uložte si postup, vlastné vstupy a nadviažte dokumentmi a termínmi bez registrácie.">
-<main id="obsah" class="wrap main workspace">
+<main id="obsah" class="wrap main workspace"><MojeCentrumTabs />
 <p class="eyebrow">Osobný pomocník · V5</p><h1>Moje rozpracované situácie</h1>
 <p class="intro">Vyriešte kúpu auta, bývania alebo úspory od prvého výpočtu po dokument a termín. Vyberte aktívny prípad a pokračujte tam, kde ste skončili.</p>
-<div class="workspace-links"><a href="/vyriesit/zdrazena-sluzba/">Vyriešiť zdraženú službu</a><a href="/centrum-uspor/">Centrum úspor</a><a href="/dokumenty/">Dokumenty</a><a href="/kalendar/">Termíny</a><a href="/zaloha/">Šifrovaná záloha</a></div>
+<div class="workspace-links"><a href="/vyriesit/zdrazena-sluzba/">Vyriešiť zdraženú službu</a><a href="/moje-centrum/uspory/">Centrum úspor</a><a href="/moje-centrum/dokumenty/">Dokumenty</a><a href="/moje-centrum/kalendar/">Termíny</a><a href="/moje-centrum/zaloha/">Šifrovaná záloha</a></div>
 <p class="note">Názvy prípadov, zaškrtnuté kroky a vami potvrdené číselné vstupy sa ukladajú iba v tomto prehliadači. Nevkladajte mená, adresy ani čísla dokladov do názvu. Bez účtu a bez automatickej synchronizácie; pri zdieľanom zariadení použite vlastný profil prehliadača.</p>
 <noscript><p>Na vytváranie a uloženie prípadu zapnite JavaScript. Návody, kalkulačky a dokumenty sú dostupné aj samostatne cez odkazy vyššie.</p></noscript>
 <p id="workspace-status" role="status" aria-live="polite"></p>
@@ -14,14 +15,14 @@ import { CASE_TEMPLATES, VALUE_FIELDS } from '../lib/workspace-store.mjs';
 <div class="case-layout"><section class="panel"><h2>Moje prípady</h2><p id="case-summary" class="note"></p><div id="case-list"></div></section>
 <section class="panel" id="case-detail" hidden aria-labelledby="case-heading"><h2 id="case-heading"></h2><p id="case-progress" role="status"></p><label>Názov prípadu<input id="case-rename" maxlength="100" required/></label><button id="case-rename-save" type="button">Uložiť názov</button>
 <details class="case-inputs"><summary>Spoločné vstupy a orientačný prepočet</summary><p>Vyplňte iba známe údaje a potvrďte ich uloženie. Prázdne pole znamená neznámu hodnotu, nula je platný vstup. Náklady v iných kalkulačkách prevezmete výslovným tlačidlom.</p><form id="case-values"><div class="value-grid">{Object.entries(VALUE_FIELDS).map(([id,f])=><label data-value-field={id}>{f.label}<input id={`case-${id}`} name={id} type="number" min={id==='loanYears'?'0.08333333333333333':'0'} max={f.max} step={id==='loanYears'?'any':id==='annualKm'?'1':'0.01'} inputmode="decimal"/></label>)}</div><button type="submit">Uložiť spoločné vstupy</button><button type="button" id="case-values-clear">Vymazať vstupy prípadu</button></form><div id="case-projection" role="status"></div><p class="note">Orientačný prepočet používa anuitnú splátku bez poplatkov a poistenia úveru. Pri aute zahŕňa iba zadaný servis a poistenie, palivo a ostatné výdavky doplňte v kalkulačke. Pri bývaní doplňte prevádzku v nákladoch na bývanie. Nejde o ponuku ani schválenie úveru.</p></details>
-<section aria-labelledby="case-deadlines-heading"><h3 id="case-deadlines-heading">Termíny tohto prípadu</h3><div id="case-deadlines"></div><p><a href="/kalendar/">Pridať alebo upraviť termín v kalendári</a> · Pri ukladaní výslovne zvoľte priradenie k aktívnemu prípadu.</p></section>
+<section aria-labelledby="case-deadlines-heading"><h3 id="case-deadlines-heading">Termíny tohto prípadu</h3><div id="case-deadlines"></div><p><a href="/moje-centrum/kalendar/">Pridať alebo upraviť termín v kalendári</a> · Pri ukladaní výslovne zvoľte priradenie k aktívnemu prípadu.</p></section>
 <h3>Postup k výsledku</h3><p>Otvorenie nástroja krok automaticky nedokončí. Označte iba to, čo ste skutočne vybavili.</p><ol id="case-steps"></ol>
-<div class="case-actions"><button type="button" id="case-export">Stiahnuť prehľad prípadu (.txt)</button><button type="button" id="case-delete">Odstrániť tento prípad</button></div><p>Pre bezpečný prenos všetkých údajov použite <a href="/zaloha/">šifrovanú zálohu</a>.</p>
+<div class="case-actions"><button type="button" id="case-export">Stiahnuť prehľad prípadu (.txt)</button><button type="button" id="case-delete">Odstrániť tento prípad</button></div><p>Pre bezpečný prenos všetkých údajov použite <a href="/moje-centrum/zaloha/">šifrovanú zálohu</a>.</p>
 </section></div>
 </main>
 <script>
-import { normalizeDeadline } from '../lib/deadline-center.mjs';
-import { CASE_TEMPLATES, VALUE_FIELDS, createCase, emptyWorkspace, readWorkspace, writeWorkspace, caseProjection, WORKSPACE_KEY } from '../lib/workspace-store.mjs';
+import { normalizeDeadline } from '../../lib/deadline-center.mjs';
+import { CASE_TEMPLATES, VALUE_FIELDS, createCase, emptyWorkspace, readWorkspace, writeWorkspace, caseProjection, WORKSPACE_KEY } from '../../lib/workspace-store.mjs';
 const el=(id:string)=>document.getElementById(id)!;
 const inp=(id:string)=>el(id) as HTMLInputElement;
 let state=emptyWorkspace(); let corrupt=false; let ephemeral=false;

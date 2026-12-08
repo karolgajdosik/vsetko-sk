@@ -8,7 +8,7 @@ test('configured content sources reject untrusted and credentialed URLs', () => 
 });
 test('report uses only a concrete public route and approved step/category', () => {
   assert.equal(publicReportPath('/navody/prepis-auta/'), '/navody/prepis-auta/');
-  for (const path of ['https://evil.example/', '/navody/prepis-auta/?name=secret', '/navody/../kontakt/', '/navody/foo/#x', '//evil.example/', '/moje-situacie/']) assert.throws(() => publicReportPath(path));
+  for (const path of ['https://evil.example/', '/navody/prepis-auta/?name=secret', '/navody/../kontakt/', '/navody/foo/#x', '//evil.example/', '/moje-centrum/situacie/']) assert.throws(() => publicReportPath(path));
   assert.throws(() => reportText({path:'/navody/prepis-auta/', category:'fake'}));
   assert.throws(() => reportText({path:'/navody/prepis-auta/', category:'broken', step:'Krok 1\nsecret'}));
   assert.throws(() => reportText({path:'/navody/prepis-auta/', category:'broken', detail:'x'.repeat(1201)}));

@@ -1,0 +1,29 @@
+---
+// Shared tab bar for all personal tools under /moje-centrum/.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const tabs: [string, string][] = [
+  ['/moje-centrum/', 'Prehľad'],
+  ['/moje-centrum/kalendar/', 'Kalendár'],
+  ['/moje-centrum/dokumenty/', 'Dokumenty'],
+  ['/moje-centrum/situacie/', 'Situácie'],
+  ['/moje-centrum/zmluvy/', 'Zmluvy'],
+  ['/moje-centrum/domacnost/', 'Domácnosť'],
+  ['/moje-centrum/uspory/', 'Úspory'],
+  ['/moje-centrum/plan/', 'Plán'],
+  ['/moje-centrum/rozhodovanie/', 'Rozhodovanie'],
+  ['/moje-centrum/kontrolne-zoznamy/', 'Kontrolné zoznamy'],
+  ['/moje-centrum/zaloha/', 'Záloha'],
+];
+const isCurrent = (href: string) => href === '/moje-centrum/' ? path === href : path.startsWith(href);
+---
+<nav class="mc-tabs" aria-label="Moje centrum">
+  <ul>{tabs.map(([href, label]) => <li><a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a></li>)}</ul>
+</nav>
+<style>
+.mc-tabs{margin:0 0 1.25rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border-bottom:1px solid var(--line,rgba(127,127,127,.3))}
+.mc-tabs ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;min-width:max-content}
+.mc-tabs a{background:transparent;border-radius:0;display:inline-flex;align-items:center;min-height:44px;padding:.4rem .8rem;border-bottom:3px solid transparent;text-decoration:none;color:inherit;font-weight:600;white-space:nowrap}
+.mc-tabs a:hover{border-bottom-color:currentColor}
+.mc-tabs a[aria-current="page"]{background:transparent;box-shadow:none;border-radius:0;border-bottom-color:var(--accent,#2563eb);color:var(--accent,#2563eb)}
+.mc-tabs a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:-2px}
+</style>

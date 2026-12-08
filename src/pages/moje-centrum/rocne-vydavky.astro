@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
 ---
 <Base title="Ročné a nepravidelné výdavky" description="Pripravte si rezervu na poistky, servis a ďalšie nepravidelné platby. Výpočet a údaje zostávajú vo vašom prehliadači.">
-<main id="obsah" class="wrap main annual">
-<nav aria-label="Navigácia"><a href="/moj-prehlad/">Môj prehľad</a> / Ročné výdavky</nav>
+<main id="obsah" class="wrap main annual"><MojeCentrumTabs />
+<nav aria-label="Navigácia"><a href="/moje-centrum/prehlad/">Môj prehľad</a> / Ročné výdavky</nav>
 <h1>Ročné a nepravidelné výdavky</h1><p class="intro">Koľko odkladať na najbližšiu poistku, servis alebo školské výdavky? Každú platbu zadajte samostatne s jej konkrétnym termínom.</p>
 <p class="note">Údaje sa ukladajú iba v tomto prehliadači. Výdavky sa automaticky neopakujú a nič sa nepripočítava do vášho rozpočtu. Existujúce platby nezadávajte dvakrát.</p>
 <p id="annual-status" role="status" aria-live="polite"></p>
@@ -18,10 +19,10 @@ import Base from '../layouts/Base.astro';
 <p id="annual-summary" role="status"></p><ul id="annual-list"></ul>
 <p>Ročný súčet zahŕňa presne raz všetky zadané platby s termínom v roku dátumu výpočtu, aj už minulých. Nie je to ďalšia suma na pripočítanie k plánovanému odkladaniu. Celkové odkladanie zahŕňa všetky budúce zadané platby, aj v nasledujúcich rokoch.</p>
 </section>
-<section class="panel"><h2>Prijať plán ako úlohu</h2><p>Do osobného centra pridáme jednu úlohu s aktuálnou sumou odkladania. Rozpočet sa nezmení. Ak už taká úloha existuje, nepridáme ju znova.</p><label class="consent"><input id="annual-consent" type="checkbox" /> Chcem pridať túto úlohu do svojho osobného centra.</label><button id="annual-task" type="button">Pridať úlohu</button><p><a href="/moje-centrum/#ulohy">Moje úlohy</a> · <a href="/financie/kontrola/">Kontrola financií</a> · <a href="/zaloha/">Šifrovaná záloha</a></p></section>
+<section class="panel"><h2>Prijať plán ako úlohu</h2><p>Do osobného centra pridáme jednu úlohu s aktuálnou sumou odkladania. Rozpočet sa nezmení. Ak už taká úloha existuje, nepridáme ju znova.</p><label class="consent"><input id="annual-consent" type="checkbox" /> Chcem pridať túto úlohu do svojho osobného centra.</label><button id="annual-task" type="button">Pridať úlohu</button><p><a href="/moje-centrum/#ulohy">Moje úlohy</a> · <a href="/financie/kontrola/">Kontrola financií</a> · <a href="/moje-centrum/zaloha/">Šifrovaná záloha</a></p></section>
 <noscript><p>Na výpočet a uloženie je potrebný JavaScript.</p></noscript></main></Base>
 <script>
-import {ANNUAL_EXPENSES_KEY,emptyAnnualExpenses,normalizeAnnualExpenses,annualExpensePlan,addAnnualReserveTask} from '../lib/annual-expenses.mjs';
+import {ANNUAL_EXPENSES_KEY,emptyAnnualExpenses,normalizeAnnualExpenses,annualExpensePlan,addAnnualReserveTask} from '../../lib/annual-expenses.mjs';
 const get=(id:string)=>document.getElementById('annual-'+id)!;const field=(id:string)=>get(id) as HTMLInputElement;const status=(s:string)=>get('status').textContent=s;const form=get('form') as HTMLFormElement;const euro=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);let state=emptyAnnualExpenses();let writable=true;let storageSnapshot:string|null=null;
 const now=new Date();field('asof').value=String(now.getFullYear()).padStart(4,'0')+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
 try{const raw=localStorage.getItem(ANNUAL_EXPENSES_KEY);storageSnapshot=raw;if(raw!==null)state=normalizeAnnualExpenses(JSON.parse(raw));}catch{writable=false;status('Uložené údaje sa nedajú načítať. Pôvodné údaje neprepíšeme. Nové výpočty fungujú len do obnovenia stránky.');}

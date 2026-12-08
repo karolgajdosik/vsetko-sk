@@ -47,7 +47,7 @@ export async function checkV3Acceptance(browser, base) {
       await page.locator('#years').fill('0');
       assert.match(await page.locator('#tco-winner').textContent(), /neplatné vstupy/);
 
-      await page.goto(base + '/kalendar/', {waitUntil: 'load'});
+      await page.goto(base + '/moje-centrum/kalendar/', {waitUntil: 'load'});
       await page.evaluate(() => localStorage.removeItem('v24-personal-center-v1'));
       await page.reload({waitUntil: 'load'});
       await page.locator('#calendar-title').fill('Akceptácia V3, termín; test');
@@ -85,7 +85,7 @@ export async function checkV3Acceptance(browser, base) {
       page.off('request', inspect);
 
       // Structural checks are a baseline; they do not constitute a full WCAG audit.
-      for (const route of ['/kalkulacky/cista-mzda/', '/kalkulacky/naklady-na-byvanie/', '/auto/porovnanie-nakladov/', '/kalendar/', '/generator-reklamacie/', '/metriky/']) {
+      for (const route of ['/kalkulacky/cista-mzda/', '/kalkulacky/naklady-na-byvanie/', '/auto/porovnanie-nakladov/', '/moje-centrum/kalendar/', '/generator-reklamacie/', '/metriky/']) {
         const response = await page.goto(base + route, {waitUntil: 'load'});
         assert.equal(response.status(), 200, route);
         assert.equal(await page.locator('h1').count(), 1, route);

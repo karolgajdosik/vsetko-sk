@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 export async function checkActionPlan(browser,origin){
  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{
-  await page.goto(new URL('/moj-plan/',origin).href);
+  await page.goto(new URL('/moje-centrum/plan/',origin).href);
   await page.locator('#plan-import').click();assert.match(await page.locator('#plan-import-status').innerText(),/Najprv potvrďte/);
   for(const [key,value] of Object.entries({income:2500,expenses:1800,reserve:1000,monthlySaving:200,targetMonths:3}))await page.locator('#plan-'+key).fill(String(value));
   await page.locator('#plan-form button[type=submit]').click();assert.match(await page.locator('#plan-summary').innerText(),/22 mesiacov/);

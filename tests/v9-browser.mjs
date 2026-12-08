@@ -7,7 +7,7 @@ try {
  const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const open=async path=>{assert.equal((await page.goto(origin+path)).status(),200);};
- await open('/domacnost/');
+ await open('/moje-centrum/domacnost/');
  await page.evaluate(data=>{for(const [k,v] of Object.entries(data))localStorage.setItem(k,JSON.stringify(v));},v7Entries);
  await page.reload();
  const before=await page.evaluate(()=>localStorage.getItem('v24-v7-contract-end-v1'));
@@ -34,13 +34,13 @@ try {
  await page.locator('#finance-year').fill('2027');await page.locator('#scenario-run').click();assert.match(await page.locator('#finance-summary').innerText(),/200/);
  for(const width of [360,390,1280]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
  const saved=await page.evaluate(()=>localStorage.getItem('v24-household-v9'));
- await open('/zaloha/');await page.locator('#backup-export-password').fill('Bezpecna-domacnost-123');await page.locator('#backup-export-repeat').fill('Bezpecna-domacnost-123');
+ await open('/moje-centrum/zaloha/');await page.locator('#backup-export-password').fill('Bezpecna-domacnost-123');await page.locator('#backup-export-repeat').fill('Bezpecna-domacnost-123');
  const downloading=page.waitForEvent('download');await page.locator('#backup-export').click();const file=await (await downloading).path();
  await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('#backup-file').setInputFiles(file);await page.locator('#backup-import-password').fill('Bezpecna-domacnost-123');await page.locator('#backup-preview').click();await page.locator('#backup-confirm-panel').waitFor({state:'visible'});
  assert.equal(await page.evaluate(()=>localStorage.getItem('v24-household-v9')),null);
  await page.locator('#backup-mode').selectOption('local');await page.locator('#backup-confirm').check();await page.locator('#backup-restore').click();
  assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('v24-household-v9'))),JSON.parse(saved));
- await open('/domacnost/');assert.match(await page.locator('#document-list').innerText(),/protokol.txt/);
+ await open('/moje-centrum/domacnost/');assert.match(await page.locator('#document-list').innerText(),/protokol.txt/);
  assert.deepEqual(errors,[]);
  console.log('V9: activation, four journeys, document, completion, finances, mobile layout and encrypted merge/restore passed.');
 } finally {await browser.close();}

@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
 ---
 <Base title="Import výdavkov z CSV" description="Lokálny import bankových transakcií: mapovanie stĺpcov, kontrola kategórií a potvrdený prenos mesačného rozpočtu.">
-<main id="obsah" class="wrap main csv-import">
-<nav aria-label="Navigácia"><a href="/moj-prehlad/">Môj prehľad</a> / Import výdavkov</nav>
+<main id="obsah" class="wrap main csv-import"><MojeCentrumTabs />
+<nav aria-label="Navigácia"><a href="/moje-centrum/prehlad/">Môj prehľad</a> / Import výdavkov</nav>
 <h1>Import výdavkov z CSV</h1>
 <p class="intro">Nahrajte export, skontrolujte znamienka a kategórie a preneste vybraný mesiac do rozpočtu.</p>
 <p class="note">Súbor a jednotlivé transakcie zostávajú iba v pamäti tejto stránky. Neodosielajú sa a neukladajú sa. Po obnovení stránky sa vymažú. Prenáša sa iba potvrdený mesačný súhrn. Nepotrebujete prihlasovacie údaje banky.</p>
@@ -23,11 +24,11 @@ import Base from '../layouts/Base.astro';
 <h3>Mesačný súhrn</h3><p id="csv-summary" aria-live="polite"></p><ul id="csv-budget"></ul>
 <label class="consent"><input id="csv-confirm" type="checkbox" /> Skontroloval/a som znamienka, kategórie, duplicity a celý vybraný mesiac. Súhlasím s nahradením všetkých šiestich položiek rozpočtu týmto súhrnom.</label>
 <button id="csv-transfer" type="button" disabled>Nahradiť rozpočet vybraným mesiacom</button><p>Opakovaný prenos ten istý rozpočet nahradí; sumy sa nepripočítavajú. Úlohy a termíny sa zachovajú. V súbore môžu chýbať hotovostné platby alebo iné účty.</p>
-<p><a href="/moje-centrum/">Skontrolovať osobné centrum</a> · <a href="/financie/kontrola/">Kontrola financií</a> · <a href="/moj-plan/">Odporúčané kroky</a></p>
+<p><a href="/moje-centrum/">Skontrolovať osobné centrum</a> · <a href="/financie/kontrola/">Kontrola financií</a> · <a href="/moje-centrum/plan/">Odporúčané kroky</a></p>
 </section><p id="csv-status" role="status"></p><noscript><p>Import vyžaduje JavaScript. Bez neho sa súbor nespracuje.</p></noscript>
 </main></Base>
 <script>
-import {parseTransactionCsv,mapTransactions,aggregateTransactions,transferImportedBudget,IMPORT_CATEGORIES,CSV_MAX_BYTES} from '../lib/transaction-csv.mjs';
+import {parseTransactionCsv,mapTransactions,aggregateTransactions,transferImportedBudget,IMPORT_CATEGORIES,CSV_MAX_BYTES} from '../../lib/transaction-csv.mjs';
 const el=(id:string)=>document.getElementById(id)!;
 const select=(id:string)=>el(id) as HTMLSelectElement;
 const input=(id:string)=>el(id) as HTMLInputElement;

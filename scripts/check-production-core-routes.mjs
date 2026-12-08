@@ -11,10 +11,10 @@ export const expectedHeadings = Object.freeze({
   '/ai/': 'Spýtajte sa asistenta',
   '/aplikacia/': 'VŠETKO24 do mobilu',
   '/auto/moje-auto/': 'Moje auto',
-  '/dokumenty/': 'Generátor dokumentov',
+  '/moje-centrum/dokumenty/': 'Generátor dokumentov',
   '/financie/prehlad/': 'Váš finančný prehľad',
-  '/kalendar/': 'Kalendár povinností',
-  '/moj-prehlad/': 'Môj prehľad',
+  '/moje-centrum/kalendar/': 'Kalendár povinností',
+  '/moje-centrum/prehlad/': 'Môj prehľad',
   '/novinky/': 'Viac prehľadu, menej hľadania',
   '/porovnavace/': 'Porovnávač nákladov služieb',
 });

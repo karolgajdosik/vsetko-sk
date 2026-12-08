@@ -13,7 +13,7 @@ try {
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  let personalRequests=0;
  page.on('request',req=>{if(new URL(req.url()).pathname.startsWith('/api/'))personalRequests++;});
- await page.goto(origin+'/moje-situacie/');
+ await page.goto(origin+'/moje-centrum/situacie/');
  await page.locator('#case-title').fill('Rodinné auto');
  await page.locator('#case-create button').click();
  await page.locator('#case-detail').waitFor({state:'visible'});
@@ -48,7 +48,7 @@ try {
  await context.close();
  const blocked=await browser.newContext({viewport:{width:390,height:844}});
  await blocked.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError');}});});
- const bp=await blocked.newPage();await bp.goto(origin+'/moje-situacie/');await bp.locator('#case-create button').click();assert.equal(await bp.locator('#case-detail').isVisible(),true);assert.match(await bp.locator('#workspace-status').innerText(),/dočasné/);await blocked.close();
+ const bp=await blocked.newPage();await bp.goto(origin+'/moje-centrum/situacie/');await bp.locator('#case-create button').click();assert.equal(await bp.locator('#case-detail').isVisible(),true);assert.match(await bp.locator('#workspace-status').innerText(),/dočasné/);await blocked.close();
  console.log('PASS V5 saved cases, isolated progress, projection, reload, TXT export, local correction report and blocked-storage fallback');
  await checkWorkspaceTransfer(browser,origin);
  await checkV5Deadlines(browser,origin);

@@ -3,7 +3,7 @@ export async function checkSavingsCenter(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const euro = value => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(value);
   try {
-    const response = await page.goto(new URL('/centrum-uspor/', origin).href);
+    const response = await page.goto(new URL('/moje-centrum/uspory/', origin).href);
     assert.equal(response.status(), 200);
     await page.locator('#savings-import').click();
     assert.match(await page.locator('#savings-import-status').innerText(), /Najprv potvrďte/);

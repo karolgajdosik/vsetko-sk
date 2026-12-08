@@ -143,7 +143,7 @@ test('navigation highlights parent sections on nested routes without marking hom
  assert.equal(isActiveNav('/financie/porovnanie-hypotek/', '/'), false);
  assert.equal(isActiveNav('/', '/'), true);
  assert.equal(isActiveNav('/auto/', '/financie/'), false);
- assert.equal(isActiveNav('/domacnost/', '/domacnost/'), true);
+ assert.equal(isActiveNav('/moje-centrum/domacnost/', '/moje-centrum/domacnost/'), true);
  assert.match(read('src/components/SiteHeader.astro'), /aria-current=\{active\(href\)/);
 });
 
