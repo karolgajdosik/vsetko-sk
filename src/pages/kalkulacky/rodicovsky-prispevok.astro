@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Rodičovský príspevok 2026 a 2027 – kalkulačka" description="Vypočítajte rodičovský príspevok: 500,10 € alebo 364,80 € v roku 2026, 519,60 € alebo 379 € od 1. 1. 2027, so zvýšením o 25 % pri dvojčatách a viacerčatách." updated="8. 12. 2026" sourceLinks={[{label: "MPSVR SR – výška rodičovského príspevku", url: "https://www.employment.gov.sk/sk/rodina-socialna-pomoc/podpora-rodinam-detmi/penazna-pomoc/rodicovsky-prispevok/vyska-prispevku.html"}, {label: "Opatrenie MPSVR SR č. 306/2026 Z. z. (sumy od 1. 1. 2027)", url: "https://static.slov-lex.sk/pdf/SK/ZZ/2026/306/ZZ_2026_306_20270101.pdf"}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Rodičovský príspevok</nav>
+    <p class="eyebrow">Rodina · dávky 2026 a 2027 · bezplatne</p>
+    <h1>Koľko je rodičovský príspevok?</h1>
+    <p class="intro">Zistite mesačnú sumu rodičovského príspevku podľa toho, či ste predtým poberali materské, a koľko detí sa narodilo naraz. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="rp-input-heading">
+        <h2 id="rp-input-heading">Vaše údaje</h2>
+        <form id="rp-form" novalidate>
+          <label class="input-label" for="rp-year">Obdobie</label>
+          <select id="rp-year"><option value="2026">Rok 2026</option><option value="2027">Od 1. 1. 2027</option></select>
+          <label class="paycheck-choice"><input id="rp-maternity" type="checkbox" checked /> Pred rodičovským príspevkom som poberal(a) materské alebo obdobnú dávku</label>
+          <label class="input-label" for="rp-children">Počet súčasne narodených detí, o ktoré sa staráte</label>
+          <select id="rp-children"><option value="1">1 dieťa</option><option value="2">2 deti (dvojčatá)</option><option value="3">3 deti (trojčatá)</option><option value="4">4 deti</option></select>
+          <p role="alert" id="rp-error" hidden>Skontrolujte zadané údaje.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> spĺňate podmienky nároku (riadna starostlivosť o dieťa do 3 rokov, pri dlhodobo nepriaznivom zdravotnom stave do 6 rokov). Zvýšenie pri viacerých deťoch je zaokrúhlené na 10 centov. Nárok a sumu posúdi úrad práce, sociálnych vecí a rodiny.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="rp-result-heading">
+        <h2 id="rp-result-heading">Výsledok</h2>
+        <p class="result-label">Rodičovský príspevok mesačne</p>
+        <output id="rp-monthly" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Základná suma</span><strong id="rp-base">—</strong></div>
+          <div><span>Zvýšenie za ďalšie deti</span><strong id="rp-increase">—</strong></div>
+          <div><span>Za 12 mesiacov</span><strong id="rp-yearly">—</strong></div>
+        </div>
+        <p class="muted" id="rp-note"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="rp-method-heading">
+      <h2 id="rp-method-heading">Ako sa rodičovský príspevok určuje</h2>
+      <p>Rodičovský príspevok má dve sumy. <strong>Vyššia</strong> patrí rodičovi, ktorý pred vznikom nároku poberal materské (alebo obdobnú dávku z iného členského štátu EÚ). <strong>Nižšia</strong> patrí ostatným. V roku 2026 sú sumy <strong>500,10 €</strong> a <strong>364,80 €</strong>. Od 1. 1. 2027 ich opatrenie č. 306/2026 Z. z. zvyšuje na <strong>519,60 €</strong> a <strong>379 €</strong>.</p>
+      <p>Ak sa narodili dve alebo viac detí naraz, suma sa zvyšuje o 25 % za každé ďalšie súčasne narodené dieťa. Ak oprávnená osoba zanedbáva povinnú školskú dochádzku iného dieťaťa, príspevok sa znižuje o polovicu.</p>
+      <p>Sumy sa menia každý rok od 1. januára podľa koeficientu úpravy životného minima. Nové sumy vyhlasuje ministerstvo opatrením v Zbierke zákonov.</p>
+      <h3>Príklad</h3>
+      <p>Matka, ktorá poberala materské, dostane v roku 2026 rodičovský príspevok 500,10 € mesačne, teda 6 001,20 € za rok. Od januára 2027 to bude 519,60 € mesačne. Pri dvojčatách je suma v roku 2026 približne 625,10 €.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="rp-faq-heading">
+      <h2 id="rp-faq-heading">Časté otázky</h2>
+      <h3>Kde o príspevok požiadam?</h3>
+      <p>Na úrade práce, sociálnych vecí a rodiny podľa trvalého pobytu, písomne alebo elektronicky. Potrebné doklady a spôsob podania overte na stránke úradu práce.</p>
+      <h3>Môžem pri rodičovskom príspevku pracovať?</h3>
+      <p>Áno, zárobková činnosť nárok neruší. Podmienkou je zabezpečiť riadnu starostlivosť o dieťa, napríklad inou plnoletou osobou alebo v zariadení.</p>
+      <h3>Dokedy sa príspevok vypláca?</h3>
+      <p>Spravidla do troch rokov veku dieťaťa, pri dlhodobo nepriaznivom zdravotnom stave dieťaťa do šiestich rokov.</p>
+      <p class="muted">Sumy overené 8. 12. 2026 na stránke MPSVR SR a v Zbierke zákonov. Výsledok je orientačný. Pozrite si aj <a href="/kalkulacky/materska/">kalkulačku materského</a>.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { parentalAllowance } from '../../lib/work-benefits.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value;
+    function calculate() {
+      const r = parentalAllowance({ year: Number(val('rp-year')), hadMaternity: (document.getElementById('rp-maternity') as HTMLInputElement).checked, children: Number(val('rp-children')) });
+      out('rp-error').hidden = Boolean(r);
+      if (!r) return;
+      out('rp-monthly').textContent = money.format(r.monthly);
+      out('rp-base').textContent = money.format(r.base);
+      out('rp-increase').textContent = money.format(r.increase);
+      out('rp-yearly').textContent = money.format(r.yearly);
+      out('rp-note').textContent = val('rp-year') === '2027' ? 'Sumy od 1. 1. 2027 podľa opatrenia č. 306/2026 Z. z.' : '';
+    }
+    const form = document.getElementById('rp-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>

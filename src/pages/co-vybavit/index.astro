@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import months from '../../data/monthly-tasks.json';
+---
+<Base title="Čo treba vybaviť tento mesiac" description="Mesačný prehľad termínov a povinností na Slovensku: ročné zúčtovanie, daňové priznanie, 2 % dane, zmena zdravotnej poisťovne, odvody živnostníkov a príprava auta na zimu.">
+<main class="wrap main" id="obsah">
+  <p class="eyebrow">Mesačný prehľad · bez registrácie</p>
+  <h1>Čo treba vybaviť tento mesiac</h1>
+  <p class="intro">Prehľad dôležitých termínov a pripomienok na každý mesiac. Termíny vychádzajú z návodov na tomto portáli a ich oficiálnych zdrojov. Prehľad môžete odoberať cez <a href="/co-vybavit/rss.xml">RSS</a> v čítačke noviniek; nepotrebujete e-mail ani registráciu.</p>
+  <div class="month-list">
+    {months.map(month => (
+      <section class="panel month" id={'m-' + month.month} data-month={month.month} aria-labelledby={'h-' + month.month}>
+        <h2 id={'h-' + month.month}>{month.title}</h2>
+        <ul>{month.items.map(item => <li>{item.text} <a href={item.href}>Podrobnosti</a></li>)}</ul>
+      </section>
+    ))}
+  </div>
+  <p class="note">Prehľad je orientačný. Lehoty a podmienky vždy overte v príslušnom návode a na oficiálnej stránke úradu. Vlastné termíny si pridajte do <a href="/moje-centrum/kalendar/">kalendára povinností</a>.</p>
+</main>
+<script>
+const now = new Date();
+const key = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+const current = document.querySelector<HTMLElement>(`[data-month="${key}"]`);
+if (current) {
+  current.classList.add('is-current');
+  const badge = document.createElement('span'); badge.className = 'tag'; badge.textContent = 'Tento mesiac';
+  current.querySelector('h2')?.append(' ', badge);
+  document.querySelector('.month-list')?.prepend(current);
+}
+</script>
+<style>
+.month-list{display:grid;gap:1rem;margin:1.5rem 0}
+.month h2{margin-top:0}
+.month ul{margin:0;padding-left:1.2rem;line-height:1.7}
+.month li{margin-bottom:.4rem}
+:global(.month.is-current){border:2px solid var(--accent,#2563eb)}
+</style>
+</Base>

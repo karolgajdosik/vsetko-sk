@@ -23,11 +23,15 @@ export function rateLimited(key,now=Date.now()){
 const GUIDE_STEPS=new Map(Object.entries(STEPS));
 // Crude Slovak stemming: compare word prefixes so "hypotéku", "hypotéky" and "hypotekárna" match.
 const stem=w=>w.length>5?w.slice(0,Math.max(4,w.length-3)):w;
+// Short abbreviations people really type (PN = práceneschopnosť); matched as whole words in rankCatalog.
+const SHORT=new Set(['pn']);
+export const questionWords=q=>norm(q).split(/\s+/).filter(w=>(w.length>2||SHORT.has(w))&&!STOP.has(w));
 export function rankCatalog(catalog,words,isLostId=false){
  const stems=[...new Set(words.map(stem))];
  return catalog.map(item=>{
   const title=norm(item.title),body=norm(item.description+' '+item.keywords);
-  const score=stems.reduce((n,w)=>n+(title.includes(w)?2:body.includes(w)?1:0),0)+(isLostId&&item.url==='/navody/strata-obcianskeho-preukazu/'?100:0);
+  const has=(text,w)=>w.length<3?(' '+text+' ').includes(' '+w+' '):text.includes(w);
+  const score=stems.reduce((n,w)=>n+(has(title,w)?2:has(body,w)?1:0),0)+(isLostId&&item.url==='/navody/strata-obcianskeho-preukazu/'?100:0);
   return {...item,score};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.url.localeCompare(b.url)).slice(0,5).map(({title,url,description,score})=>({title,url,description,score}));
 }
@@ -49,7 +53,7 @@ export async function onRequestPost({request,env}){
  if(!env.AI)return reply({error:'AI asistent ešte nie je aktivovaný. Použite fulltextové vyhľadávanie.',code:'not_configured'},503);
  // Server-owned source catalog built from the published portal index; never trust user-provided context for AI grounding.
  const catalog=CATALOG;
- const words=norm(question).split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+ const words=questionWords(question);
  const normalized=norm(question);
  const isLostId=/(strat|ukrad|odcudz)/.test(normalized)&&/(obciansk|obciank|preukaz)/.test(normalized);
  const ranked=rankCatalog(catalog,words,isLostId);

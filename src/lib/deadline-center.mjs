@@ -49,3 +49,12 @@ export function createDeadlineCalendar(values, now = new Date()) {
   lines.push('END:VCALENDAR');
   return lines.map(foldIcsLine).join('\r\n') + '\r\n';
 }
+// Deadlines inside their chosen reminder window (or overdue by at most a week). Data never leaves the browser.
+export function dueReminders(values, today) {
+  if (!Array.isArray(values)) return [];
+  return values.map(normalizeDeadline).filter(item => item && item.reminderDays > 0)
+    .map(item => ({ ...item, timing: deadlineTiming(item.date, today) }))
+    .filter(item => item.timing && item.timing.days >= -7 && item.timing.days <= item.reminderDays)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+export const REMINDER_NOTIFY_KEY = 'v24-reminder-notifications-v1';

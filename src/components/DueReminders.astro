@@ -1,0 +1,39 @@
+---
+// Shows deadlines from the private calendar that are inside their reminder window.
+// Reads only localStorage; optional system notifications are shown by the browser while the site is open.
+---
+<aside class="due-reminders panel" id="due-reminders" aria-labelledby="due-reminders-title" hidden>
+  <h2 id="due-reminders-title">Blížia sa vaše termíny</h2>
+  <ul id="due-reminders-list"></ul>
+  <p class="note"><a href="/moje-centrum/kalendar/">Otvoriť kalendár povinností</a> · Údaje sú uložené iba v tomto prehliadači.</p>
+</aside>
+<script>
+import { dueReminders, REMINDER_NOTIFY_KEY } from '../lib/deadline-center.mjs';
+const box = document.getElementById('due-reminders');
+const localDay = (d: Date) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+try {
+  const raw = JSON.parse(localStorage.getItem('v24-personal-center-v1') || 'null');
+  const today = localDay(new Date());
+  const due = raw && Array.isArray(raw.deadlines) ? dueReminders(raw.deadlines, today) : [];
+  if (box && due.length) {
+    const list = document.getElementById('due-reminders-list')!;
+    for (const item of due.slice(0, 5)) {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong'); strong.textContent = item.title;
+      li.append(strong, ' – ' + item.timing.label);
+      list.append(li);
+    }
+    box.hidden = false;
+    const settings = JSON.parse(localStorage.getItem(REMINDER_NOTIFY_KEY) || '{}');
+    if (settings.enabled && settings.lastShown !== today && 'Notification' in window && Notification.permission === 'granted') {
+      new Notification('VŠETKO24: ' + due.length + (due.length === 1 ? ' blížiaci sa termín' : ' blížiace sa termíny'), { body: due.slice(0, 3).map(item => item.title + ' (' + item.timing.label + ')').join('\n'), tag: 'v24-due' });
+      localStorage.setItem(REMINDER_NOTIFY_KEY, JSON.stringify({ ...settings, lastShown: today }));
+    }
+  }
+} catch { /* storage unavailable or unreadable: no reminders */ }
+</script>
+<style>
+.due-reminders{margin:1rem 0;border-left:4px solid var(--accent,#2563eb)}
+.due-reminders h2{margin:0 0 .5rem;font-size:1.15rem}
+.due-reminders ul{margin:0 0 .5rem;padding-left:1.2rem;line-height:1.7}
+</style>

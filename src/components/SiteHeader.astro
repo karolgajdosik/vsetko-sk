@@ -2,7 +2,7 @@
 import { isActiveNav } from '../lib/navigation.mjs';
 const path = Astro.url.pathname;
 const active = (href: string) => isActiveNav(path, href);
-const discover = [['/financie/','Financie'],['/auto/','Auto'],['/urady/','Úrady'],['/sprievodca/','Životné situácie'],['/navody/','Návody'],['/data/','Dáta'],['/novinky/','Nové nástroje'],['/faq/','Časté otázky']];
+const discover = [['/financie/','Financie'],['/auto/','Auto'],['/urady/','Úrady'],['/sprievodca/','Životné situácie'],['/navody/','Návody'],['/data/','Dáta'],['/co-vybavit/','Čo vybaviť tento mesiac'],['/novinky/','Nové nástroje'],['/faq/','Časté otázky']];
 const tools = [['/sluzby/','Všetky služby'],['/kalkulacky/','Kalkulačky'],['/hladat/','Hľadať'],['/ai/','VŠETKO AI'],['/moje-centrum/','Moje centrum']];
 ---
 <header class="top orbit-header"><div class="wrap topinner">

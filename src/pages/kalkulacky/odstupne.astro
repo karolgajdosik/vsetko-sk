@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Odstupné a výpovedná doba – kalkulačka podľa Zákonníka práce" description="Zistite minimálnu výpovednú dobu a odstupné podľa § 62 a § 76 Zákonníka práce: podľa dĺžky pracovného pomeru, dôvodu skončenia a toho, či ide o výpoveď alebo dohodu." updated="8. 12. 2026" sourceLinks={[{label: "Zákonník práce (zákon č. 311/2001 Z. z.) – Slov-Lex", url: "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/"}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Odstupné</nav>
+    <p class="eyebrow">Práca · skončenie pracovného pomeru · bezplatne</p>
+    <h1>Koľko je odstupné a výpovedná doba?</h1>
+    <p class="intro">Zadajte priemerný mesačný zárobok, dĺžku pracovného pomeru a spôsob skončenia. Kalkulačka ukáže zákonné minimum odstupného a výpovednej doby. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="od-input-heading">
+        <h2 id="od-input-heading">Vaše údaje</h2>
+        <form id="od-form" novalidate>
+          <label class="input-label" for="od-wage">Priemerný mesačný zárobok (€)</label>
+          <input id="od-wage" type="number" min="0" max="100000" step="0.01" value="1500" inputmode="decimal" required />
+          <p class="muted">Priemerný zárobok počíta zamestnávateľ spravidla z predchádzajúceho kalendárneho štvrťroka. Hrubá mzda je dobrý odhad.</p>
+          <label class="input-label" for="od-years">Ako dlho trval pracovný pomer (roky)</label>
+          <input id="od-years" type="number" min="0" max="60" step="0.5" value="7" inputmode="decimal" required />
+          <label class="input-label" for="od-reason">Dôvod skončenia</label>
+          <select id="od-reason">
+            <option value="org">Organizačné dôvody (zrušenie, premiestnenie, nadbytočnosť)</option>
+            <option value="health">Zdravotné dôvody podľa lekárskeho posudku</option>
+            <option value="injury">Pracovný úraz alebo choroba z povolania</option>
+            <option value="other">Iný dôvod výpovede zo strany zamestnávateľa</option>
+            <option value="employee">Výpoveď dávam ja (zamestnanec)</option>
+          </select>
+          <label class="input-label" for="od-form">Spôsob skončenia</label>
+          <select id="od-form"><option value="notice">Výpoveď</option><option value="agreement">Dohoda</option></select>
+          <p role="alert" id="od-error" hidden>Zadajte nezápornú mzdu a dĺžku pracovného pomeru do 60 rokov.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> zákonné minimum. Pracovná zmluva alebo kolektívna zmluva môže určiť viac. Odstupné nepatrí napríklad pri skončení v skúšobnej dobe; posúdenie konkrétneho prípadu patrí zamestnávateľovi, inšpektorátu práce alebo súdu.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="od-result-heading">
+        <h2 id="od-result-heading">Výsledok</h2>
+        <p class="result-label">Minimálne odstupné</p>
+        <output id="od-amount" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Násobok priemerného zárobku</span><strong id="od-multiple">—</strong></div>
+          <div><span>Minimálna výpovedná doba</span><strong id="od-notice">—</strong></div>
+        </div>
+        <p class="muted" id="od-note"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="od-method-heading">
+      <h2 id="od-method-heading">Ako sa odstupné a výpovedná doba určujú</h2>
+      <p><strong>Výpovedná doba</strong> (§ 62) je najmenej jeden mesiac, ak pracovný pomer trval menej ako rok. Pri dlhšom pomere sú to dva mesiace. Ak dáva výpoveď zamestnávateľ z organizačných alebo zdravotných dôvodov a pomer trval aspoň päť rokov, sú to tri mesiace. Výpovedná doba začína plynúť prvým dňom mesiaca po doručení výpovede.</p>
+      <p><strong>Odstupné pri výpovedi</strong> z organizačných alebo zdravotných dôvodov (§ 76 ods. 1) je najmenej 1 priemerný mesačný zárobok pri pomere 2 až 5 rokov, 2 pri 5 až 10 rokoch, 3 pri 10 až 20 rokoch a 4 pri 20 a viac rokoch. Pri pomere kratšom ako dva roky zákon odstupné pri výpovedi nepriznáva.</p>
+      <p><strong>Odstupné pri dohode</strong> z rovnakých dôvodov (§ 76 ods. 2) je o jeden zárobok vyššie: 1 pri pomere kratšom ako 2 roky, 2, 3, 4 a pri 20 a viac rokoch 5 priemerných zárobkov. Výpovedná doba sa pri dohode neuplatňuje.</p>
+      <p>Pri skončení pre <strong>pracovný úraz alebo chorobu z povolania</strong> je odstupné najmenej 10-násobok priemerného zárobku, okrem prípadov, keď si úraz zamestnanec spôsobil sám porušením predpisov alebo pod vplyvom alkoholu či drog.</p>
+      <h3>Príklad</h3>
+      <p>Zamestnanec so zárobkom 1 500 €, ktorý pracoval 7 rokov a dostal výpoveď pre nadbytočnosť, má výpovednú dobu najmenej 3 mesiace a odstupné najmenej 3 000 € (2 × 1 500 €). Pri dohode z rovnakého dôvodu je odstupné najmenej 4 500 €.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="od-faq-heading">
+      <h2 id="od-faq-heading">Časté otázky</h2>
+      <h3>Kedy sa odstupné vypláca?</h3>
+      <p>Spravidla po skončení pracovného pomeru v najbližšom výplatnom termíne, ak sa zamestnávateľ so zamestnancom nedohodnú inak.</p>
+      <h3>Dostanem odstupné, keď dám výpoveď sám?</h3>
+      <p>Nie, zákon pri výpovedi zamestnanca odstupné nepriznáva. Pozrite si aj návod <a href="/navody/vypoved-a-odstupne/">Výpoveď a odstupné</a>.</p>
+      <h3>Je odstupné to isté ako odchodné?</h3>
+      <p>Nie. Odchodné patrí pri prvom skončení pracovného pomeru po vzniku nároku na starobný alebo invalidný dôchodok a riadi sa § 76a Zákonníka práce.</p>
+      <p class="muted">Pravidlá podľa § 62 a § 76 Zákonníka práce, overené 8. 12. 2026. Výsledok je orientačný a nie je právnou radou.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { severance } from '../../lib/work-benefits.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+    const val = (id: string) => (document.getElementById(id) as HTMLSelectElement).value;
+    const months = (n: number) => n === 1 ? '1 mesiac' : n + ' mesiace';
+    function calculate() {
+      const reason = val('od-reason');
+      const r = severance({ monthlyAverage: num('od-wage'), years: num('od-years'), reason, form: val('od-form') });
+      out('od-error').hidden = Boolean(r);
+      if (!r) { for (const id of ['amount','multiple','notice']) out('od-' + id).textContent = '—'; out('od-note').textContent = ''; return; }
+      out('od-amount').textContent = money.format(r.amount);
+      out('od-multiple').textContent = r.multiple ? r.multiple + ' ×' : 'nepatrí';
+      out('od-notice').textContent = r.noticeMonths ? months(r.noticeMonths) : 'pri dohode sa neuplatňuje';
+      out('od-note').textContent = reason === 'employee' ? 'Pri výpovedi zo strany zamestnanca zákon odstupné nepriznáva.' : reason === 'other' ? 'Pri výpovedi z iných dôvodov (napríklad porušenie disciplíny) zákon odstupné nepriznáva.' : 'Ide o zákonné minimum; zamestnávateľ môže dať viac.';
+    }
+    const form = document.getElementById('od-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>

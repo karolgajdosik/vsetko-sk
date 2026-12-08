@@ -8,7 +8,7 @@ const SOURCE_HOSTS = new Set([
   'nove.slovensko.sk', 'www.nove.slovensko.sk', 'www.financnasprava.sk', 'podpora.financnasprava.sk',
   'socpoist.sk', 'www.socpoist.sk', 'www.udzs-sk.sk', 'www.ives.sk', 'mirri.gov.sk',
   'www.employment.gov.sk', 'www.skgeodesy.sk', 'kataster.vugk.sk',
-  'kataster.skgeodesy.sk'
+  'kataster.skgeodesy.sk', 'www.urso.gov.sk'
 ]);
 export const REPORT_CATEGORIES = Object.freeze({
   outdated: 'Neaktuálna informácia', broken: 'Nefunkčný odkaz', other: 'Iná nepresnosť'

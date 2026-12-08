@@ -1156,5 +1156,113 @@
       "Platby poistného na starú poisťovňu po 1. januári."
     ],
     "outcome": "Od 1. januára ste poistencom zvolenej poisťovne a máte nový preukaz poistenca."
+  },
+  "vypoved-a-odstupne": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Dátum začiatku pracovného pomeru.",
+      "Doručená výpoveď alebo návrh dohody s uvedeným dôvodom.",
+      "Priemerný mesačný zárobok z výplatných pások."
+    ],
+    "detailed": [
+      {
+        "title": "Určte spôsob skončenia",
+        "body": "Pracovný pomer môže skončiť výpoveďou zamestnávateľa, výpoveďou zamestnanca alebo dohodou. Od toho závisí výpovedná doba aj nárok na odstupné.",
+        "where": "Výpoveď alebo návrh dohody."
+      },
+      {
+        "title": "Skontrolujte výpoveď",
+        "body": "Výpoveď musí byť písomná a doručená. Zamestnávateľ môže dať výpoveď len z dôvodov uvedených v zákone a dôvod musí byť v nej jasne uvedený.",
+        "where": "Doručený dokument."
+      },
+      {
+        "title": "Spočítajte výpovednú dobu",
+        "body": "Výpovedná doba je 1 mesiac pri pomere kratšom ako rok, inak 2 mesiace. Pri výpovedi zamestnávateľa z organizačných alebo zdravotných dôvodov po 5 a viac rokoch sú to 3 mesiace.",
+        "where": "Kalkulačka odstupného."
+      },
+      {
+        "title": "Overte odstupné",
+        "body": "Pri výpovedi pre zrušenie, premiestnenie, nadbytočnosť alebo zdravotné dôvody patrí odstupné od 2 rokov trvania pomeru; pri dohode z rovnakých dôvodov aj pri kratšom pomere.",
+        "where": "§ 76 Zákonníka práce."
+      }
+    ],
+    "pitfalls": [
+      "Podpis dohody bez uvedeného dôvodu, ktorý zakladá nárok na odstupné.",
+      "Nesprávne počítaná výpovedná doba od dňa doručenia namiesto od prvého dňa nasledujúceho mesiaca.",
+      "Zámena odstupného s odchodným."
+    ],
+    "outcome": "Viete, kedy pracovný pomer skončí a aké minimálne odstupné vám patrí."
+  },
+  "zmena-dodavatela-energii": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Číslo odberného miesta (EIC) z faktúry.",
+      "Ročná spotreba elektriny alebo plynu.",
+      "Doba trvania a výpovedná lehota súčasnej zmluvy."
+    ],
+    "detailed": [
+      {
+        "title": "Zistite svoju spotrebu",
+        "body": "Ročnú spotrebu a číslo odberného miesta nájdete na vyúčtovacej faktúre. Bez nich nemôžete ponuky férovo porovnať.",
+        "where": "Vyúčtovacia faktúra."
+      },
+      {
+        "title": "Porovnajte ponuky",
+        "body": "Pri každej ponuke spočítajte ročnú cenu pri vašej spotrebe vrátane mesačných poplatkov a sledujte viazanosť a cenu po skončení akcie.",
+        "where": "Cenníky dodávateľov."
+      },
+      {
+        "title": "Uzavrite novú zmluvu",
+        "body": "Zmenu dodávateľa zabezpečí registrácia nového dodávateľa na vašom odbernom mieste. Pôvodný dodávateľ ju podľa zákona nemôže namietať.",
+        "where": "Nový dodávateľ."
+      },
+      {
+        "title": "Skontrolujte koniec starej zmluvy",
+        "body": "Ak sa nový dodávateľ zaregistruje pred skončením starej zmluvy, pôvodný dodávateľ môže žiadať náhradu škody. Termín zmeny preto zlaďte s koncom starej zmluvy.",
+        "where": "Súčasná zmluva a obchodné podmienky."
+      }
+    ],
+    "pitfalls": [
+      "Porovnanie len ceny za kWh bez mesačných poplatkov.",
+      "Predčasná zmena počas viazanosti.",
+      "Zabudnutý stav meračov ku dňu zmeny."
+    ],
+    "outcome": "Prejdete k novému dodávateľovi bez výpadku dodávky a bez zbytočných sankcií."
+  },
+  "najomna-zmluva": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Overený vlastník bytu z katastra.",
+      "Dohodnutá výška nájomného, záloh a zábezpeky.",
+      "Stav meračov a zoznam vybavenia bytu."
+    ],
+    "detailed": [
+      {
+        "title": "Overte prenajímateľa",
+        "body": "Na liste vlastníctva overte, kto je vlastníkom bytu. Ak byt prenajíma niekto iný, vyžiadajte si jeho oprávnenie.",
+        "where": "Kataster nehnuteľností."
+      },
+      {
+        "title": "Dohodnite obsah zmluvy",
+        "body": "Zmluva má jasne určiť byt, nájomné, zálohy na služby, splatnosť, dobu nájmu, zábezpeku a podmienky skončenia. Uzavrite ju písomne.",
+        "where": "Nájomná zmluva."
+      },
+      {
+        "title": "Spíšte preberací protokol",
+        "body": "Pri odovzdaní kľúčov zapíšte stav meračov, vybavenie a poškodenia a pripojte fotografie. Protokol podpíšu obe strany.",
+        "where": "Pri odovzdaní bytu."
+      },
+      {
+        "title": "Ukončenie nájmu",
+        "body": "Nájom na dobu určitú skončí uplynutím doby. Pri výpovedi je lehota najmenej tri mesiace a začína plynúť prvým dňom mesiaca po doručení výpovede, ak zmluva neurčuje dlhšiu.",
+        "where": "§ 710 Občianskeho zákonníka."
+      }
+    ],
+    "pitfalls": [
+      "Platby v hotovosti bez potvrdenia.",
+      "Chýbajúci preberací protokol pri sporoch o zábezpeku.",
+      "Neoverený vlastník bytu."
+    ],
+    "outcome": "Máte zmluvu, ktorá chráni nájomcu aj prenajímateľa, a viete, ako nájom správne ukončiť."
   }
 }
