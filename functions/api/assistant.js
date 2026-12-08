@@ -1,6 +1,5 @@
 import {guideNavigationFor} from './assistant-guide-routes.mjs';
-import searchIndex from '../../src/data/search.json' with {type:'json'};
-import guideData from '../../src/data/guides.json' with {type:'json'};
+import {CATALOG,GUIDE_STEPS as STEPS} from './assistant-catalog.mjs';
 // Cloudflare Pages Function: bounded Slovak AI assistant with source-grounded context.
 // Requires a Cloudflare Workers AI binding named AI (configured in Pages settings).
 const MODEL='@cf/meta/llama-3.1-8b-instruct-fp8-fast';
@@ -21,8 +20,7 @@ export function rateLimited(key,now=Date.now()){
  return false;
 }
 // Every public page in the search index can ground an answer; guides add their published steps.
-const GUIDE_STEPS=new Map(guideData.map(g=>[`/navody/${g.slug}/`,g.steps.slice(0,6)]));
-const CATALOG=searchIndex.filter(item=>typeof item.url==='string'&&item.url.startsWith('/')&&!item.url.includes('#')).map(item=>({title:item.title,url:item.url,description:item.description||'',keywords:item.keywords||''}));
+const GUIDE_STEPS=new Map(Object.entries(STEPS));
 // Crude Slovak stemming: compare word prefixes so "hypotéku", "hypotéky" and "hypotekárna" match.
 const stem=w=>w.length>5?w.slice(0,Math.max(4,w.length-3)):w;
 export function rankCatalog(catalog,words,isLostId=false){

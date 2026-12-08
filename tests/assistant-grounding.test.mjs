@@ -23,3 +23,8 @@ test('model receives published guide steps as grounding and returns catalog sour
   assert.equal(body.sources[0].url, '/navody/zmena-zdravotnej-poistovne/');
   assert.match(messages[0].content, /30\. septembra/);
 });
+
+test('committed assistant catalog matches the current search index and guides', async () => {
+  const {assistantCatalogSource} = await import('../scripts/build-assistant-catalog.mjs');
+  assert.equal(readFileSync('functions/api/assistant-catalog.mjs', 'utf8'), assistantCatalogSource(), 'Run: node scripts/build-assistant-catalog.mjs');
+});

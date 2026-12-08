@@ -46,7 +46,7 @@ Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušn
 - Každý návod má oficiálny zdroj (`source.url` na https). Neuvádzaj poplatky, lehoty ani právne tvrdenia, ktoré nie sú overené v oficiálnom zdroji.
 - Redakčný dátum nie je právne overenie; nepíš, že obsah je „právne overený“.
 - Pravidlový sprievodca sa nesmie vydávať za generatívnu AI.
-- Nový návod: pridaj ho do `src/data/guides.json` a zodpovedajúci záznam do `src/data/search.json`. `npm test` (`scripts/check-content.mjs`) kontroluje duplicity, kroky, zdroje a počty.
+- Nový návod: pridaj ho do `src/data/guides.json` a zodpovedajúci záznam do `src/data/search.json`. `npm test` (`scripts/check-content.mjs`) kontroluje duplicity, kroky, zdroje a počty. Potom spusti `node scripts/build-assistant-catalog.mjs`, aby AI asistent videl nový obsah (test to overuje).
 - Osobné údaje používateľov zostávajú v prehliadači. Nepridávaj sledovanie, cookies tretích strán ani odosielanie údajov na server.
 
 ## Dizajn
