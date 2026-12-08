@@ -21,7 +21,7 @@ export async function checkV10Design(browser, origin) {
       assert.match(html, /orbit-brand-mark/, `${file}: missing brand`);
     }
   }
-  const routes = ['/', '/financie/', '/auto/', '/urady/', '/hladat/', '/domacnost/', '/kalendar/', '/kalkulacky/splatka-uveru/', '/navody/vybavenie-po-umrti/', '/404.html'];
+  const routes = ['/', '/financie/', '/auto/', '/urady/', '/hladat/', '/moje-centrum/domacnost/', '/moje-centrum/kalendar/', '/kalkulacky/splatka-uveru/', '/navody/vybavenie-po-umrti/', '/404.html'];
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: 'light' });
   try {
     for (const width of [320, 390, 768, 1280]) {
@@ -49,7 +49,7 @@ export async function checkV10Design(browser, origin) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(origin + '/auto/');
     await page.locator('.mobile-menu-toggle').click();
-    for (const [index, destination] of [[0, '/faq/'], [1, '/rozhodovanie/']]) {
+    for (const [index, destination] of [[0, '/faq/'], [1, '/moje-centrum/']]) {
       const group = page.locator('.orbit-dropdown').nth(index);
       await group.locator('summary').press('Enter');
       const link = group.locator(`a[href="${destination}"]`);

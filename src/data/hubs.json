@@ -101,11 +101,11 @@
         "Úradné informácie"
       ],
       [
-        "/dokumenty/",
+        "/moje-centrum/dokumenty/",
         "Vzory dokumentov"
       ],
       [
-        "/kalendar/",
+        "/moje-centrum/kalendar/",
         "Termíny povinností"
       ]
     ],
@@ -137,7 +137,7 @@
     "desc": "Vlastný denný prehľad údajov a osobných termínov.",
     "links": [
       [
-        "/kalendar/",
+        "/moje-centrum/kalendar/",
         "Moje termíny"
       ],
       [

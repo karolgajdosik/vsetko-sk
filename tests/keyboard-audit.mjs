@@ -18,7 +18,7 @@ export async function checkKeyboardAudit(browser,base){
   const visible=await last.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.closest('nav').getBoundingClientRect();return r.top>=p.top&&r.bottom<=p.bottom+1;});
   assert.equal(visible,true,'Last menu link is reachable within the scrolled menu');
   await last.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await toggle.evaluate(e=>e===document.activeElement),true);
-  await page.setViewportSize({width:390,height:844});await page.goto(base+'/kalendar/',{waitUntil:'load'});
+  await page.setViewportSize({width:390,height:844});await page.goto(base+'/moje-centrum/kalendar/',{waitUntil:'load'});
   await page.locator('#calendar-form button').press('Enter');assert.equal(await page.locator('#calendar-title').evaluate(e=>e===document.activeElement),true,'Invalid form focuses the missing title');
   await page.locator('#calendar-title').fill('Keyboard audit fixture');await page.locator('#calendar-date').fill('2026-12-01');await page.locator('#calendar-form button').press('Enter');
   await page.getByRole('button',{name:'Odstrániť termín: Keyboard audit fixture',exact:true}).press('Enter');

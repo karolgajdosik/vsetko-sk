@@ -2,7 +2,7 @@
   {
     "title": "Osobné centrum domácnosti",
     "category": "Nástroje",
-    "url": "/domacnost/",
+    "url": "/moje-centrum/domacnost/",
     "description": "Prepojené zmluvy, povinnosti, finančný plán, životné situácie a lokálne dokumenty.",
     "keywords": "domacnost v9 profil poistka stahovanie dokumenty plan"
   },
@@ -590,7 +590,7 @@
   {
     "title": "Moje kontrolné zoznamy",
     "category": "Nástroje",
-    "url": "/moje-kontrolne-zoznamy/",
+    "url": "/moje-centrum/kontrolne-zoznamy/",
     "description": "Otvorte rozpracované zoznamy a preneste uložený postup.",
     "keywords": "moje kontrolne zoznamy postup zaloha"
   },
@@ -625,7 +625,7 @@
   {
     "title": "Môj prehľad",
     "category": "Služby",
-    "url": "/moj-prehlad/",
+    "url": "/moje-centrum/prehlad/",
     "description": "Lokálne preferencie, obľúbené odkazy a prehľad úloh.",
     "keywords": "môj prehľad"
   },
@@ -667,27 +667,27 @@
   {
     "title": "Moje rozpracované situácie",
     "category": "Osobné nástroje",
-    "url": "/moje-situacie/",
+    "url": "/moje-centrum/situacie/",
     "description": "Uložený postup kúpy auta, bývania a úspor s prepojenými výpočtami a dokumentmi.",
     "keywords": "pripad situacia auto byt uspory osobny pomocnik v5"
   },
   {
     "title": "Centrum úspor domácnosti",
     "category": "Financie",
-    "url": "/centrum-uspor/",
+    "url": "/moje-centrum/uspory/",
     "description": "Čistá úspora po poplatkoch, viazanosť, akcie a návratnosť zmeny služby.",
     "keywords": "usetrit uspora energia telefon poistenie poplatky"
   },
   {
     "title": "Šifrovaná záloha a prenos údajov",
     "category": "Osobné nástroje",
-    "url": "/zaloha/",
+    "url": "/moje-centrum/zaloha/",
     "description": "Prenos situácií, termínov, profilu, rozpočtu a evidencie auta cez šifrovaný súbor.",
     "keywords": "zaloha heslo obnova prenos zariadenie rodina"
   },
   {
     "title": "Osobné rozhodovanie V6",
-    "url": "/rozhodovanie/",
+    "url": "/moje-centrum/rozhodovanie/",
     "description": "Výdavky, porovnania a plán na jednom mieste.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
@@ -701,42 +701,42 @@
   },
   {
     "title": "Porovnanie rozhodnutí",
-    "url": "/porovnanie-rozhodnuti/",
+    "url": "/moje-centrum/porovnanie-rozhodnuti/",
     "description": "Porovnajte dva varianty s financovaním.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
   },
   {
     "title": "Môj odporúčaný plán",
-    "url": "/moj-plan/",
+    "url": "/moje-centrum/plan/",
     "description": "Prijmite konkrétne kroky do úloh.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
   },
   {
     "title": "Moje zmluvy a predplatné",
-    "url": "/moje-zmluvy/",
+    "url": "/moje-centrum/zmluvy/",
     "description": "Platby, vlastné lehoty a dokumenty.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
   },
   {
     "title": "Ročné a nepravidelné výdavky",
-    "url": "/rocne-vydavky/",
+    "url": "/moje-centrum/rocne-vydavky/",
     "description": "Mesačné rezervy na budúce platby.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
   },
   {
     "title": "Import výdavkov z CSV",
-    "url": "/import-vydavkov/",
+    "url": "/moje-centrum/import-vydavkov/",
     "description": "Miestny import a kontrola mesačného rozpočtu.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
   },
   {
     "title": "Moje dokončené kroky",
-    "url": "/moje-vysledky/",
+    "url": "/moje-centrum/vysledky/",
     "description": "Dobrovoľné miestne počítadlá dokončenia.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"

@@ -5,7 +5,7 @@ export async function checkCaseDocuments(browser, origin) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   try {
-    await page.goto(new URL('/dokumenty/', origin).href);
+    await page.goto(new URL('/moje-centrum/dokumenty/', origin).href);
     await page.evaluate(() => {
       const now = new Date().toISOString();
       localStorage.setItem('v24-workspace-v5', JSON.stringify({version:1,activeCaseId:'doc-test',cases:[{id:'doc-test',kind:'car',title:'Rodinné auto – skúška',createdAt:now,updatedAt:now,completed:[],values:{purchasePrice:12345.67,downPayment:1000}}]}));

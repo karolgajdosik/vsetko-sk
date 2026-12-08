@@ -8,7 +8,7 @@ export const deadlineTemplates = {
   driving: { title: 'Koniec platnosti vodičského preukazu', help: 'Dátum odpíšte z dokladu; osobitné zdravotné alebo profesijné povinnosti overte na príslušnom úrade.', next: 'Overte postup výmeny a prípadné osobitné podmienky na príslušnom úrade.', href: '/urady/' },
   insurance: { title: 'Kontrola poistenia domácnosti', help: 'Zvoľte dátum podľa vlastnej poistnej zmluvy alebo plánovanej revízie krytia.', next: 'Pripravte zmluvu, poistné sumy, spoluúčasť a výluky; porovnávajte rovnaký rozsah krytia.', href: '/porovnavace/' },
   mortgage: { title: 'Koniec fixácie úveru', help: 'Dátum a podmienky overte v banke alebo zmluve. Ponuku a možné poplatky posúďte samostatne.', next: 'Pripravte oznámenie banky, zostatok úveru, novú sadzbu a poplatky; prepočítajte dopad na rozpočet.', href: '/navody/refinancovanie-uveru/' },
-  contract: { title: 'Kontrola obnovy zmluvy', help: 'Skontrolujte dátum obnovy, výpovednú lehotu a požadovaný spôsob doručenia v konkrétnej zmluve.', next: 'Pripravte zmluvu, viazanosť, poplatky a spôsob doručenia prípadnej výpovede.', href: '/dokumenty/' },
+  contract: { title: 'Kontrola obnovy zmluvy', help: 'Skontrolujte dátum obnovy, výpovednú lehotu a požadovaný spôsob doručenia v konkrétnej zmluve.', next: 'Pripravte zmluvu, viazanosť, poplatky a spôsob doručenia prípadnej výpovede.', href: '/moje-centrum/dokumenty/' },
 };
 export function validDeadlineDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01' || value > '9999-12-31') return false;

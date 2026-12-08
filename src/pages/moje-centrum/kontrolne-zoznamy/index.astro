@@ -1,5 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
+import MojeCentrumTabs from '../../../components/MojeCentrumTabs.astro';
+import Base from '../../../layouts/Base.astro';
 const guides = [
   { key: 'strata-dokladov', title: 'Strata dokladov', href: '/strata-dokladov/', total: 5 },
   { key: 'zalozenie-zivnosti', title: 'Založenie živnosti', href: '/zalozenie-zivnosti/', total: 5 },
@@ -8,7 +9,7 @@ const guides = [
 ];
 ---
 <Base title="Moje kontrolné zoznamy | VŠETKO24.sk" description="Prehľad rozpracovaných životných situácií a vybavených krokov bez registrácie a bez odosielania údajov na server.">
-  <main class="wrap main" id="obsah">
+  <main class="wrap main" id="obsah"><MojeCentrumTabs />
     <nav aria-label="Navigácia"><a href="/">Úvod</a> / Moje kontrolné zoznamy</nav>
     <h1>Moje kontrolné zoznamy</h1>
     <p>Na jednom mieste vidíte postup pri vybavovaní životných situácií. Údaje sú uložené iba v tomto prehliadači a na tomto zariadení.</p>

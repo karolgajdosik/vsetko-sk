@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 export async function checkV5Deadlines(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
-    await page.goto(origin + '/kalendar/');
+    await page.goto(origin + '/moje-centrum/kalendar/');
     await page.evaluate(() => {
       localStorage.setItem('v24-personal-center-v1', JSON.stringify({ version: 1, tasks: [{ id: 'keep', title: 'Zachovať úlohu', done: false }], deadlines: [], budget: { income: 1234 } }));
       localStorage.setItem('v24-workspace-v5', JSON.stringify({version:1,activeCaseId:'calendar-case',cases:[{id:'calendar-case',kind:'car',title:'Rodinné auto',createdAt:'2026-11-16T12:00:00Z',updatedAt:'2026-11-16T12:00:00Z',completed:[],values:{}}]}));

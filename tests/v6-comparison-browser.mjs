@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 export async function checkDecisionComparison(browser,origin){
  const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(origin+'/porovnanie-rozhodnuti/',{waitUntil:'domcontentloaded'});
+ await page.goto(origin+'/moje-centrum/porovnanie-rozhodnuti/',{waitUntil:'domcontentloaded'});
  for(const [id,value] of Object.entries({title:'Rodinné auto','0-name':'Hotovosť','1-name':'Úver','0-upfront':'24000','0-monthly':'100','0-residual':'12000','1-upfront':'4000','1-monthly':'100','1-residual':'12000','1-principal':'20000','1-loanMonths':'48',months:'24'}))await page.locator('#decision-'+id).fill(value);
  await page.locator('#decision-form button[type=submit]').click();await page.locator('#decision-result').waitFor({state:'visible'});assert.match(await page.locator('#decision-verdict').innerText(),/rovnaké/);
  await page.locator('#decision-save').click();assert.match(await page.locator('#decision-status').innerText(),/uložené/);

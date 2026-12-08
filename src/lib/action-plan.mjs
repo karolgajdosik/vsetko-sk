@@ -19,7 +19,7 @@ export function buildActionPlan(input) {
   else if(saving===0)add('saving-start','Zvoliť uskutočniteľný mesačný príspevok do rezervy','Do cieľa chýba '+euro(gap/100)+'. Bez kladného príspevku nie je možné určiť čas dosiahnutia.','/financie/kontrola/');
   else add('reserve','Odkladať do rezervy '+euro(saving/100)+' mesačne','Cieľ je výdavky × '+input.targetMonths+' = '+euro(target/100)+'. Chýba '+euro(gap/100)+', pri nemennom príspevku ide o '+Math.ceil(gap/saving)+' mesiacov bez úročenia.','/kalkulacky/financna-rezerva/');
  }else add('reserve-review','Skontrolovať cieľ a dostupnosť finančnej rezervy','Zadaná rezerva pokrýva cieľ '+euro(target/100)+'. Pri zmene výdavkov plán prepočítajte.','/financie/kontrola/');
- add('offers','Porovnať pravidelné služby a náklady na ich zmenu','Použite vlastné ponuky vrátane viazanosti, výstupných poplatkov a rovnakého rozsahu služby. Úsporu bez konkrétnych cien neurčujeme.','/centrum-uspor/');
+ add('offers','Porovnať pravidelné služby a náklady na ich zmenu','Použite vlastné ponuky vrátane viazanosti, výstupných poplatkov a rovnakého rozsahu služby. Úsporu bez konkrétnych cien neurčujeme.','/moje-centrum/uspory/');
  return {missing:[],steps,surplus:surplus/100,target:target/100,gap:gap/100,months:gap===0?0:saving>0&&saving<=Math.max(0,surplus)?Math.ceil(gap/saving):null};
 }
 export function validatePlanCenter(value) {

@@ -1,5 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
 const offerFields = [
   ['monthly', 'Bežná mesačná platba (€)', '0.01', '1000000'],
   ['promoMonthly', 'Mesačná platba počas úvodnej akcie (€)', '0.01', '1000000'],
@@ -9,7 +10,7 @@ const offerFields = [
 ];
 ---
 <Base title="Centrum úspor domácnosti" description="Porovnajte vlastné ponuky vrátane akcie, viazanosti, vstupných a výstupných poplatkov. Zistite čistú úsporu, návratnosť zmeny a dopad na rozpočet.">
-<main id="obsah" class="wrap main savings-center">
+<main id="obsah" class="wrap main savings-center"><MojeCentrumTabs />
   <p class="eyebrow">VŠETKO24 · Rozhodnutia pre domácnosť</p>
   <h1>Centrum úspor domácnosti</h1>
   <p class="intro">Oplatí sa zmeniť službu? Porovnajte ponechanie súčasnej ponuky s prechodom na novú. Uvidíte úsporu po poplatkoch aj mesiac, v ktorom sa náklady na zmenu vrátia.</p>
@@ -63,12 +64,12 @@ const offerFields = [
     <button id="savings-export" type="button">Stiahnuť porovnanie (.csv)</button>
     <p class="note">Súbor obsahuje vaše zadané náklady a výpočet. Pred zdieľaním skontrolujte jeho obsah.</p>
   </section>
-  <section class="panel"><h2>Čo skontrolovať pred zmenou</h2><ul><li>Rovnakú kvalitu a rozsah služby, poistné krytie alebo spotrebu.</li><li>Viazanosť, výpovednú lehotu, konečnú cenu a všetky podmienky zľavy.</li><li>Či zvládnete prvú platbu novej služby spolu s nákladmi ukončenia.</li></ul><p>Výpočet nezahŕňa nezadané platby, budúce zmeny cien, úroky ani kvalitu služby. Konečné podmienky potvrdzuje vaša konkrétna ponuka alebo zmluva.</p><p><a href="/moje-situacie/">Moje rozpracované situácie</a> · <a href="/financie/prehlad/">Finančný prehľad</a> · <a href="/porovnavace/">Ďalšie porovnanie vlastných ponúk</a></p></section>
+  <section class="panel"><h2>Čo skontrolovať pred zmenou</h2><ul><li>Rovnakú kvalitu a rozsah služby, poistné krytie alebo spotrebu.</li><li>Viazanosť, výpovednú lehotu, konečnú cenu a všetky podmienky zľavy.</li><li>Či zvládnete prvú platbu novej služby spolu s nákladmi ukončenia.</li></ul><p>Výpočet nezahŕňa nezadané platby, budúce zmeny cien, úroky ani kvalitu služby. Konečné podmienky potvrdzuje vaša konkrétna ponuka alebo zmluva.</p><p><a href="/moje-centrum/situacie/">Moje rozpracované situácie</a> · <a href="/financie/prehlad/">Finančný prehľad</a> · <a href="/porovnavace/">Ďalšie porovnanie vlastných ponúk</a></p></section>
   <noscript><p>Na výpočet a načítanie lokálneho rozpočtu je potrebný JavaScript.</p></noscript>
 </main>
 <script>
-import { planSavings, budgetImpact } from '../lib/savings-planner.mjs';
-import { readWorkspace } from '../lib/workspace-store.mjs';
+import { planSavings, budgetImpact } from '../../lib/savings-planner.mjs';
+import { readWorkspace } from '../../lib/workspace-store.mjs';
 const form = document.querySelector<HTMLFormElement>('#savings-form')!;
 const get = (id:string) => document.getElementById('savings-' + id)!;
 const field = (id:string) => get(id) as HTMLInputElement;

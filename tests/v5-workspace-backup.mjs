@@ -12,7 +12,7 @@ export async function checkWorkspaceBackup(browser, origin) {
   currentCase.values = { purchasePrice: 25000, annualKm: 12000 };
   const initial = {version:1,activeCaseId:currentCase.id,cases:[currentCase]};
   try {
-    const response = await page.goto(new URL('/zaloha/',origin).href);
+    const response = await page.goto(new URL('/moje-centrum/zaloha/',origin).href);
     assert.equal(response?.status(),200);
     await page.evaluate(({key,state}) => { localStorage.setItem(key,JSON.stringify(state));localStorage.setItem('v24-theme','dark'); }, {key:WORKSPACE_KEY,state:initial});
     await page.evaluate(entries => { for (const [key,value] of Object.entries(entries)) localStorage.setItem(key,JSON.stringify(value)); },v7Entries);

@@ -59,7 +59,7 @@ try {
   await page.locator('.inbox-card').filter({hasText:'Poistenie auta'}).getByRole('button',{name:'Stiahnuť termín (.ics)'}).click();
   assert.equal((await download).suggestedFilename(), 'vsetko24-dalsi-kontakt.ics');
 
-  await open('/moje-zmluvy/');
+  await open('/moje-centrum/zmluvy/');
   await page.locator('#contract-title').fill('Kontrolná zmluva');
   await page.locator('#contract-payment').fill('12.50');
   await page.locator('#contract-frequency').selectOption('monthly');

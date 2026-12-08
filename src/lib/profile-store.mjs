@@ -8,9 +8,9 @@ export const PROFILE_TOPICS = [
 ];
 export const PROFILE_LINKS = [
   { id: 'centrum', title: 'Moje úlohy a rozpočet', href: '/moje-centrum/' },
-  { id: 'kalendar', title: 'Kalendár povinností', href: '/kalendar/' },
-  { id: 'zoznamy', title: 'Moje kontrolné zoznamy', href: '/moje-kontrolne-zoznamy/' },
-  { id: 'dokumenty', title: 'Centrum dokumentov', href: '/dokumenty/' },
+  { id: 'kalendar', title: 'Kalendár povinností', href: '/moje-centrum/kalendar/' },
+  { id: 'zoznamy', title: 'Moje kontrolné zoznamy', href: '/moje-centrum/kontrolne-zoznamy/' },
+  { id: 'dokumenty', title: 'Centrum dokumentov', href: '/moje-centrum/dokumenty/' },
   { id: 'ai', title: 'VŠETKO AI', href: '/ai/' },
   { id: 'finance360', title: 'Financie 360°', href: '/financie/prehlad/' },
   { id: 'vehicle360', title: 'Moje auto – evidencia výdavkov', href: '/auto/moje-auto/' },

@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const mobile = { viewport: { width: 390, height: 844 } };
 
 async function checkCalendar(page, origin) {
-  await page.goto(origin + '/kalendar/');
+  await page.goto(origin + '/moje-centrum/kalendar/');
   await page.locator('#calendar-template').selectOption('stk');
   const date = page.locator('#calendar-date');
   assert.equal(await date.inputValue(), '');
@@ -26,9 +26,9 @@ async function checkCalendar(page, origin) {
 }
 
 async function checkProfile(page, origin) {
-  await page.goto(origin + '/moj-prehlad/');
+  await page.goto(origin + '/moje-centrum/prehlad/');
   const favorite = page.locator('input[name=favorite][value=kalendar]');
-  const selected = page.locator('#profile-shortcuts a[href="/kalendar/"]');
+  const selected = page.locator('#profile-shortcuts a[href="/moje-centrum/kalendar/"]');
   await favorite.press('Space');
   await page.locator('#profile-form button[type=submit]').press('Enter');
   await selected.waitFor();
@@ -49,10 +49,10 @@ async function checkWithoutStorage(browser, origin) {
         get() { throw new DOMException('Storage is blocked', 'SecurityError'); }
       });
     });
-    await page.goto(origin + '/moj-prehlad/');
+    await page.goto(origin + '/moje-centrum/prehlad/');
     await page.locator('input[name=favorite][value=kalendar]').check();
     await page.locator('#profile-form button[type=submit]').click();
-    await page.locator('#profile-shortcuts a[href="/kalendar/"]').waitFor();
+    await page.locator('#profile-shortcuts a[href="/moje-centrum/kalendar/"]').waitFor();
     assert.match(await page.locator('#profile-status').innerText(), /neuložil/);
     await page.locator('#profile-clear').click();
     assert.equal(await page.locator('#profile-shortcuts a').count(), 0);
@@ -95,7 +95,7 @@ async function checkWordDownloads(page) {
 }
 
 async function checkDocumentCatalog(page, origin) {
-  await page.goto(origin + '/dokumenty/');
+  await page.goto(origin + '/moje-centrum/dokumenty/');
   const cards = page.locator('#document-cards li:visible');
   const initial = await cards.count();
   assert.ok(initial > 1);
@@ -142,7 +142,7 @@ export async function checkPersonalTools(browser, origin) {
   try {
     const title = await checkCalendar(page, origin);
     await checkProfile(page, origin);
-    await page.goto(origin + '/kalendar/');
+    await page.goto(origin + '/moje-centrum/kalendar/');
     await page.getByRole('button', { name: 'Odstrániť termín: ' + title, exact: true }).press('Enter');
     assert.equal(await page.locator('#calendar-title').evaluate(input => input === document.activeElement), true);
     await page.reload();

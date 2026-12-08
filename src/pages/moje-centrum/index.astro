@@ -1,15 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';
-import scenarios from '../data/scenarios.json';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
+import scenarios from '../../data/scenarios.json';
 ---
 <Base title="Moje centrum – úlohy, termíny a rozpočet" description="Osobné digitálne centrum: plánujte úlohy, sledujte termíny a zostavte mesačný rozpočet. Bez registrácie, údaje zostávajú vo vašom prehliadači.">
-<main class="wrap main center" id="obsah">
+<main class="wrap main center" id="obsah"><MojeCentrumTabs />
 <p class="eyebrow">Novinka · VŠETKO24.sk</p>
 <h1>Moje centrum</h1>
 <p class="intro">Všetko, čo potrebujete vybaviť, na jednom mieste. Zoznam úloh, dôležité termíny a mesačný rozpočet. Bez účtu a bez odosielania údajov na server.</p>
 <div class="privacy" role="note"><strong>🔒 Súkromie:</strong> Údaje sa ukladajú iba v tomto prehliadači (localStorage). Pri vymazaní údajov prehliadača alebo pri použití iného zariadenia sa neprenesú. Pre zálohu použite export.</div>
 <nav class="center-tabs" aria-label="Časti osobného centra">
-<a href="#ulohy">✓ Úlohy</a><a href="#terminy">📅 Termíny</a><a href="#rozpocet">€ Rozpočet</a><a href="#hypoteka">🏠 Hypotéka</a><a href="#zaloha">↓ Záloha</a><a href="/kalendar/">📅 Kalendár</a><a href="/dokumenty/">📄 Dokumenty</a>
+<a href="#ulohy">✓ Úlohy</a><a href="#terminy">📅 Termíny</a><a href="#rozpocet">€ Rozpočet</a><a href="#hypoteka">🏠 Hypotéka</a><a href="#zaloha">↓ Záloha</a><a href="/moje-centrum/kalendar/">📅 Kalendár</a><a href="/moje-centrum/dokumenty/">📄 Dokumenty</a>
 </nav>
 <section id="ulohy" class="panel tool">
 <h2>Moje úlohy</h2><p class="muted">Zostavte si vlastný zoznam. Hotové úlohy môžete označiť alebo odstrániť.</p>

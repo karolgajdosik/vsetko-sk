@@ -11,7 +11,7 @@ async function pages(dir = 'dist') {
   return found;
 }
 const routes = (await pages()).map(p => p.slice(4).replace(/index\.html$/, ''));
-const core = ['/', '/ai/', '/hladat/', '/byvanie/', '/kalkulacky/', '/kalkulacky/cista-mzda/', '/kalkulacky/naklady-na-byvanie/', '/auto/porovnanie-nakladov/', '/kalendar/', '/generator-reklamacie/', '/ochrana-sukromia/', '/pristupnost/', '/metriky/'];
+const core = ['/', '/ai/', '/hladat/', '/byvanie/', '/kalkulacky/', '/kalkulacky/cista-mzda/', '/kalkulacky/naklady-na-byvanie/', '/auto/porovnanie-nakladov/', '/moje-centrum/kalendar/', '/generator-reklamacie/', '/ochrana-sukromia/', '/pristupnost/', '/metriky/'];
 const variants = [...routes.map(route => ({route, width: 390, theme: 'light'})), ...core.flatMap(route => [{route, width: 1280, theme: 'light'}, {route, width: 390, theme: 'dark'}])];
 const report = {checkedAt: new Date().toISOString(), commit: process.env.GITHUB_SHA ?? null, engine: 'axe-core WCAG 2 A/AA, 2.1 A/AA, 2.2 AA', limitation: 'Automated coverage only; manual screen-reader, usability and full conformance review remain necessary', results: []};
 await mkdir('quality-reports', {recursive: true});

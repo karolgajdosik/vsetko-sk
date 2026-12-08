@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
+import MojeCentrumTabs from '../../components/MojeCentrumTabs.astro';
+import Base from '../../layouts/Base.astro';
 const fields=[['upfront','Vlastná vstupná platba a poplatky (€)','0.01','10000000'],['monthly','Mesačná prevádzka alebo nájom bez splátky (€)','0.01','10000000'],['residual','Odhad hodnoty vlastného majetku na konci (€)','0.01','10000000'],['principal','Financovaná istina úveru (€)','0.01','10000000'],['annualRate','Nominálna ročná úroková sadzba (%)','0.01','50'],['loanMonths','Počet mesačných splátok úveru','1','600']];
 ---
 <Base title="Porovnanie rozhodnutí" description="Porovnajte vlastné varianty kúpy, financovania alebo nájmu za rovnaké obdobie. Uložte si porovnania iba vo svojom prehliadači.">
-<main id="obsah" class="wrap main decisions"><p><a href="/moj-prehlad/">Môj prehľad</a> / Rozhodnutia</p><h1>Porovnanie rozhodnutí</h1><p class="intro">Porovnajte napríklad dve autá, nájom a kúpu alebo vlastné peniaze a úver. Zadajte všetky budúce platby od dneška za rovnaké obdobie.</p>
+<main id="obsah" class="wrap main decisions"><MojeCentrumTabs /><p><a href="/moje-centrum/prehlad/">Môj prehľad</a> / Rozhodnutia</p><h1>Porovnanie rozhodnutí</h1><p class="intro">Porovnajte napríklad dve autá, nájom a kúpu alebo vlastné peniaze a úver. Zadajte všetky budúce platby od dneška za rovnaké obdobie.</p>
 <p class="note">Počítame s vašimi odhadmi bez rastu cien a úročenia voľných peňazí. Nejde o cenovú ponuku ani schválenie financovania. Údaje sa neodosielajú; ukladajú sa iba po stlačení tlačidla Uložiť porovnanie.</p>
 <form id="decision-form" class="panel"><label for="decision-title">Názov porovnania<input id="decision-title" required maxlength="100" placeholder="Napríklad auto alebo bývanie" /></label><label for="decision-months">Rovnaké obdobie v mesiacoch (1–600)<input id="decision-months" type="number" min="1" max="600" step="1" value="60" required /></label>
 <div class="decision-grid">{[0,1].map((n)=><fieldset><legend>Variant {n+1}</legend><label for={`decision-${n}-name`}>Názov variantu<input id={`decision-${n}-name`} maxlength="80" required placeholder={n===0?'Napríklad kúpa za hotovosť':'Napríklad kúpa na úver'} /></label>{fields.map(([key,label,step,max])=><label for={`decision-${n}-${key}`}>{label}<input id={`decision-${n}-${key}`} type="number" min="0" max={max} step={step} value="0" required inputmode={step==='1'?'numeric':'decimal'} /></label>)}</fieldset>)}</div>
@@ -12,10 +13,10 @@ const fields=[['upfront','Vlastná vstupná platba a poplatky (€)','0.01','100
 <div class="actions"><button type="submit">Vypočítať porovnanie</button><button type="reset">Nové porovnanie</button></div></form>
 <p id="decision-status" role="status" aria-live="polite"></p>
 <section id="decision-result" class="panel" hidden><h2 tabindex="-1" id="decision-result-heading">Výsledok rovnakého obdobia</h2><p id="decision-verdict"></p><div class="table-scroll"><table><caption>Zaplatené peniaze a hodnota majetku sú uvedené samostatne.</caption><thead id="decision-head"></thead><tbody id="decision-rows"></tbody></table></div><p>Čisté náklady = vlastná vstupná platba + mesačná prevádzka × obdobie + zaplatené splátky + zostávajúci dlh − hodnota majetku na konci. Záporný výsledok znamená, že váš odhad hodnoty majetku prevyšuje náklady a dlh; overte tento predpoklad.</p><p>Úver: mesačný úrok je nominálna sadzba / 12. Úrok aj splátku zaokrúhľujeme na centy a poslednú splátku dorovnáme. Istina je čerpaná na začiatku, splátky na konci mesiaca. Model nezahŕňa RPMN, zmeny sadzieb ani nezadané poistky a poplatky. Pri splatnosti po konci porovnania pripočítame nesplatený dlh.</p><div class="actions"><button id="decision-save" type="button">Uložiť porovnanie</button><button id="decision-export" type="button">Stiahnuť porovnanie CSV</button></div></section>
-<section class="panel"><h2>Uložené porovnania</h2><p>Najviac 30 porovnaní v tomto prehliadači. Údaje nie sú automaticky synchronizované. Prenos umožňuje <a href="/zaloha/">šifrovaná záloha</a>.</p><p id="decision-storage" role="status" tabindex="-1"></p><ul id="decision-saved"></ul></section>
-<p><a href="/centrum-uspor/">Porovnať ponuky služieb</a> · <a href="/moje-situacie/">Moje situácie</a></p><noscript><p>Výpočet a ukladanie vyžadujú JavaScript.</p></noscript></main>
+<section class="panel"><h2>Uložené porovnania</h2><p>Najviac 30 porovnaní v tomto prehliadači. Údaje nie sú automaticky synchronizované. Prenos umožňuje <a href="/moje-centrum/zaloha/">šifrovaná záloha</a>.</p><p id="decision-storage" role="status" tabindex="-1"></p><ul id="decision-saved"></ul></section>
+<p><a href="/moje-centrum/uspory/">Porovnať ponuky služieb</a> · <a href="/moje-centrum/situacie/">Moje situácie</a></p><noscript><p>Výpočet a ukladanie vyžadujú JavaScript.</p></noscript></main>
 <script>
-import {DECISIONS_KEY,emptyDecisions,normalizeDecisions,compareDecisions,comparisonCsv} from '../lib/decision-comparison.mjs';
+import {DECISIONS_KEY,emptyDecisions,normalizeDecisions,compareDecisions,comparisonCsv} from '../../lib/decision-comparison.mjs';
 const get=(id:string)=>document.getElementById('decision-'+id)!;
 const input=(id:string)=>get(id) as HTMLInputElement;
 const form=get('form') as HTMLFormElement;let selected:string|null=null;let latest:any=null;
