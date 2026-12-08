@@ -146,7 +146,7 @@ jobs:
               if(!existing){
                 await github.rest.issues.create({
                   owner,repo,title,
-                  body:'Automatická kontrola produkčných API zlyhala. Pozrite logy workflow: '+context.serverUrl+'/'+owner+'/'+repo+'/actions/runs/'+context.runId+'\n\nKontrolované: ECB, World Bank, RPO, Open Charge Map a AI asistent (bezplatná navigácia na návody). Pri krátkodobom výpadku externého poskytovateľa môže ísť o prechodný problém.'
+                  body:'Automatická kontrola produkčných API zlyhala. Pozrite logy workflow: '+context.serverUrl+'/'+owner+'/'+repo+'/actions/runs/'+context.runId+'\n\nKontrolované: ECB, World Bank, RPO, Open Charge Map a AI asistent (bezplatná navigácia na návody). Samotné výpadky externých poskytovateľov (ECB, World Bank, RPO) issue neotvárajú, sú len upozornením v súhrne workflow. Toto issue znamená chybu webu alebo dlhotrvajúci výpadok, pri ktorom sú záložné údaje už príliš staré.'
                 });
               }else{
                 core.info('Existing open outage issue #'+existing.number);
