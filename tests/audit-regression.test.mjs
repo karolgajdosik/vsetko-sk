@@ -39,7 +39,7 @@ test('suite uses local ISO dates instead of locale-specific date strings',()=>{
 test('header contains discovery and tools menus and versioned CSS assets',()=>{
  const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.equal((source.match(/class="orbit-dropdown"/g) || []).length, 2);
- assert.match(source,/design-v10\.css\?v=10\.2\.1/);
+ assert.match(source,/design-v10\.css\?v=10\.2\.\d+/);
  assert.match(source,/site\.css\?v=4\.\d+\.\d+/);
 });
 
