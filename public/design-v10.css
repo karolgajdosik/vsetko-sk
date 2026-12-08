@@ -145,3 +145,4 @@ html[data-theme] .orbit-site :is(.auto-hero,.offices-hero) h1{font-size:clamp(2r
 html[data-theme] .orbit-site :is(.auto-hub,.offices) .eyebrow{color:var(--accent);font-size:.875rem}
 html[data-theme] .orbit-site :is(.auto-hero-actions,.offices-nav)>a.primary,
 html[data-theme] .orbit-site :is(.auto-pills,.offices-pills) button[aria-pressed=true]{background:#2455ed;border-color:#577df4;color:#fff}
+.orbit-visual picture{display:contents}

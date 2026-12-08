@@ -8,9 +8,21 @@ const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').trim();
 const OFFICIAL='https://www.slovensko.sk/';
 const STOP=new Set(['ako','som','chcem','potrebujem','ktory','ktora','ktore','mozem','mam','pre','pri','kde','toto','toho','tych','este','bolo','alebo','prosim']);
+// Best-effort per-isolate limit; Cloudflare runs many isolates, so a WAF rate-limiting rule on /api/* stays the stronger guard.
+const RATE_LIMIT=10, RATE_WINDOW_MS=60_000, RATE_MAX_KEYS=5000;
+const recent=new Map();
+export function rateLimited(key,now=Date.now()){
+ const hits=(recent.get(key)||[]).filter(t=>now-t<RATE_WINDOW_MS);
+ if(hits.length>=RATE_LIMIT){recent.set(key,hits);return true;}
+ hits.push(now);recent.delete(key);recent.set(key,hits);
+ if(recent.size>RATE_MAX_KEYS)recent.delete(recent.keys().next().value);
+ return false;
+}
 export async function onRequestPost({request,env}){
  const origin=request.headers.get('origin');
  if(origin&&origin!==ORIGIN)return reply({error:'Neplatný pôvod požiadavky.'},403);
+ const clientIp=request.headers.get('cf-connecting-ip');
+ if(clientIp&&rateLimited(clientIp))return new Response(JSON.stringify({error:'Príliš veľa otázok za krátky čas. Skúste to o minútu.'}),{status:429,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','retry-after':'60','x-content-type-options':'nosniff'}});
  if(!request.headers.get('content-type')?.includes('application/json'))return reply({error:'Očakáva sa JSON.'},415);
  if(Number(request.headers.get('content-length')||0)>MAX_BYTES)return reply({error:'Otázka je príliš dlhá.'},413);
  let payload;
