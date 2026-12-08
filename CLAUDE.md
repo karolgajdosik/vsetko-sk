@@ -1,0 +1,72 @@
+# CLAUDE.md – pravidlá projektu VŠETKO24.sk
+
+Tento súbor je pre každého, kto na projekte pracuje (Claude aj ľudí). Ak je v rozpore so starším dokumentom v `docs/archive/`, platí tento súbor.
+
+## Komunikácia
+
+- Vlastník projektu píše po slovensky. Odpovede, texty na webe, názvy PR a popisy PR píš po slovensky.
+- Kód, názvy premenných a komentáre v kóde môžu byť po anglicky (tak je väčšina existujúceho kódu).
+
+## Stack
+
+- Astro 5, statický výstup, `site: https://vsetko24.sk`, `trailingSlash: 'always'` (všetky interné odkazy končia `/`).
+- Node.js 22. Jediná závislosť je `astro`; nepridávaj nové npm balíky bez dôvodu a bez súhlasu vlastníka. Repozitár zatiaľ nemá `package-lock.json`; lokálne vygenerovaný lockfile nekomituj bez dohody.
+- Cloudflare Pages + Pages Functions (`functions/api/*.js`). Žiadna databáza, žiadne platené API.
+- Bez frameworkov na frontende: Astro komponenty a čisté `.mjs` moduly v `src/lib/`.
+
+## Štruktúra
+
+| Cesta | Obsah |
+| --- | --- |
+| `src/pages/` | Stránky a routy. Dynamické: `navody/[slug]`, `kalkulacky/[slug]`, `nastroje/[slug]`, `sluzby/`, `sprievodca/`, `vyriesit/`. `sitemap.xml.ts`, `robots.txt.ts`. |
+| `src/layouts/Base.astro` | Spoločný layout, metadáta, téma, verzia CSS (`?v=`). |
+| `src/components/` | Zdieľané Astro komponenty (hlavička, kontakt, dôveryhodnosť obsahu…). |
+| `src/lib/` | Logika: kalkulačky (`calculations.mjs`), vyhľadávanie, osobné centrum, zmluvy, zálohy, export dokumentov. |
+| `src/data/` | Obsah v JSON: `guides.json` (návody), `guide-details.json`, `search.json` (vyhľadávací index), `calculators.json`, `scenarios.json`, `hubs.json`, `site-operations.json` (prevádzkovateľ, kontakt). |
+| `public/` | Statické súbory: `site.css`, `design-v10.css`, PWA worker, `_redirects`, obrázky. |
+| `functions/api/` | Cloudflare Functions: `ecb-rates`, `ukazovatele` (World Bank), `rpo`, `nabijacky`, `assistant`. |
+| `scripts/` | Kontroly obsahu, SEO, odkazov a produkcie, audity. |
+| `tests/` | `*.test.mjs` = `node --test` (súčasť `npm test`); `*.mjs` bez `.test` = prehliadačové Playwright testy. |
+| `docs/` | Aktuálne prevádzkové dokumenty. `docs/archive/` = história, neaktualizuje sa. |
+
+## Príkazy
+
+```bash
+npm install
+npm test             # musí prejsť pred každým PR
+npm run build        # musí prejsť pred každým PR
+npm run check:links  # po builde
+npm run dev          # lokálny server
+```
+
+Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušný test (`node --test tests/<súbor>.test.mjs`); celé `npm test` a build spusti pred pushom.
+
+## Obsahové pravidlá
+
+- Každý návod má oficiálny zdroj (`source.url` na https). Neuvádzaj poplatky, lehoty ani právne tvrdenia, ktoré nie sú overené v oficiálnom zdroji.
+- Redakčný dátum nie je právne overenie; nepíš, že obsah je „právne overený“.
+- Pravidlový sprievodca sa nesmie vydávať za generatívnu AI.
+- Nový návod: pridaj ho do `src/data/guides.json` a zodpovedajúci záznam do `src/data/search.json`. `npm test` (`scripts/check-content.mjs`) kontroluje duplicity, kroky, zdroje a počty.
+- Osobné údaje používateľov zostávajú v prehliadači. Nepridávaj sledovanie, cookies tretích strán ani odosielanie údajov na server.
+
+## Dizajn
+
+- Aktuálny vizuál je V10 (Graphite & Electric Blue) v `public/design-v10.css`; starší základ je `public/site.css`.
+- Pri zmene CSS zvýš verziu v `?v=` v `src/layouts/Base.astro`, inak PWA a cache podržia starý súbor.
+- Kontroluj mobil (360 px a 390 px), svetlú aj tmavú tému a Safari.
+
+## Vetvy, PR a nasadenie
+
+- Nikdy nepushuj priamo do `main`. Každá zmena ide cez PR do `main`.
+- `main` sa po každom zlúčení **automaticky nasadí na produkciu** (Cloudflare Pages). Zlúčenie = zverejnenie.
+- `auto-merge.yml` zlúči PR sám, keď prejde `Validate VSETKO24`. Výnimka: PR, ktoré menia `.github/`, `scripts/`, `tests/`, `functions/`, `package.json`, `astro.config.mjs`, `public/_redirects`, `public/_headers` alebo wrangler konfiguráciu, musí vlastník zlúčiť ručne. Ak PR nemá ísť von hneď, otvor ho ako draft.
+- Žiadosť o zmeny (changes requested) blokuje automatické zlúčenie.
+- Testy nikdy nevypínaj ani nepreskakuj, aby CI prešlo.
+- Verzie sa označujú `V<číslo>` v názve PR (napr. „V10.2: …“) pri väčších vydaniach.
+
+## Prevádzka
+
+- `production-api-health.yml` denne kontroluje produkciu a otvára issues „Production API health check failing“ a „Production UI health check failing“. Výpadky externých API (ECB, World Bank, RPO, Open Charge Map) môžu byť prechodné.
+- AI asistent (`/api/assistant`) beží iba s Cloudflare bindingom `AI`; bez neho vracia 503. Podrobnosti v `docs/AI-ASSISTANT-V3.8.md`.
+- Repozitár nesmie obsahovať heslá, tokeny ani kľúče. Premenné patria do nastavení Cloudflare.
+- Nemeň DNS, MX, nastavenia Cloudflare ani viditeľnosť repozitára bez výslovného súhlasu vlastníka.
