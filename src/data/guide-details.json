@@ -1084,5 +1084,77 @@
       "Prehliadnuté krátenie pri vyššom príjme."
     ],
     "outcome": "Viete, aký bonus vám za rok 2026 patrí, a máte ho správne uplatnený u zamestnávateľa alebo v priznaní."
+  },
+  "materska-davka": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Doby nemocenského poistenia za posledné dva roky.",
+      "Očakávaný deň pôrodu.",
+      "Informácia o zamestnávateľovi alebo o platení poistného ako SZČO."
+    ],
+    "detailed": [
+      {
+        "title": "Overte nárok",
+        "body": "Matka potrebuje aspoň 270 dní nemocenského poistenia v posledných dvoch rokoch pred pôrodom. Započítava sa aj ukončené stredoškolské alebo vysokoškolské štúdium.",
+        "where": "Elektronický účet poistenca Sociálnej poisťovne."
+      },
+      {
+        "title": "Nechajte zapísať termín pôrodu",
+        "body": "Ak lekár zaznamená očakávaný deň pôrodu elektronicky, Sociálna poisťovňa od 1. 8. 2026 začne konanie sama od začiatku šiesteho týždňa pred pôrodom.",
+        "where": "Gynekologická ambulancia."
+      },
+      {
+        "title": "Podajte žiadosť, ak je potrebná",
+        "body": "Žiadosť podávate, ak chcete materské od iného dňa, napríklad od ôsmeho týždňa, ak ste odmietli zdieľanie údajov o tehotenstve alebo bolo tehotenstvo potvrdené v zahraničí.",
+        "where": "eSlužby Sociálnej poisťovne alebo pobočka."
+      },
+      {
+        "title": "Sledujte výplatu",
+        "body": "Po priznaní sa materské vypláca do konca mesiaca nasledujúceho po mesiaci, za ktorý patrí. Stav overíte v Elektronickom účte poistenca.",
+        "where": "Elektronický účet poistenca."
+      }
+    ],
+    "pitfalls": [
+      "Neskoré podanie žiadosti, keď je potrebná.",
+      "Nesplnená podmienka 270 dní poistenia.",
+      "Súbeh materského a rodičovského príspevku pri inom poistencovi bez odhlásenia príspevku."
+    ],
+    "outcome": "Viete, či máte nárok, od kedy materské poberáte a približne v akej výške."
+  },
+  "zmena-zdravotnej-poistovne": {
+    "reviewed": "8. 12. 2026",
+    "before": [
+      "Zoznam vašich lekárov a ich zmluvných poisťovní.",
+      "Prehľad benefitov, ktoré naozaj využijete.",
+      "Termín 30. septembra v kalendári."
+    ],
+    "detailed": [
+      {
+        "title": "Porovnajte poisťovne",
+        "body": "Overte, či majú vaši lekári zmluvu s novou poisťovňou, a porovnajte príspevky a elektronické služby, ktoré reálne využijete.",
+        "where": "Webové stránky zdravotných poisťovní."
+      },
+      {
+        "title": "Podajte prihlášku",
+        "body": "Prihlášku podajte v jednej poisťovni najneskôr do 30. septembra. Prihláška podaná neskôr sa považuje za podanú 1. januára nasledujúceho roka.",
+        "where": "Pobočka alebo elektronická prihláška zvolenej poisťovne."
+      },
+      {
+        "title": "Rozhodnite sa definitívne",
+        "body": "Prihlášku možno bez udania dôvodu písomne vziať späť do 31. októbra. Ak ste podali viac prihlášok, ostatné vezmite späť.",
+        "where": "Poisťovňa, v ktorej ste prihlášku podali."
+      },
+      {
+        "title": "Dokončite zmenu",
+        "body": "Od 1. januára používajte nový preukaz poistenca a zmenu oznámte zamestnávateľovi. Samoplatitelia a SZČO nastavia platby na novú poisťovňu.",
+        "where": "Zamestnávateľ a internet banking."
+      }
+    ],
+    "pitfalls": [
+      "Prihláška podaná po 30. septembri platí až o rok neskôr.",
+      "Viac podaných prihlášok naraz.",
+      "Platby poistného na starú poisťovňu po 1. januári."
+    ],
+    "outcome": "Od 1. januára ste poistencom zvolenej poisťovne a máte nový preukaz poistenca."
   }
 }

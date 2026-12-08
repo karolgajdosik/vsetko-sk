@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Hypotekárna kalkulačka – splátka, úroky a zostatok po fixácii" description="Vypočítajte mesačnú splátku hypotéky, celkové úroky, zostatok po skončení fixácie a úsporu pri mimoriadnych splátkach. Ročný splátkový kalendár bez registrácie." updated="8. 12. 2026" sourceLinks={[{label:'NBS – ako porovnávať hypotéky',url:'https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/chceme-byvat-sami/'},{label:'NBS – schopnosť splácať úver (DSTI)',url:'https://nbs.sk/financna-stabilita/nastroje-fs/dsti/'}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Hypotekárna kalkulačka</nav>
+    <p class="eyebrow">Financie · bývanie · bezplatne</p>
+    <h1>Hypotekárna kalkulačka</h1>
+    <p class="intro">Zistite mesačnú splátku hypotéky, koľko zaplatíte na úrokoch, aký zostatok vám zostane po skončení fixácie a koľko ušetríte, ak budete mesačne splácať o niečo viac. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="mtg-input-heading">
+        <h2 id="mtg-input-heading">Parametre hypotéky</h2>
+        <form id="mtg-form" novalidate>
+          <label class="input-label" for="mtg-principal">Výška úveru (€)</label>
+          <input id="mtg-principal" type="number" min="1000" max="5000000" step="100" value="150000" inputmode="decimal" required />
+          <label class="input-label" for="mtg-rate">Ročná úroková sadzba (%)</label>
+          <input id="mtg-rate" type="number" min="0" max="30" step="0.01" value="4" inputmode="decimal" required />
+          <label class="input-label" for="mtg-years">Doba splatnosti (roky)</label>
+          <input id="mtg-years" type="number" min="1" max="40" step="1" value="30" inputmode="numeric" required />
+          <label class="input-label" for="mtg-fix">Dĺžka fixácie (roky)</label>
+          <input id="mtg-fix" type="number" min="0" max="40" step="1" value="5" inputmode="numeric" />
+          <label class="input-label" for="mtg-extra">Mimoriadna splátka navyše každý mesiac (€)</label>
+          <input id="mtg-extra" type="number" min="0" max="100000" step="10" value="0" inputmode="decimal" />
+          <p role="alert" id="mtg-error" hidden>Zadajte úver aspoň 1 000 €, sadzbu 0 až 30 % a splatnosť 1 až 40 rokov.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> anuitné splácanie s rovnakou sadzbou počas celej doby. Po fixácii sa sadzba v skutočnosti zmení. Nezahŕňa poplatky, poistenie ani podmienky mimoriadnych splátok konkrétnej banky.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="mtg-result-heading">
+        <h2 id="mtg-result-heading">Výsledok</h2>
+        <p class="result-label">Mesačná splátka</p>
+        <output id="mtg-payment" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Celkovo zaplatíte</span><strong id="mtg-total">—</strong></div>
+          <div><span>Z toho úroky</span><strong id="mtg-interest">—</strong></div>
+          <div><span>Zostatok po skončení fixácie</span><strong id="mtg-fixbalance">—</strong></div>
+          <div><span>Doba splácania</span><strong id="mtg-duration">—</strong></div>
+          <div><span>Úspora na úrokoch vďaka mimoriadnym splátkam</span><strong id="mtg-saving">—</strong></div>
+        </div>
+        <div class="actions"><a class="primary" href="/financie/porovnanie-hypotek/">Porovnať tri ponuky bánk →</a></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="mtg-schedule-heading">
+      <h2 id="mtg-schedule-heading">Ročný splátkový kalendár</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mtg-schedule-heading"><table class="schedule"><thead><tr><th scope="col">Rok</th><th scope="col">Splatená istina</th><th scope="col">Zaplatené úroky</th><th scope="col">Zostatok</th></tr></thead><tbody id="mtg-schedule"></tbody></table></div>
+    </section>
+
+    <section class="panel" aria-labelledby="mtg-method-heading">
+      <h2 id="mtg-method-heading">Ako sa splátka hypotéky počíta</h2>
+      <p>Hypotéky sa na Slovensku zvyčajne splácajú anuitne: mesačná splátka je rovnaká, no na začiatku v nej tvoria väčšinu úroky a postupne rastie podiel istiny. Splátka sa počíta zo sumy úveru, mesačnej úrokovej sadzby (ročná sadzba / 12) a počtu mesačných splátok.</p>
+      <p><strong>Zostatok po fixácii</strong> je suma, ktorú budete dlžiť, keď sa skončí obdobie pevnej sadzby. Z tejto sumy banka vypočíta novú splátku podľa novej sadzby a v tomto momente môžete hypotéku spravidla bez poplatku refinancovať alebo mimoriadne splatiť.</p>
+      <p><strong>Mimoriadne splátky</strong> znižujú istinu, preto skracujú dobu splácania a znižujú celkové úroky. Podmienky (výška, frekvencia, poplatok mimo výročia fixácie) určuje zmluva s bankou.</p>
+      <h3>Príklad</h3>
+      <p>Úver 150 000 € na 30 rokov pri sadzbe 4 % znamená splátku 716,12 € mesačne a úroky spolu 107 804,26 €. Po 5-ročnej fixácii zostane splatiť 135 671,27 €. Ak budete každý mesiac splácať o 100 € viac, hypotéku splatíte za 286 mesiacov (23 rokov a 10 mesiacov) a na úrokoch ušetríte 25 205,87 €.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="mtg-faq-heading">
+      <h2 id="mtg-faq-heading">Časté otázky</h2>
+      <h3>Koľko si môžem požičať?</h3>
+      <p>Banky podľa pravidiel NBS posudzujú pomer úveru k hodnote nehnuteľnosti, výšku celkového dlhu k príjmu a to, aká časť príjmu zostane po splátkach. Vlastné zdroje potrebné na kúpu spočíta <a href="/kalkulacky/dostupnost-hypoteky/">kalkulačka vlastných zdrojov</a>.</p>
+      <h3>Je lepšia kratšia alebo dlhšia fixácia?</h3>
+      <p>Dlhšia fixácia dáva istotu splátky, kratšia umožňuje skôr využiť pokles sadzieb. Postup pri konci fixácie opisuje návod <a href="/navody/fixacia-hypoteky/">Fixácia hypotéky</a>.</p>
+      <h3>Čo je RPMN?</h3>
+      <p>Ročná percentuálna miera nákladov zahŕňa okrem úroku aj povinné poplatky. Na porovnanie ponúk je lepšia ako samotná sadzba, viac v návode <a href="/navody/urok-a-rpmn/">Úrok a RPMN</a>.</p>
+      <p class="muted">Výsledok je orientačný a nie je ponukou banky. Ďalšie kroky: <a href="/navody/hypoteka-prva-ziadost/">prvá žiadosť o hypotéku</a>, <a href="/kalkulacky/refinancovanie/">kalkulačka refinancovania</a>, <a href="/kalkulacky/naklady-na-byvanie/">celkové náklady na bývanie</a>.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { mortgagePlan } from '../../lib/mortgage.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const duration = (m: number) => { const y = Math.floor(m / 12), r = m % 12; return [y ? y + ' r.' : '', r ? r + ' mes.' : ''].filter(Boolean).join(' '); };
+    function calculate() {
+      const principal = num('mtg-principal'), rate = num('mtg-rate'), years = num('mtg-years');
+      const fixationYears = num('mtg-fix') || 0, extra = num('mtg-extra') || 0;
+      const valid = principal >= 1000 && rate >= 0 && rate <= 30 && years >= 1 && years <= 40;
+      const plan = valid ? mortgagePlan({ principal, rate, years, fixationYears, extra }) : null;
+      out('mtg-error').hidden = Boolean(plan);
+      const body = out('mtg-schedule');
+      if (!plan) { for (const id of ['payment','total','interest','fixbalance','duration','saving']) out('mtg-' + id).textContent = '—'; body.replaceChildren(); return; }
+      const base = extra > 0 ? mortgagePlan({ principal, rate, years, fixationYears, extra: 0 }) : plan;
+      out('mtg-payment').textContent = money.format(plan.payment) + (extra > 0 ? ' + ' + money.format(extra) : '');
+      out('mtg-total').textContent = money.format(plan.totalPaid);
+      out('mtg-interest').textContent = money.format(plan.totalInterest);
+      out('mtg-fixbalance').textContent = fixationYears > 0 && fixationYears < years ? money.format(plan.balanceAtFixation) : '—';
+      out('mtg-duration').textContent = duration(plan.payoffMonths);
+      out('mtg-saving').textContent = extra > 0 && base ? money.format(base.totalInterest - plan.totalInterest) : '—';
+      body.replaceChildren(...plan.yearly.map(row => { const tr = document.createElement('tr'); for (const value of [String(row.year), money.format(row.principal), money.format(row.interest), money.format(row.balance)]) { const td = document.createElement('td'); td.textContent = value; tr.append(td); } return tr; }));
+    }
+    const form = document.getElementById('mtg-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    calculate();
+  </script>
+</Base>

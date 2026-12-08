@@ -3316,5 +3316,87 @@
         "body": "Nárok podmieňuje, aby aspoň 90 % všetkých zdaniteľných príjmov pochádzalo zo Slovenska."
       }
     ]
+  },
+  {
+    "slug": "materska-davka",
+    "category": "financie",
+    "title": "Materské v roku 2026",
+    "description": "Ako funguje materské v roku 2026: kedy vzniká nárok, podmienka 270 dní poistenia, 75 % denného vymeriavacieho základu, maximálne sumy a kedy treba podať žiadosť.",
+    "steps": [
+      "Overte, či máte v posledných dvoch rokoch pred pôrodom aspoň 270 dní nemocenského poistenia.",
+      "Pri preventívnej prehliadke sa uistite, že lekár zaznamená očakávaný deň pôrodu elektronicky; od 1. 8. 2026 potom Sociálna poisťovňa začne konanie sama.",
+      "Ak chcete materské od ôsmeho týždňa pred pôrodom alebo bolo tehotenstvo potvrdené v zahraničí, podajte žiadosť elektronicky cez eSlužby alebo na pobočke.",
+      "Zamestnankyňa môže žiadosť odovzdať zamestnávateľovi, ktorý vyplní a podpíše potvrdenie.",
+      "Stav konania sledujte v Elektronickom účte poistenca; materské sa vypláca do konca mesiaca nasledujúceho po mesiaci, za ktorý patrí."
+    ],
+    "source": {
+      "label": "Sociálna poisťovňa – ako požiadať o materské",
+      "url": "https://www.socpoist.sk/kto-som/zamestnanec/poziadat-o-davku/ako-poziadat-o-materske"
+    },
+    "updated": "8. 12. 2026",
+    "keywords": "materske 2026 materska davka ziadost 75 percent 270 dni socialna poistovna vyska maximum",
+    "audience": "Budúce matky a otcovia alebo iní poistenci, ktorí sa starajú o dieťa a sú nemocensky poistení.",
+    "preparation": [
+      "Prehľad dôb nemocenského poistenia za posledné dva roky (Elektronický účet poistenca)",
+      "Očakávaný deň pôrodu potvrdený lekárom",
+      "Údaje o zamestnávateľovi alebo o platení poistného ako SZČO"
+    ],
+    "verification": "Overené 8. 12. 2026 podľa Sociálnej poisťovne: 75 % DVZ, maximum 2 254,70 € za 30-dňový mesiac pri nároku v roku 2026, automatické konanie od 1. 8. 2026 a podmienka 270 dní poistenia.",
+    "sourceNote": "Pri iných poistencoch (otec), prerušení poistenia alebo zahraničí platia osobitné pravidlá. Overte ich na stránke Sociálnej poisťovne alebo na pobočke.",
+    "practical": [
+      {
+        "title": "Výška a maximum",
+        "body": "Materské je 75 % denného vymeriavacieho základu. Pri nároku vzniknutom v roku 2026 je maximum 75,156225 € denne, teda 2 254,70 € za 30-dňový mesiac. Orientačnú sumu spočíta kalkulačka materského."
+      },
+      {
+        "title": "Dĺžka materskej",
+        "body": "Matka poberá materské spravidla 34 týždňov, osamelá matka 37 týždňov a matka, ktorá porodila dve alebo viac detí a stará sa aspoň o dve z nich, 43 týždňov."
+      },
+      {
+        "title": "Otec a iný poistenec",
+        "body": "Otec môže poberať materské najviac 28 týždňov, osamelý 31 a pri starostlivosti o dve a viac detí 37 týždňov. Podáva žiadosť pre iného poistenca."
+      }
+    ]
+  },
+  {
+    "slug": "zmena-zdravotnej-poistovne",
+    "category": "financie",
+    "title": "Zmena zdravotnej poisťovne",
+    "description": "Ako zmeniť zdravotnú poisťovňu: prihláška najneskôr do 30. septembra, zmena platí od 1. januára, späťvzatie do 31. októbra a čo robiť pri viacerých prihláškach.",
+    "steps": [
+      "Porovnajte poisťovne podľa toho, čo potrebujete: zmluvní lekári vo vašom okolí, príspevky na prevenciu a elektronické služby.",
+      "Podajte prihlášku v jednej zdravotnej poisťovni najneskôr do 30. septembra.",
+      "Ak si to rozmyslíte, prihlášku môžete bez udania dôvodu písomne vziať späť do 31. októbra.",
+      "Od 1. januára nasledujúceho roka ste poistencom novej poisťovne; nový preukaz poistenca vám vydá nová poisťovňa.",
+      "Zmenu oznámte zamestnávateľovi, a ak ste SZČO alebo samoplatiteľ, nastavte platby poistného na novú poisťovňu."
+    ],
+    "source": {
+      "label": "ÚDZS – zmena zdravotnej poisťovne",
+      "url": "https://www.udzs-sk.sk/dohlad-nad-zdravotnym-poistenim/informacie-pre-obcanov/zmena-zdravotnej-poistovne/"
+    },
+    "updated": "8. 12. 2026",
+    "keywords": "zmena zdravotnej poistovne prihlaska 30 september 1 januar spatvzatie preukaz poistenca vszp dovera union",
+    "audience": "Poistenci, ktorí chcú od nového roka prejsť do inej zdravotnej poisťovne, a rodičia, ktorí podávajú prihlášku za dieťa.",
+    "preparation": [
+      "Občiansky preukaz a rodné číslo",
+      "Zoznam lekárov, ku ktorým chodíte, na overenie zmlúv s novou poisťovňou",
+      "Údaje o zamestnávateľovi pre oznámenie zmeny"
+    ],
+    "verification": "Overené 8. 12. 2026 podľa ÚDZS: zmena vždy k 1. januáru, prihláška najneskôr do 30. septembra, späťvzatie písomne do 31. októbra, prihláška iba v jednej poisťovni.",
+    "sourceNote": "Prihláška podaná po 30. septembri sa považuje za podanú 1. januára nasledujúceho roka, zmena teda nastane až o rok neskôr.",
+    "practical": [
+      {
+        "title": "Iba jedna prihláška",
+        "body": "Prihlášku možno podať iba v jednej zdravotnej poisťovni. Ak ste ich podali viac, ostatné musíte vziať späť."
+      },
+      {
+        "title": "Prepoistenie bez súhlasu",
+        "body": "Ak zistíte, že vás prepoistili bez vašej prihlášky, podajte sťažnosť poisťovni, ktorá vám vydala nový preukaz. Ak nevyhovie, môžete sa obrátiť na Úrad pre dohľad nad zdravotnou starostlivosťou."
+      },
+      {
+        "title": "Pozor na lákavé ponuky",
+        "body": "Benefity porovnávajte podľa toho, čo reálne využijete. Prihlášku podpisujte iba vtedy, keď poisťovňu skutočne chcete zmeniť."
+      }
+    ]
   }
 ]

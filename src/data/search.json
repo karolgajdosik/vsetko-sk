@@ -782,5 +782,33 @@
     "url": "/kalkulacky/rocne-zuctovanie/",
     "description": "Orientačný výpočet preplatku alebo nedoplatku na dani za rok 2026 z údajov potvrdenia o zdaniteľných príjmoch.",
     "keywords": "rocne zuctovanie kalkulacka preplatok nedoplatok dan 2026 vypocet"
+  },
+  {
+    "title": "Materské v roku 2026",
+    "category": "Financie",
+    "url": "/navody/materska-davka/",
+    "description": "Ako funguje materské v roku 2026: kedy vzniká nárok, podmienka 270 dní poistenia, 75 % denného vymeriavacieho základu, maximálne sumy a kedy treba podať žiadosť.",
+    "keywords": "materske 2026 materska davka ziadost 75 percent 270 dni socialna poistovna vyska maximum"
+  },
+  {
+    "title": "Zmena zdravotnej poisťovne",
+    "category": "Financie",
+    "url": "/navody/zmena-zdravotnej-poistovne/",
+    "description": "Ako zmeniť zdravotnú poisťovňu: prihláška najneskôr do 30. septembra, zmena platí od 1. januára, späťvzatie do 31. októbra a čo robiť pri viacerých prihláškach.",
+    "keywords": "zmena zdravotnej poistovne prihlaska 30 september 1 januar spatvzatie preukaz poistenca vszp dovera union"
+  },
+  {
+    "title": "Hypotekárna kalkulačka",
+    "category": "Financie",
+    "url": "/kalkulacky/hypotekarna-kalkulacka/",
+    "description": "Mesačná splátka hypotéky, celkové úroky, zostatok po fixácii a úspora pri mimoriadnych splátkach.",
+    "keywords": "hypotekarna kalkulacka hypoteka splatka uroky fixacia zostatok mimoriadna splatka splatkovy kalendar"
+  },
+  {
+    "title": "Materské 2026 – kalkulačka",
+    "category": "Rodina",
+    "url": "/kalkulacky/materska/",
+    "description": "Orientačná výška materského v roku 2026 za mesiac aj za celé obdobie.",
+    "keywords": "materske kalkulacka 2026 vypocet materskej davky vyska"
   }
 ]

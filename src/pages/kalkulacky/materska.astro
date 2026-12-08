@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Materské 2026 – kalkulačka výšky materskej dávky" description="Vypočítajte orientačnú výšku materského v roku 2026: 75 % denného vymeriavacieho základu, maximum 2 254,70 € za 30-dňový mesiac a súčet za 34, 37 alebo 43 týždňov." updated="8. 12. 2026" sourceLinks={[{label:'Sociálna poisťovňa – maximálne sumy dávok 2026',url:'https://www.socpoist.sk/news/zmena-2026-socialna-poistovna-bude-vyplacat-vyssie-maximalne-sumy-davok-nemocenske-materske'},{label:'Sociálna poisťovňa – materské',url:'https://www.socpoist.sk/socialne-poistenie/nemocenske-poistenie/materske/dalsie-informacie-materske'}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Materské 2026</nav>
+    <p class="eyebrow">Rodina · dávky v roku 2026 · bezplatne</p>
+    <h1>Koľko dostanete na materskej?</h1>
+    <p class="intro">Zadajte priemernú hrubú mesačnú mzdu z rozhodujúceho obdobia a zistite orientačnú výšku materského za mesiac aj za celé obdobie. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="mat-input-heading">
+        <h2 id="mat-input-heading">Vaše údaje</h2>
+        <form id="mat-form" novalidate>
+          <label class="input-label" for="mat-gross">Priemerná hrubá mesačná mzda v rozhodujúcom období (€)</label>
+          <input id="mat-gross" type="number" min="0" max="100000" step="0.01" value="1500" inputmode="decimal" required />
+          <p class="muted">Rozhodujúce obdobie je spravidla predchádzajúci kalendárny rok. Pri živnostníkovi zadajte mesačný vymeriavací základ, z ktorého platil poistné.</p>
+          <label class="input-label" for="mat-weeks">Dĺžka materskej</label>
+          <select id="mat-weeks">
+            <option value="34">Matka: 34 týždňov</option>
+            <option value="37">Osamelá matka: 37 týždňov</option>
+            <option value="43">Matka dvoch a viac detí z jedného pôrodu: 43 týždňov</option>
+            <option value="28">Otec alebo iný poistenec: 28 týždňov</option>
+          </select>
+          <p role="alert" id="mat-error" hidden>Zadajte platnú nezápornú mzdu.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> rozhodujúce obdobie je celý predchádzajúci rok (365 dní) bez vylúčených dní, napríklad PN. Nárok vzniká v roku 2026 a splnili ste podmienky nemocenského poistenia. Presnú sumu určí Sociálna poisťovňa.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="mat-result-heading">
+        <h2 id="mat-result-heading">Výsledok</h2>
+        <p class="result-label">Orientačné materské za 30-dňový mesiac</p>
+        <output id="mat-month30" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Denný vymeriavací základ</span><strong id="mat-base">—</strong></div>
+          <div><span>Materské za deň (75 %)</span><strong id="mat-daily">—</strong></div>
+          <div><span>Za 31-dňový mesiac</span><strong id="mat-month31">—</strong></div>
+          <div><span>Spolu za celé obdobie</span><strong id="mat-total">—</strong></div>
+        </div>
+        <p class="muted" id="mat-note"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="mat-method-heading">
+      <h2 id="mat-method-heading">Ako sa materské v roku 2026 počíta</h2>
+      <p>Materské je <strong>75 % denného vymeriavacieho základu</strong> za každý kalendárny deň. Denný vymeriavací základ je súčet vymeriavacích základov v rozhodujúcom období vydelený počtom jeho dní. Rozhodujúce obdobie je spravidla kalendárny rok pred rokom, v ktorom nárok vznikol.</p>
+      <p>Pre nároky vzniknuté od 1. 1. do 31. 12. 2026 je <strong>maximálny denný vymeriavací základ 100,2083 €</strong>. Najvyššie materské je preto 75,156225 € denne, teda <strong>2 254,70 € za 30-dňový</strong> a 2 329,90 € za 31-dňový mesiac.</p>
+      <p>Matka poberá materské spravidla 34 týždňov, osamelá matka 37 týždňov a matka, ktorá porodila dve alebo viac detí a stará sa aspoň o dve z nich, 43 týždňov. Otec alebo iný poistenec ho môže poberať 28 týždňov (osamelý 31, pri dvoch a viac deťoch 37). Nárok matky vzniká spravidla od začiatku šiesteho týždňa pred očakávaným dňom pôrodu.</p>
+      <h3>Príklad</h3>
+      <p>Pri priemernej hrubej mzde 1 500 € je denný vymeriavací základ 18 000 € / 365 = 49,3151 € a materské 36,99 € denne. Za 30-dňový mesiac je to 1 109,60 € a za 34 týždňov spolu približne 8 802,80 €. Pri mzde nad približne 3 048 € mesačne sa uplatní maximum.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="mat-faq-heading">
+      <h2 id="mat-faq-heading">Časté otázky</h2>
+      <h3>Kedy materské vyplácajú?</h3>
+      <p>Po priznaní nároku Sociálna poisťovňa vypláca materské do konca kalendárneho mesiaca, ktorý nasleduje po mesiaci, za ktorý dávka patrí.</p>
+      <h3>Musím o materské žiadať?</h3>
+      <p>Od 1. 8. 2026 netreba, ak lekár zaznamená očakávaný deň pôrodu elektronicky. Sociálna poisťovňa konanie začne sama od začiatku šiesteho týždňa pred pôrodom. Žiadosť podávate, ak chcete materské od iného dňa, napríklad od ôsmeho týždňa, alebo ak bolo tehotenstvo potvrdené v zahraničí. Postup je v návode <a href="/navody/materska-davka/">Materské v roku 2026</a>.</p>
+      <h3>Aká je podmienka poistenia?</h3>
+      <p>Matka musí mať v posledných dvoch rokoch pred pôrodom aspoň 270 dní nemocenského poistenia. Započítava sa aj ukončené stredoškolské alebo vysokoškolské štúdium.</p>
+      <p class="muted">Parametre platia pre nároky vzniknuté v roku 2026, overené 8. 12. 2026 na stránkach Sociálnej poisťovne. Výsledok je orientačný.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { maternityBenefit } from '../../lib/maternity-2026.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const precise = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', maximumFractionDigits: 4 });
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    function calculate() {
+      const r = maternityBenefit({ monthlyGross: (document.getElementById('mat-gross') as HTMLInputElement).valueAsNumber, weeks: Number((document.getElementById('mat-weeks') as HTMLSelectElement).value) });
+      out('mat-error').hidden = Boolean(r);
+      if (!r) { for (const id of ['month30','base','daily','month31','total']) out('mat-' + id).textContent = '—'; out('mat-note').textContent = ''; return; }
+      out('mat-month30').textContent = money.format(r.month30);
+      out('mat-base').textContent = precise.format(r.dailyBase);
+      out('mat-daily').textContent = precise.format(r.daily);
+      out('mat-month31').textContent = money.format(r.month31);
+      out('mat-total').textContent = money.format(r.total);
+      out('mat-note').textContent = r.capped ? 'Uplatnil sa maximálny denný vymeriavací základ pre rok 2026.' : '';
+    }
+    const form = document.getElementById('mat-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>
