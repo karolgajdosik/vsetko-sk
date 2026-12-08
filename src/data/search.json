@@ -740,5 +740,47 @@
     "description": "Dobrovoľné miestne počítadlá dokončenia.",
     "category": "Osobné nástroje",
     "keywords": "V6 financie rozhodovanie plán domácnosť"
+  },
+  {
+    "title": "Ročné zúčtovanie dane za rok 2026",
+    "category": "Financie",
+    "url": "/navody/rocne-zuctovanie-dane/",
+    "description": "Kedy a ako požiadať zamestnávateľa o ročné zúčtovanie dane za rok 2026: termín 15. 2. 2027, potrebné potvrdenia, preplatok vo výplate za apríl a kedy treba podať daňové priznanie.",
+    "keywords": "rocne zuctovanie dane 2026 ziadost zamestnavatel preplatok 15 februar potvrdenie o zdanitelnych prijmoch rzd"
+  },
+  {
+    "title": "Daňové priznanie typu A za rok 2026",
+    "category": "Financie",
+    "url": "/navody/danove-priznanie-zamestnanca/",
+    "description": "Kedy musí zamestnanec podať daňové priznanie typu A za rok 2026, termín 31. 3. 2027, predĺženie lehoty, elektronické podanie a čo pripraviť.",
+    "keywords": "danove priznanie typ a 2026 zamestnanec termin 31 marec 2027 predlzenie lehoty elektronicky preplatok"
+  },
+  {
+    "title": "Poukázanie 2 % a 3 % dane",
+    "category": "Financie",
+    "url": "/navody/poukazanie-2-percent-dane/",
+    "description": "Ako poukázať 2 % alebo 3 % zaplatenej dane za rok 2026 neziskovej organizácii: vyhlásenie do 30. 4. 2027, potvrdenie od zamestnávateľa a podmienky pre dobrovoľníkov.",
+    "keywords": "2 percenta dane 3 percenta 2027 vyhlasenie poukazanie podielu dane neziskova organizacia dobrovolnik 30 april"
+  },
+  {
+    "title": "Daňový bonus na dieťa v roku 2026",
+    "category": "Financie",
+    "url": "/navody/danovy-bonus-na-dieta/",
+    "description": "Výška daňového bonusu na dieťa v roku 2026 (100 € alebo 50 € mesačne), percentuálny strop podľa počtu detí, krátenie pri vyššom príjme a kde si ho uplatniť.",
+    "keywords": "danovy bonus na dieta 2026 vyska 100 eur 50 eur kratenie strop percento zakladu dane rodicia deti"
+  },
+  {
+    "title": "Daňový bonus na dieťa 2026 – kalkulačka",
+    "category": "Financie",
+    "url": "/kalkulacky/danovy-bonus/",
+    "description": "Výpočet ročného daňového bonusu na deti za rok 2026 vrátane percentuálneho stropu a krátenia.",
+    "keywords": "danovy bonus kalkulacka deti 2026 vypocet kratenie"
+  },
+  {
+    "title": "Ročné zúčtovanie 2026 – kalkulačka preplatku",
+    "category": "Financie",
+    "url": "/kalkulacky/rocne-zuctovanie/",
+    "description": "Orientačný výpočet preplatku alebo nedoplatku na dani za rok 2026 z údajov potvrdenia o zdaniteľných príjmoch.",
+    "keywords": "rocne zuctovanie kalkulacka preplatok nedoplatok dan 2026 vypocet"
   }
 ]

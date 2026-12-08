@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Ročné zúčtovanie 2026 – kalkulačka preplatku" description="Orientačne vypočítajte preplatok alebo nedoplatok na dani za rok 2026 z údajov potvrdenia o zdaniteľných príjmoch: nezdaniteľná časť, sadzby 19–35 % a daňový bonus na deti." updated="8. 12. 2026" sourceLinks={[{label:'Finančná správa SR – sadzby dane 2026',url:'https://podpora.financnasprava.sk/081400-Sadzba-dane-z-pr%C3%ADjmov-fyzickej-osoby-za-rok-2026'},{label:'Finančná správa SR – nezdaniteľná časť 2026',url:'https://podpora.financnasprava.sk/214187-Nezdanitene%C4%BEn%C3%A1-%C4%8Das%C5%A5-z%C3%A1kladu-dane-na-da%C5%88ovn%C3%ADka-za-rok-2026'}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Ročné zúčtovanie 2026</nav>
+    <p class="eyebrow">Financie · dane za rok 2026 · bezplatne</p>
+    <h1>Dostanete po ročnom zúčtovaní preplatok?</h1>
+    <p class="intro">Prepíšte údaje z potvrdenia o zdaniteľných príjmoch za rok 2026 a zistite, či vám zamestnávateľ vráti preplatok alebo budete doplácať. Výpočet prebieha len vo vašom prehliadači, nič sa neodosiela.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="rz-input-heading">
+        <h2 id="rz-input-heading">Údaje z potvrdenia za rok 2026</h2>
+        <form id="rz-form" novalidate>
+          <label class="input-label" for="rz-income">Úhrn zdaniteľných príjmov (€)</label>
+          <input id="rz-income" type="number" min="0" max="1000000" step="0.01" value="18000" inputmode="decimal" required />
+          <label class="input-label" for="rz-insurance">Povinné poistné zaplatené zamestnancom (€)</label>
+          <input id="rz-insurance" type="number" min="0" max="1000000" step="0.01" value="2592" inputmode="decimal" required />
+          <p class="muted">Sociálne a zdravotné poistenie spolu. Pri bežnom zamestnancovi je to 14,4 % hrubej mzdy (9,4 % + 5 %).</p>
+          <label class="input-label" for="rz-advances">Zrazené preddavky na daň (€)</label>
+          <input id="rz-advances" type="number" min="0" max="1000000" step="0.01" value="1720" inputmode="decimal" required />
+          <label class="input-label" for="rz-bonus-paid">Daňový bonus vyplatený počas roka (€)</label>
+          <input id="rz-bonus-paid" type="number" min="0" max="100000" step="0.01" value="0" inputmode="decimal" />
+          <label class="input-label" for="rz-under15">Počet mesiacov s bonusom 100 € (deti do 15 rokov, spolu za všetky deti)</label>
+          <input id="rz-under15" type="number" min="0" max="96" step="1" value="0" inputmode="numeric" />
+          <label class="input-label" for="rz-from15">Počet mesiacov s bonusom 50 € (deti 15 až 18 rokov, spolu)</label>
+          <input id="rz-from15" type="number" min="0" max="96" step="1" value="0" inputmode="numeric" />
+          <label class="input-label" for="rz-kids">Počet detí s nárokom na bonus</label>
+          <input id="rz-kids" type="number" min="0" max="8" step="1" value="0" inputmode="numeric" />
+          <p class="muted">Mesiace pre konkrétne dátumy narodenia vypočíta <a href="/kalkulacky/danovy-bonus/">kalkulačka daňového bonusu</a>.</p>
+          <label class="paycheck-choice"><input id="rz-allowance" type="checkbox" checked /> Uplatňujem nezdaniteľnú časť na daňovníka</label>
+          <p role="alert" id="rz-error" hidden>Skontrolujte údaje: sumy musia byť nezáporné, poistné nesmie byť vyššie ako príjem a pri mesiacoch bonusu zadajte počet detí.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> iba príjmy zo zamestnania na Slovensku, bez nezdaniteľnej časti na manželku, príspevkov na III. pilier, dôchodku k 1. 1. 2026 a iných osobitných situácií. Krátenie bonusu sa počíta z čiastkového základu dane.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="rz-result-heading">
+        <h2 id="rz-result-heading">Výsledok</h2>
+        <p class="result-label" id="rz-result-label">Orientačný výsledok</p>
+        <output id="rz-result" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Čiastkový základ dane</span><strong id="rz-base">—</strong></div>
+          <div><span>Nezdaniteľná časť na daňovníka</span><strong id="rz-allow">—</strong></div>
+          <div><span>Základ dane po odpočte</span><strong id="rz-taxable">—</strong></div>
+          <div><span>Ročná daň (19–35 %)</span><strong id="rz-tax">—</strong></div>
+          <div><span>Zrazené preddavky</span><strong id="rz-adv">—</strong></div>
+          <div><span>Rozdiel na dani</span><strong id="rz-taxdiff">—</strong></div>
+          <div><span>Ročný nárok na daňový bonus</span><strong id="rz-bonus">—</strong></div>
+          <div><span>Rozdiel na bonuse (doplatí sa vám)</span><strong id="rz-bonusdiff">—</strong></div>
+        </div>
+        <p class="muted">Preplatok vám zamestnávateľ vyplatí pri výplate za apríl 2027. Žiadosť o ročné zúčtovanie treba podať do 15. 2. 2027.</p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="rz-method-heading">
+      <h2 id="rz-method-heading">Ako sa ročná daň za rok 2026 počíta</h2>
+      <ol>
+        <li><strong>Čiastkový základ dane</strong> = úhrn zdaniteľných príjmov mínus povinné poistné zaplatené zamestnancom.</li>
+        <li><strong>Nezdaniteľná časť na daňovníka</strong> je 5 966,73 €, ak základ dane nepresiahne 26 083,13 €. Nad touto hranicou sa vypočíta ako 14 661,11 € mínus tretina základu dane a pri základe približne 43 983 € klesne na nulu.</li>
+        <li><strong>Daň</strong> sa počíta postupne: 19 % do 43 983,32 €, 25 % do 60 349,21 €, 30 % do 75 010,32 € a 35 % z časti nad touto hranicou. Daň sa zaokrúhľuje na eurocenty nadol.</li>
+        <li><strong>Rozdiel na dani</strong> = ročná daň mínus preddavky, ktoré vám zamestnávatelia zrazili počas roka.</li>
+        <li><strong>Daňový bonus</strong> je 100 € mesačne na dieťa do 15 rokov a 50 € od 15 do 18 rokov, krátený pri základe dane nad 27 432 € a obmedzený percentom zo základu dane (29 % až 64 % podľa počtu detí).</li>
+      </ol>
+      <h3>Príklad</h3>
+      <p>Zamestnanec s hrubou ročnou mzdou 18 000 € zaplatil poistné 2 592 €. Čiastkový základ dane je 15 408 €, po odpočte nezdaniteľnej časti 9 441,27 € a daň je 1 793,84 €. Ak mu zamestnávateľ počas roka zrazil preddavky 1 720 €, dopláca 73,84 €. Ak však nezdaniteľnú časť počas roka mesačne neuplatňoval a preddavky boli vyššie, výsledkom bude preplatok.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="rz-faq-heading">
+      <h2 id="rz-faq-heading">Časté otázky</h2>
+      <h3>Kto môže požiadať o ročné zúčtovanie?</h3>
+      <p>Zamestnanec, ktorý mal v roku 2026 iba príjmy zo zamestnania. Žiadosť podáva zamestnávateľovi, u ktorého pracoval k 31. 12. 2026, do 15. 2. 2027. Postup krok za krokom je v návode <a href="/navody/rocne-zuctovanie-dane/">Ročné zúčtovanie dane za rok 2026</a>.</p>
+      <h3>Čo ak som termín zmeškal alebo mám aj iné príjmy?</h3>
+      <p>Podáte <a href="/navody/danove-priznanie-zamestnanca/">daňové priznanie</a> do 31. 3. 2027 a preplatok si v ňom vyžiadate.</p>
+      <h3>Môžem poukázať 2 % dane?</h3>
+      <p>Áno. Požiadajte zamestnávateľa o potvrdenie o zaplatení dane a vyhlásenie podajte do 30. 4. 2027. Pozrite si návod <a href="/navody/poukazanie-2-percent-dane/">Poukázanie 2 % a 3 % dane</a>.</p>
+      <p class="muted">Parametre platia pre zdaňovacie obdobie 2026, overené 8. 12. 2026 na stránkach Finančnej správy SR. Výsledok je orientačný a nenahrádza výpočet zamestnávateľa ani správcu dane.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  :global(.child-row){display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:end;margin:.5rem 0}:global(.child-row input[type=date]){font:inherit;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;width:100%}:global(.child-row button),.add-child{font:inherit;border-radius:.6rem;border:1px solid #8290a588;padding:.65rem .9rem;background:transparent;color:inherit;cursor:pointer}:global(.child-months){font-size:.85rem;color:var(--muted,#667085);grid-column:1/-1;margin:0}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { annualSettlement } from '../../lib/tax-2026.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const ids = ['result','base','allow','taxable','tax','adv','taxdiff','bonus','bonusdiff'];
+    function calculate() {
+      const income = num('rz-income'), insurance = num('rz-insurance'), advances = num('rz-advances');
+      const bonusPaid = num('rz-bonus-paid') || 0, under15 = num('rz-under15') || 0, from15 = num('rz-from15') || 0, kids = num('rz-kids') || 0;
+      const values = [income, insurance, advances, bonusPaid, under15, from15, kids];
+      const valid = values.every(v => Number.isFinite(v) && v >= 0) && insurance <= income && (under15 + from15 === 0 || kids >= 1) && under15 + from15 <= kids * 12;
+      out('rz-error').hidden = valid;
+      if (!valid) { for (const id of ids) out('rz-' + id).textContent = '—'; out('rz-result-label').textContent = 'Orientačný výsledok'; return; }
+      // Spread the entered bonus months across the given number of children for the cap and reduction.
+      const children = Array.from({ length: kids }, (_, i) => ({
+        under15: Math.floor(under15 / kids) + (i < under15 % kids ? 1 : 0),
+        from15: Math.floor(from15 / kids) + (i < from15 % kids ? 1 : 0)
+      }));
+      const r = annualSettlement({ income, insurance, advances, bonusPaid, children, claimAllowance: (document.getElementById('rz-allowance') as HTMLInputElement).checked });
+      out('rz-result-label').textContent = r.result < 0 ? 'Orientačný preplatok (dostanete späť)' : r.result > 0 ? 'Orientačný nedoplatok (doplatíte)' : 'Bez preplatku aj nedoplatku';
+      out('rz-result').textContent = money.format(Math.abs(r.result));
+      out('rz-base').textContent = money.format(r.partialBase);
+      out('rz-allow').textContent = money.format(r.allowance);
+      out('rz-taxable').textContent = money.format(r.taxable);
+      out('rz-tax').textContent = money.format(r.tax);
+      out('rz-adv').textContent = money.format(r.advances);
+      out('rz-taxdiff').textContent = money.format(r.taxDifference);
+      out('rz-bonus').textContent = money.format(r.bonus.total);
+      out('rz-bonusdiff').textContent = money.format(r.bonusDifference);
+    }
+    const form = document.getElementById('rz-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>
