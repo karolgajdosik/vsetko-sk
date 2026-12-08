@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Odvody SZČO 2026 a 2027 – kalkulačka pre živnostníkov" description="Vypočítajte mesačné sociálne a zdravotné odvody živnostníka: minimum 303,11 € v roku 2026 a 322,21 € od 1. 1. 2027, mikroodvod 131,34 € a výpočet zo základu dane." updated="8. 12. 2026" sourceLinks={[{label: "Sociálna poisťovňa – poistné SZČO od 1. júla 2026 a mikroodvod", url: "https://www.socpoist.sk/socialne-poistenie/platenie-poistneho/poistne-szco-od-1-jula-2026-mikroodvod"}, {label: "Sociálna poisťovňa – zmeny pre SZČO od 1. januára 2026", url: "https://www.socpoist.sk/news/zmena-2026-szco-pozor-tieto-dolezite-novinky-na-vas-cakaju-v-socialnom-poisteni-od-1-januara"}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Odvody SZČO</nav>
+    <p class="eyebrow">Podnikanie · odvody 2026 a 2027 · bezplatne</p>
+    <h1>Koľko zaplatí živnostník na odvodoch?</h1>
+    <p class="intro">Zadajte príjmy a základ dane z daňového priznania. Kalkulačka určí, či vám vzniká sociálne poistenie, a spočíta mesačné sociálne a zdravotné odvody. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="szco-input-heading">
+        <h2 id="szco-input-heading">Vaše údaje</h2>
+        <form id="szco-form" novalidate>
+          <label class="input-label" for="szco-year">Obdobie platenia</label>
+          <select id="szco-year"><option value="2026">2. polrok 2026</option><option value="2027">Rok 2027</option></select>
+          <p class="muted">Pre 2. polrok 2026 zadajte údaje z priznania za rok 2025, pre rok 2027 z priznania za rok 2026.</p>
+          <label class="input-label" for="szco-income">Príjmy z podnikania za rok (€)</label>
+          <input id="szco-income" type="number" min="0" max="10000000" step="0.01" value="30000" inputmode="decimal" required />
+          <label class="input-label" for="szco-base">Základ dane z podnikania: príjmy mínus výdavky (€)</label>
+          <input id="szco-base" type="number" min="0" max="10000000" step="0.01" value="12000" inputmode="decimal" required />
+          <p class="muted">Pri paušálnych výdavkoch je to príjem po odpočítaní paušálu. Zákon základ dane ešte upravuje o niektoré položky, napríklad zaplatené poistné.</p>
+          <p role="alert" id="szco-error" hidden>Zadajte nezáporné sumy; základ dane nemôže byť vyšší ako príjmy.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> jedna činnosť SZČO, bez zdravotného postihnutia, bez odvodových prázdnin pre začínajúcich. Hranice príjmov pre 2027 sa použijú od 1. 7. 2027 podľa priznania za rok 2026. O vzniku poistenia a sume rozhoduje Sociálna poisťovňa a zdravotná poisťovňa.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="szco-result-heading">
+        <h2 id="szco-result-heading">Výsledok</h2>
+        <p class="result-label">Odvody spolu mesačne</p>
+        <output id="szco-total" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Sociálne poistenie</span><strong id="szco-social">—</strong></div>
+          <div><span>Vymeriavací základ (sociálne)</span><strong id="szco-sbase">—</strong></div>
+          <div><span>Zdravotné poistenie</span><strong id="szco-health">—</strong></div>
+        </div>
+        <p class="muted" id="szco-note"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="szco-method-heading">
+      <h2 id="szco-method-heading">Ako sa odvody živnostníka počítajú</h2>
+      <p>Od 1. 7. 2026 rozhoduje o sociálnom poistení <strong>výška príjmov</strong> z daňového priznania za predchádzajúci rok. Pri príjmoch do <strong>2 876,90 €</strong> (za rok 2025) poistenie nevzniká. Pri príjmoch nad túto hranicu do <strong>9 144 €</strong> sa platí <strong>mikroodvod 131,34 €</strong> z osobitného vymeriavacieho základu 396,24 €. Pri vyšších príjmoch sa vymeriavací základ počíta ako jedna dvanástina základu dane vydelená koeficientom 1,486.</p>
+      <p>Sociálne poistenie je spolu <strong>33,15 %</strong> vymeriavacieho základu: nemocenské 4,4 %, starobné 18 %, invalidné 6 % a rezervný fond solidarity 4,75 %. Každá časť sa zaokrúhľuje na eurocent nadol. V roku 2026 je minimálny vymeriavací základ 914,40 € (odvod 303,11 €) a maximálny 16 764 €.</p>
+      <p>Od 1. 1. 2027 sa podľa priemernej mzdy za rok 2025 (1 620 €) zvyšuje minimálny základ na <strong>972 €</strong> (odvod 322,21 €), maximálny na 17 820 € a mikroodvod na 139,61 €. Zdravotné poistenie je 16 % so splátkou preddavku najmenej 121,92 € v roku 2026 a 129,60 € v roku 2027.</p>
+      <h3>Príklad</h3>
+      <p>Živnostník s príjmami 30 000 € a základom dane 24 000 € má vymeriavací základ 24 000 / 12 / 1,486 = 1 345,90 €. Sociálne poistenie je 446,15 € a zdravotné 215,34 € mesačne, spolu 661,49 €. S príjmami 6 000 € by platil mikroodvod 131,34 € a minimálny zdravotný preddavok 121,92 €.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="szco-faq-heading">
+      <h2 id="szco-faq-heading">Časté otázky</h2>
+      <h3>Od kedy platím nové odvody?</h3>
+      <p>Sociálna poisťovňa posudzuje poistenie k 1. júlu podľa priznania za predchádzajúci rok, pri odloženom termíne priznania k 1. októbru. O vzniku, trvaní alebo zániku poistenia posiela oznámenie.</p>
+      <h3>Platí začínajúci živnostník odvody hneď?</h3>
+      <p>Nie, začínajúca SZČO má odvodové prázdniny. Poistenie jej vzniká od prvého dňa šiesteho mesiaca po začatí podnikania a platí mikroodvod.</p>
+      <h3>Kedy sa odvody platia?</h3>
+      <p>Sociálne poistenie do 8. dňa nasledujúceho mesiaca. Termín preddavku na zdravotné poistenie overte vo svojej zdravotnej poisťovni.</p>
+      <p class="muted">Parametre overené 8. 12. 2026 na stránkach Sociálnej poisťovne; sumy pre 2027 sú vypočítané zo zákonných percent a priemernej mzdy za rok 2025. Pozrite si aj návod <a href="/navody/zacatie-podnikania/">Začatie podnikania</a>.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { szcoContributions } from '../../lib/work-benefits.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+    function calculate() {
+      const r = szcoContributions({ year: Number((document.getElementById('szco-year') as HTMLSelectElement).value), income: num('szco-income'), taxBase: num('szco-base') });
+      out('szco-error').hidden = Boolean(r);
+      if (!r) { for (const id of ['total','social','sbase','health']) out('szco-' + id).textContent = '—'; out('szco-note').textContent = ''; return; }
+      out('szco-total').textContent = money.format(r.total);
+      out('szco-social').textContent = money.format(r.social);
+      out('szco-sbase').textContent = r.socialBase ? money.format(r.socialBase) : 'poistenie nevzniká';
+      out('szco-health').textContent = money.format(r.health);
+      out('szco-note').textContent = r.mode === 'none' ? 'Pri týchto príjmoch povinné sociálne poistenie nevzniká; zdravotný preddavok platíte.' : r.mode === 'special' ? 'Platí sa mikroodvod z osobitného vymeriavacieho základu.' : 'Vymeriavací základ je vypočítaný zo základu dane.';
+    }
+    const form = document.getElementById('szco-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>

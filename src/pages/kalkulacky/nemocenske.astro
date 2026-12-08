@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Nemocenské a náhrada príjmu pri PN 2026 – kalkulačka" description="Vypočítajte, koľko dostanete počas PN v roku 2026: náhrada príjmu od zamestnávateľa za prvých 14 dní (25 % a 55 %) a nemocenské od Sociálnej poisťovne od 15. dňa." updated="8. 12. 2026" sourceLinks={[{label: "Sociálna poisťovňa – nemocenské od 15. dňa PN (zmena 2026)", url: "https://www.socpoist.sk/news/zmena-2026-socialna-poistovna-bude-nemocensku-davku-od-noveho-roku-vyplacat-od-15-dna"}, {label: "Sociálna poisťovňa – nemocenské, ďalšie informácie", url: "https://www.socpoist.sk/socialne-poistenie/nemocenske-poistenie/nemocenske-davka-pocas-pn/dalsie-informacie-nemocenske"}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Nemocenské 2026</nav>
+    <p class="eyebrow">Práca · PN v roku 2026 · bezplatne</p>
+    <h1>Koľko dostanete počas PN?</h1>
+    <p class="intro">Zadajte priemernú hrubú mzdu a dĺžku práceneschopnosti. Kalkulačka rozdelí sumu na náhradu príjmu od zamestnávateľa a nemocenské od Sociálnej poisťovne. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="pn-input-heading">
+        <h2 id="pn-input-heading">Vaše údaje</h2>
+        <form id="pn-form" novalidate>
+          <label class="input-label" for="pn-gross">Priemerná hrubá mesačná mzda v predchádzajúcom roku (€)</label>
+          <input id="pn-gross" type="number" min="0" max="100000" step="0.01" value="1500" inputmode="decimal" required />
+          <label class="input-label" for="pn-days">Dĺžka PN v kalendárnych dňoch</label>
+          <input id="pn-days" type="number" min="1" max="366" step="1" value="30" inputmode="numeric" required />
+          <p role="alert" id="pn-error" hidden>Zadajte nezápornú mzdu a počet dní od 1 do 366.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> zamestnanec, PN vznikla od 1. 1. 2026, rozhodujúce obdobie je celý predchádzajúci rok (365 dní) bez vylúčených dní. Kolektívna zmluva môže náhradu príjmu zvýšiť až na 80 %. Presnú sumu určí zamestnávateľ a Sociálna poisťovňa.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="pn-result-heading">
+        <h2 id="pn-result-heading">Výsledok</h2>
+        <p class="result-label">Spolu za celú PN</p>
+        <output id="pn-total" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Denný vymeriavací základ</span><strong id="pn-base">—</strong></div>
+          <div><span>Náhrada príjmu od zamestnávateľa (1.–14. deň)</span><strong id="pn-employer">—</strong></div>
+          <div><span>Nemocenské od Sociálnej poisťovne (od 15. dňa)</span><strong id="pn-sp">—</strong></div>
+        </div>
+        <p class="muted" id="pn-note"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="pn-method-heading">
+      <h2 id="pn-method-heading">Ako sa PN v roku 2026 počíta</h2>
+      <p>Pri PN, ktorá vznikla od 1. 1. 2026, vypláca zamestnávateľ <strong>náhradu príjmu za prvých 14 dní</strong> (predtým 10). Prvé tri dni je to <strong>25 %</strong> denného vymeriavacieho základu, od 4. do 14. dňa <strong>55 %</strong>. Od <strong>15. dňa</strong> vypláca Sociálna poisťovňa nemocenské vo výške <strong>55 %</strong> denného vymeriavacieho základu.</p>
+      <p>Denný vymeriavací základ je súčet hrubých príjmov, z ktorých sa platilo poistné v rozhodujúcom období (spravidla predchádzajúci kalendárny rok), vydelený počtom dní tohto obdobia. V roku 2026 je maximálny denný vymeriavací základ <strong>100,2083 €</strong>, takže nemocenské je najviac 55,114565 € denne, teda 1 653,50 € za 30-dňový mesiac.</p>
+      <p>Živnostníci a dobrovoľne poistení nedostávajú náhradu príjmu. Nemocenské im od Sociálnej poisťovne patrí od 1. dňa: prvé tri dni 25 % a potom 55 %. Táto kalkulačka počíta len so zamestnancom.</p>
+      <h3>Príklad</h3>
+      <p>Pri hrubej mzde 1 200 € je denný vymeriavací základ 14 400 € / 365 = 39,4520 €. Za 43-dňovú PN dostanete od zamestnávateľa 268,27 € (3 dni × 25 % + 11 dní × 55 %) a od Sociálnej poisťovne 629,26 € za 29 dní, spolu približne 897,53 €.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="pn-faq-heading">
+      <h2 id="pn-faq-heading">Časté otázky</h2>
+      <h3>Kedy dostanem nemocenské?</h3>
+      <p>Lekár vystaví elektronickú PN (ePN) a Sociálna poisťovňa ju dostane automaticky. Nemocenské vypláca spravidla do konca mesiaca nasledujúceho po mesiaci, za ktorý patrí. Náhradu príjmu dostanete od zamestnávateľa vo výplate.</p>
+      <h3>Platí sa za víkendy?</h3>
+      <p>Áno, náhrada príjmu aj nemocenské sa počítajú za kalendárne dni vrátane víkendov a sviatkov.</p>
+      <h3>Čo ak som mal PN aj minulý rok?</h3>
+      <p>Dni PN v rozhodujúcom období sa z výpočtu vylučujú, takže skutočný denný vymeriavací základ môže byť iný ako v tejto kalkulačke.</p>
+      <p class="muted">Pravidlá overené 8. 12. 2026 na stránkach Sociálnej poisťovne. Výsledok je orientačný.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { sicknessBenefit } from '../../lib/work-benefits.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const precise = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', maximumFractionDigits: 4 });
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+    function calculate() {
+      const r = sicknessBenefit({ monthlyGross: num('pn-gross'), days: num('pn-days') });
+      out('pn-error').hidden = Boolean(r);
+      if (!r) { for (const id of ['total','base','employer','sp']) out('pn-' + id).textContent = '—'; out('pn-note').textContent = ''; return; }
+      out('pn-total').textContent = money.format(r.total);
+      out('pn-base').textContent = precise.format(r.dailyBase);
+      out('pn-employer').textContent = money.format(r.employer);
+      out('pn-sp').textContent = money.format(r.socialInsurance);
+      out('pn-note').textContent = (r.capped ? 'Uplatnil sa maximálny denný vymeriavací základ pre rok 2026. ' : '') + (r.spDays ? 'Sociálna poisťovňa platí ' + r.spDays + ' dní.' : 'Celú PN pokryje náhrada príjmu od zamestnávateľa.');
+    }
+    const form = document.getElementById('pn-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>

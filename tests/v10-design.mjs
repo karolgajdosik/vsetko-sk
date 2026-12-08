@@ -16,7 +16,7 @@ export async function checkV10Design(browser, origin) {
     const html = await readFile(file, 'utf8');
     assert.match(html, /data-design="v10\.2"/, `${file}: missing current design`);
     if (!file.endsWith('pwa-offline.html')) {
-      assert.match(html, /design-v10\.css\?v=10\.2\.\d+/, `${file}: missing shared stylesheet`);
+      assert.match(html, /site\.css\?v=10\.\d+\.\d+/, `${file}: missing shared stylesheet`);
       assert.match(html, /orbit-header/, `${file}: missing shared navigation`);
       assert.match(html, /orbit-brand-mark/, `${file}: missing brand`);
     }

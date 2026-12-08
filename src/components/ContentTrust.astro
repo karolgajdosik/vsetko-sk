@@ -13,6 +13,11 @@ const safeSources = sources.filter((source, i, all) => contentSourceUrl(source?.
   <h3>Zdrojové stránky</h3>
   {safeSources.length ? <ul>{safeSources.map(source => <li><a href={contentSourceUrl(source.url)} target="_blank" rel="noopener noreferrer">{source.label || 'Zdrojová stránka'} ↗</a></li>)}</ul> : <p>Pre túto stránku nie je uvedený podporovaný externý zdroj.</p>}
   <p>Pred vybavovaním overte aktuálne podmienky, požadované formuláre, lehoty a poplatky priamo na príslušnom úrade alebo u poskytovateľa. Návod je orientačný a nenahrádza právne ani finančné poradenstvo.</p>
+  <div class="guide-feedback" data-guide-feedback>
+    <p id="guide-feedback-q"><strong>Pomohol vám tento návod?</strong></p>
+    <div role="group" aria-labelledby="guide-feedback-q"><button type="button" data-feedback="yes">Áno</button> <button type="button" data-feedback="no">Nie, niečo chýba</button></div>
+    <p id="guide-feedback-status" class="note" role="status" aria-live="polite">Odpoveď sa ukladá iba vo vašom prehliadači a nikam sa neodosiela.</p>
+  </div>
   <details id="content-report"><summary>Navrhnúť opravu tejto stránky</summary>
     <p>Podnet pripravíte iba vo svojom prehliadači. Neuvádzajte osobné údaje, čísla dokladov, účtov ani obsah súkromných zmlúv. Nič sa automaticky neodosiela a formulár sa neukladá.</p>
     <form id="content-report-form">
@@ -46,6 +51,22 @@ if (trust) {
       get('report-status').textContent = 'Podnet je pripravený. Zatiaľ nebol odoslaný.';
     } catch (error) { get('report-status').textContent = error instanceof Error ? error.message : 'Podnet sa nepodarilo pripraviť.'; }
   });
+  const FEEDBACK_KEY = 'v24-guide-feedback-v1';
+  const feedbackStatus = document.getElementById('guide-feedback-status');
+  const readFeedback = (): Record<string, string> => { try { const v = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch { return {}; } };
+  const path = trust.dataset.reportPath || '';
+  const markFeedback = (value: string) => document.querySelectorAll<HTMLButtonElement>('[data-feedback]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.feedback === value)));
+  if (readFeedback()[path]) markFeedback(readFeedback()[path]);
+  document.querySelectorAll<HTMLButtonElement>('[data-feedback]').forEach(button => button.addEventListener('click', () => {
+    const value = button.dataset.feedback || '';
+    try { const all = readFeedback(); all[path] = value; const keys = Object.keys(all); if (keys.length > 200) delete all[keys[0]]; localStorage.setItem(FEEDBACK_KEY, JSON.stringify(all)); } catch { /* storage unavailable: feedback stays in this view */ }
+    markFeedback(value);
+    if (value === 'yes') { if (feedbackStatus) feedbackStatus.textContent = 'Ďakujeme. Odpoveď zostala iba vo vašom prehliadači.'; return; }
+    if (feedbackStatus) feedbackStatus.textContent = 'Napíšte nám, čo chýba alebo je nepresné. Podnet pripravíte nižšie a odošlete ho sami.';
+    invalidate(); (get('content-report') as HTMLDetailsElement).open = true;
+    (get('report-category') as HTMLSelectElement).value = 'other';
+    get('report-detail').focus();
+  }));
   get('report-download').addEventListener('click', () => {
     if (!prepared) return;
     const url = URL.createObjectURL(new Blob(['\ufeff' + prepared], { type: 'text/plain;charset=utf-8' }));
@@ -58,6 +79,7 @@ if (trust) {
   }));
 }
 </script>
+<style>.guide-feedback{margin:1rem 0;padding:1rem;border:1px solid #8290a544;border-radius:.8rem}.guide-feedback p{margin:.2rem 0 .6rem}.guide-feedback button{min-height:44px;padding:.5rem 1rem;margin:0 .4rem .4rem 0;border:1px solid #8290a5;border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.guide-feedback button[aria-pressed="true"]{border-color:var(--accent,#2563eb);outline:2px solid var(--accent,#2563eb)}</style>
 <style>
 .content-trust{padding:1.4rem;margin:1.5rem 0;overflow-wrap:anywhere}.content-trust details{border-top:1px solid #8290a5;padding-top:1rem}.content-trust summary{cursor:pointer;font-weight:700;min-height:44px}.content-trust label{display:block;font-weight:650;margin:.8rem 0 .35rem}.content-trust select,.content-trust textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:.7rem;border:1px solid #8290a5;border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}.content-trust button,.content-trust #report-mail{display:inline-flex;min-height:44px;align-items:center;margin:.7rem .7rem .2rem 0;padding:.6rem .9rem;border:1px solid #8290a5;border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}.content-trust [hidden]{display:none!important}
 </style>

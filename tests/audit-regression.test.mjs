@@ -39,15 +39,16 @@ test('suite uses local ISO dates instead of locale-specific date strings',()=>{
 test('header contains discovery and tools menus and versioned CSS assets',()=>{
  const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.equal((source.match(/class="orbit-dropdown"/g) || []).length, 2);
- assert.match(source,/design-v10\.css\?v=10\.2\.\d+/);
- assert.match(source,/site\.css\?v=4\.\d+\.\d+/);
+ // V10 styles were merged into the single shared stylesheet.
+ assert.match(source,/site\.css\?v=10\.\d+\.\d+/);
+ assert.doesNotMatch(source,/design-v10\.css/);
 });
 
 test('all pages inherit the shared V10 design rather than hidden photographic headers',()=>{
  const source=read('src/layouts/Base.astro');
  assert.match(source, /<SiteHeader \/>/);
  assert.match(source, /data-design="v10\.2"/);
- assert.match(source, /<link rel="stylesheet" href="\/design-v10\.css/);
+ assert.match(source, /<link rel="stylesheet" href="\/site\.css\?v=10\./);
  assert.doesNotMatch(source, /images\.unsplash\.com/);
 });
 

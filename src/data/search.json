@@ -368,7 +368,7 @@
     "category": "Auto",
     "url": "/navody/prepis-auta/",
     "description": "Zmena držiteľa vozidla a potrebné podklady",
-    "keywords": "prepis auta na slovensku Prepis vozidla prepis auta zmena drzitel vlastnik evidencia vozidla"
+    "keywords": "prepis auta na slovensku Prepis vozidla prepis auta zmena drzitel vlastnik evidencia vozidla prepisat auto novy majitel kupa predaj"
   },
   {
     "title": "Príprava na STK",
@@ -402,8 +402,8 @@
     "title": "Príprava auta na zimu",
     "category": "Auto",
     "url": "/navody/zimne-pneumatiky/",
-    "description": "Kontrola pneumatík a výbavy",
-    "keywords": "príprava auta na zimu"
+    "description": "Zimné pneumatiky, prezutie a kontrola výbavy auta pred zimou.",
+    "keywords": "príprava auta na zimu zimne pneumatiky prezutie prezut zima vybava"
   },
   {
     "title": "Kúpa diaľničnej známky",
@@ -810,5 +810,54 @@
     "url": "/kalkulacky/materska/",
     "description": "Orientačná výška materského v roku 2026 za mesiac aj za celé obdobie.",
     "keywords": "materske kalkulacka 2026 vypocet materskej davky vyska"
+  },
+  {
+    "title": "Výpoveď a odstupné",
+    "category": "Financie",
+    "url": "/navody/vypoved-a-odstupne/",
+    "description": "Ako funguje výpoveď zo strany zamestnávateľa aj zamestnanca: výpovedná doba 1 až 3 mesiace, kedy patrí odstupné, aký je rozdiel medzi výpoveďou a dohodou.",
+    "keywords": "vypoved z prace vypovedna doba odstupne dohoda o skonceni pracovneho pomeru zakonnik prace 62 76 nadbytocnost"
+  },
+  {
+    "title": "Zmena dodávateľa elektriny a plynu",
+    "category": "Financie",
+    "url": "/navody/zmena-dodavatela-energii/",
+    "description": "Ako zmeniť dodávateľa elektriny alebo plynu v domácnosti: porovnanie ponúk, nová zmluva, kontrola konca starej zmluvy a čo robiť, ak zmena neprebehne.",
+    "keywords": "zmena dodavatela elektriny plynu energie prechod k inemu dodavatelovi eic odberne miesto urso"
+  },
+  {
+    "title": "Nájomná zmluva k bytu",
+    "category": "Financie",
+    "url": "/navody/najomna-zmluva/",
+    "description": "Na čo si dať pozor pri nájme bytu: čo má obsahovať nájomná zmluva, preberací protokol, zábezpeka a ako sa nájom končí výpoveďou s trojmesačnou lehotou.",
+    "keywords": "najomna zmluva najom bytu podnajom vypoved z najmu zabezpeka preberaci protokol prenajimatel najomca"
+  },
+  {
+    "title": "Odvody SZČO 2026 a 2027 – kalkulačka",
+    "category": "Financie",
+    "url": "/kalkulacky/odvody-szco/",
+    "description": "Mesačné sociálne a zdravotné odvody živnostníka vrátane mikroodvodu.",
+    "keywords": "odvody szco zivnostnik kalkulacka 2026 2027 socialna poistovna mikroodvod zdravotne"
+  },
+  {
+    "title": "Nemocenské a PN 2026 – kalkulačka",
+    "category": "Financie",
+    "url": "/kalkulacky/nemocenske/",
+    "description": "Náhrada príjmu od zamestnávateľa a nemocenské pri PN v roku 2026.",
+    "keywords": "nemocenske pn kalkulacka 2026 nahrada prijmu praceneschopnost"
+  },
+  {
+    "title": "Odstupné a výpovedná doba – kalkulačka",
+    "category": "Financie",
+    "url": "/kalkulacky/odstupne/",
+    "description": "Zákonné minimum odstupného a výpovednej doby.",
+    "keywords": "odstupne vypovedna doba kalkulacka vypoved dohoda zakonnik prace"
+  },
+  {
+    "title": "Rodičovský príspevok – kalkulačka",
+    "category": "Financie",
+    "url": "/kalkulacky/rodicovsky-prispevok/",
+    "description": "Suma rodičovského príspevku v roku 2026 a od 1. 1. 2027.",
+    "keywords": "rodicovsky prispevok 2026 2027 vyska kalkulacka dvojcata"
   }
 ]

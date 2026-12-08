@@ -3398,5 +3398,116 @@
         "body": "Benefity porovnávajte podľa toho, čo reálne využijete. Prihlášku podpisujte iba vtedy, keď poisťovňu skutočne chcete zmeniť."
       }
     ]
+  },
+  {
+    "slug": "vypoved-a-odstupne",
+    "category": "financie",
+    "title": "Výpoveď a odstupné",
+    "description": "Ako funguje výpoveď zo strany zamestnávateľa aj zamestnanca: výpovedná doba 1 až 3 mesiace, kedy patrí odstupné, aký je rozdiel medzi výpoveďou a dohodou.",
+    "steps": [
+      "Zistite, kto a z akého dôvodu pracovný pomer končí: výpoveď zamestnávateľa, výpoveď zamestnanca alebo dohoda.",
+      "Overte, či je výpoveď písomná a doručená; výpovedná doba začína plynúť prvým dňom mesiaca po doručení.",
+      "Podľa dĺžky pracovného pomeru určte výpovednú dobu: 1 mesiac do jedného roka, inak 2 mesiace, pri organizačných alebo zdravotných dôvodoch a aspoň 5 rokoch 3 mesiace.",
+      "Pri organizačných alebo zdravotných dôvodoch si overte nárok na odstupné podľa § 76 Zákonníka práce; pri dohode je o jeden priemerný zárobok vyššie.",
+      "Pred podpisom dohody si nechajte písomne uviesť dôvod skončenia a výšku odstupného; pri pochybnostiach kontaktujte inšpektorát práce."
+    ],
+    "source": {
+      "label": "Zákonník práce (zákon č. 311/2001 Z. z.) – Slov-Lex",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/"
+    },
+    "updated": "8. 12. 2026",
+    "keywords": "vypoved z prace vypovedna doba odstupne dohoda o skonceni pracovneho pomeru zakonnik prace 62 76 nadbytocnost",
+    "audience": "Zamestnanci, ktorí dostali výpoveď, chcú dať výpoveď sami alebo im zamestnávateľ ponúka dohodu.",
+    "preparation": [
+      "Pracovná zmluva a prípadné dodatky",
+      "Doručená výpoveď alebo návrh dohody",
+      "Údaj o začiatku pracovného pomeru a výplatné pásky za posledný štvrťrok"
+    ],
+    "verification": "Overené 8. 12. 2026 podľa § 62 a § 76 Zákonníka práce: výpovedné doby, násobky odstupného pri výpovedi a dohode a 10-násobok pri pracovnom úraze. Kolektívne zmluvy a osobitné situácie neboli samostatne overené.",
+    "sourceNote": "Zákon určuje minimum; pracovná alebo kolektívna zmluva môže určiť viac. Návod nie je právnou radou.",
+    "practical": [
+      {
+        "title": "Výpoveď vs. dohoda",
+        "body": "Pri dohode sa výpovedná doba neuplatňuje a pomer skončí dohodnutým dňom. Ak je dôvodom zrušenie alebo nadbytočnosť, odstupné je o jeden priemerný zárobok vyššie ako pri výpovedi. Orientačnú sumu spočíta kalkulačka odstupného."
+      },
+      {
+        "title": "Keď dávate výpoveď vy",
+        "body": "Zamestnanec môže dať výpoveď z akéhokoľvek dôvodu alebo bez udania dôvodu. Výpovedná doba je 1 mesiac pri pomere kratšom ako rok, inak 2 mesiace. Odstupné v tomto prípade nepatrí."
+      }
+    ]
+  },
+  {
+    "slug": "zmena-dodavatela-energii",
+    "category": "financie",
+    "title": "Zmena dodávateľa elektriny a plynu",
+    "description": "Ako zmeniť dodávateľa elektriny alebo plynu v domácnosti: porovnanie ponúk, nová zmluva, kontrola konca starej zmluvy a čo robiť, ak zmena neprebehne.",
+    "steps": [
+      "Z poslednej faktúry si zapíšte ročnú spotrebu, číslo odberného miesta (EIC) a podmienky súčasnej zmluvy vrátane doby trvania a výpovednej lehoty.",
+      "Porovnajte ponuky dodávateľov pri rovnakej spotrebe a sledujte celkovú ročnú cenu, nielen cenu za kWh.",
+      "Uzavrite zmluvu s novým dodávateľom; zmenu dodávateľa potom zabezpečí jeho registrácia na vašom odbernom mieste.",
+      "Overte, kedy končí stará zmluva; ak sa nový dodávateľ zaregistruje skôr, pôvodný dodávateľ môže žiadať náhradu škody.",
+      "Ak zmena neprebehne do šiestich mesiacov od uzavretia novej zmluvy, môžete od nej odstúpiť."
+    ],
+    "source": {
+      "label": "ÚRSO – práva odberateľov energií (infografika)",
+      "url": "https://www.urso.gov.sk/data/files/467_infografika_urso_05.pdf"
+    },
+    "updated": "8. 12. 2026",
+    "keywords": "zmena dodavatela elektriny plynu energie prechod k inemu dodavatelovi eic odberne miesto urso",
+    "audience": "Domácnosti, ktoré chcú prejsť k inému dodávateľovi elektriny alebo plynu.",
+    "preparation": [
+      "Posledná faktúra s číslom odberného miesta (EIC) a ročnou spotrebou",
+      "Súčasná zmluva s dobou trvania a výpovednou lehotou",
+      "Ponuky aspoň dvoch ďalších dodávateľov"
+    ],
+    "verification": "Overené 8. 12. 2026 podľa infografiky ÚRSO: zmenu zabezpečuje registrácia nového dodávateľa, pôvodný dodávateľ ju nemôže namietať, odstúpenie po šiestich mesiacoch a riziko náhrady škody pri predčasnej registrácii. Ceny a podmienky jednotlivých dodávateľov neboli overené.",
+    "sourceNote": "Výpovedné lehoty a zmluvné pokuty závisia od konkrétnej zmluvy. Overte ich v zmluve a obchodných podmienkach.",
+    "practical": [
+      {
+        "title": "Porovnávajte celú cenu",
+        "body": "Okrem ceny za kWh porovnajte mesačný poplatok, viazanosť, zľavy podmienené ďalšími službami a cenu po skončení akcie. Pri porovnaní použite svoju skutočnú ročnú spotrebu."
+      },
+      {
+        "title": "Hromadná zmena",
+        "body": "Domácnosti môžu zmeniť dodávateľa aj spoločne prostredníctvom zástupcu (kolektívna zmena dodávateľa)."
+      }
+    ]
+  },
+  {
+    "slug": "najomna-zmluva",
+    "category": "financie",
+    "title": "Nájomná zmluva k bytu",
+    "description": "Na čo si dať pozor pri nájme bytu: čo má obsahovať nájomná zmluva, preberací protokol, zábezpeka a ako sa nájom končí výpoveďou s trojmesačnou lehotou.",
+    "steps": [
+      "Overte na katastri nehnuteľností, že prenajímateľ je vlastníkom bytu alebo má oprávnenie ho prenajať.",
+      "Zmluvu uzavrite písomne a uveďte v nej byt, výšku nájomného, zálohy na služby, splatnosť, dobu nájmu a zábezpeku.",
+      "Pri odovzdaní bytu spíšte preberací protokol so stavom meračov, vybavením a fotografiami.",
+      "Platby uhrádzajte bezhotovostne, aby ste mali doklad o zaplatení.",
+      "Pri skončení nájmu na dobu neurčitú počítajte s výpovednou lehotou najmenej tri mesiace od prvého dňa mesiaca po doručení výpovede, ak zmluva neurčuje dlhšiu."
+    ],
+    "source": {
+      "label": "Občiansky zákonník (zákon č. 40/1964 Zb.) – Slov-Lex",
+      "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/40/"
+    },
+    "updated": "8. 12. 2026",
+    "keywords": "najomna zmluva najom bytu podnajom vypoved z najmu zabezpeka preberaci protokol prenajimatel najomca",
+    "audience": "Nájomcovia aj prenajímatelia, ktorí uzatvárajú alebo končia nájom bytu.",
+    "preparation": [
+      "List vlastníctva bytu alebo overenie vlastníka na katastri",
+      "Návrh nájomnej zmluvy",
+      "Preberací protokol so stavmi meračov a fotografiami"
+    ],
+    "verification": "Overené 8. 12. 2026 podľa Občianskeho zákonníka: trojmesačná výpovedná lehota pri nájme bytu začína plynúť prvým dňom mesiaca po doručení výpovede (§ 710). Krátkodobý nájom podľa zákona č. 98/2014 Z. z. a výška zábezpeky neboli v tomto návode samostatne overené.",
+    "sourceNote": "Pri krátkodobom nájme podľa zákona č. 98/2014 Z. z. platia osobitné pravidlá. Návod nie je právnou radou.",
+    "practical": [
+      {
+        "title": "Zábezpeka",
+        "body": "Dohodnite si v zmluve výšku zábezpeky, na čo ju prenajímateľ môže použiť a kedy ju po skončení nájmu vráti. Jej odovzdanie si nechajte potvrdiť."
+      },
+      {
+        "title": "Prepis energií",
+        "body": "Pri nasťahovaní sa dohodnite, kto bude mať zmluvy na elektrinu a plyn. Ak ich prepisujete na seba, postupujte podľa návodu Zmena dodávateľa elektriny a plynu a zapíšte stav meračov."
+      }
+    ]
   }
 ]

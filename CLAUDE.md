@@ -23,7 +23,7 @@ Tento súbor je pre každého, kto na projekte pracuje (Claude aj ľudí). Ak je
 | `src/components/` | Zdieľané Astro komponenty (hlavička, kontakt, dôveryhodnosť obsahu…). |
 | `src/lib/` | Logika: kalkulačky (`calculations.mjs`), vyhľadávanie, osobné centrum, zmluvy, zálohy, export dokumentov. |
 | `src/data/` | Obsah v JSON: `guides.json` (návody), `guide-details.json`, `search.json` (vyhľadávací index), `calculators.json`, `scenarios.json`, `hubs.json`, `site-operations.json` (prevádzkovateľ, kontakt). |
-| `public/` | Statické súbory: `site.css`, `design-v10.css`, PWA worker, `_redirects`, obrázky. |
+| `public/` | Statické súbory: `site.css` (jediný spoločný štýl), PWA worker, `_redirects`, obrázky. |
 | `functions/api/` | Cloudflare Functions: `ecb-rates`, `ukazovatele` (World Bank), `rpo`, `nabijacky`, `assistant`. |
 | `scripts/` | Kontroly obsahu, SEO, odkazov a produkcie, audity. |
 | `tests/` | `*.test.mjs` = `node --test` (súčasť `npm test`); `*.mjs` bez `.test` = prehliadačové Playwright testy. |
@@ -51,7 +51,7 @@ Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušn
 
 ## Dizajn
 
-- Aktuálny vizuál je V10 (Graphite & Electric Blue) v `public/design-v10.css`; starší základ je `public/site.css`.
+- Aktuálny vizuál je V10 (Graphite & Electric Blue). Všetky spoločné štýly sú v jednom súbore `public/site.css`: najprv základ, potom sekcia V10 (bývalý `design-v10.css`).
 - Pri zmene CSS zvýš verziu v `?v=` v `src/layouts/Base.astro`, inak PWA a cache podržia starý súbor.
 - Kontroluj mobil (360 px a 390 px), svetlú aj tmavú tému a Safari.
 
