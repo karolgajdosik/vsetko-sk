@@ -39,7 +39,10 @@
       "kupa-bytu",
       "kataster-vlastnictvo"
     ],
-    "official": "https://www.slovensko.sk/"
+    "official": "https://www.slovensko.sk/",
+    "calculators": [
+      "/kalkulacky/hypotekarna-kalkulacka/"
+    ]
   },
   {
     "slug": "strata-obcianskeho",
@@ -103,9 +106,13 @@
     "keywords": "dieta narodenie rodny list",
     "guides": [
       "rodny-list",
-      "cestovny-pas-pre-dieta"
+      "cestovny-pas-pre-dieta",
+      "materska-davka"
     ],
-    "official": "https://www.slovensko.sk/"
+    "official": "https://www.slovensko.sk/",
+    "calculators": [
+      "/kalkulacky/materska/"
+    ]
   },
   {
     "slug": "svadba",
