@@ -520,3 +520,28 @@ html[data-theme] .orbit-site :is(.auto-hub,.offices) .eyebrow{color:var(--accent
 html[data-theme] .orbit-site :is(.auto-hero-actions,.offices-nav)>a.primary,
 html[data-theme] .orbit-site :is(.auto-pills,.offices-pills) button[aria-pressed=true]{background:#2455ed;border-color:#577df4;color:#fff}
 .orbit-visual picture{display:contents}
+
+/* ===== Light theme header and bottom navigation (V10.3.1) ===== */
+.theme-btn{display:inline-flex;align-items:center;justify-content:center}
+.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .icon-sun{display:none}
+html[data-theme="dark"] .theme-btn .icon-sun{display:block}
+html[data-theme="dark"] .theme-btn .icon-moon{display:none}
+.orbit-header .mobile-quick-actions .theme-btn{min-width:40px}
+html[data-theme="light"] .orbit-site .orbit-header{background:#ffffff;color:#101827;border-bottom:1px solid #dbe3ef;box-shadow:0 1px 8px #10182710}
+html[data-theme="light"] .orbit-site .orbit-header .brand{color:#0b1220}
+html[data-theme="light"] .orbit-site .orbit-header #site-nav a,html[data-theme="light"] .orbit-site .orbit-header summary{color:#16233a}
+html[data-theme="light"] .orbit-site .orbit-header #site-nav a:is(:hover,[aria-current=page]),html[data-theme="light"] .orbit-site .orbit-header summary:hover{background:#e8eefb;color:#1339ed}
+html[data-theme="light"] .orbit-site .orbit-header #site-nav .orbit-open-center{border-color:#9aa8bd}
+html[data-theme="light"] .orbit-site .orbit-dropdown>div{background:#ffffff;border-color:#d3dbe8;box-shadow:0 16px 40px #1018272a}
+html[data-theme="light"] .orbit-site .orbit-header :is(.mobile-menu-toggle,.mobile-quick-actions button,.access-tools button){color:#16233a;background:transparent;border-color:#c5cfdd}
+html[data-theme="light"] .orbit-site .orbit-header .access-tools button:hover{background:#e8eefb}
+html[data-theme="light"] .orbit-site .mobile-bottom-nav{background:#ffffff;border-top-color:#dbe3ef}
+html[data-theme="light"] .orbit-site .mobile-bottom-nav a{color:#24344d}
+html[data-theme="light"] .orbit-site .mobile-bottom-nav a[aria-current=page]{background:#234dc7;color:#fff}
+html[data-theme="light"] .orbit-site .mobile-bottom-nav a[href="/ai/"] svg{color:#2a5bd7}
+@media(max-width:760px){
+html[data-theme="light"] .orbit-site .orbit-header #site-nav{background:#ffffff;border-color:#d3dbe8;box-shadow:0 16px 40px #1018272a}
+html[data-theme="light"] .orbit-site .orbit-dropdown>div{background:#f3f6fc;box-shadow:none}
+html[data-theme="light"] .orbit-site .orbit-header .mobile-core-links a{background:#eef3fb;color:#16233a}
+}
