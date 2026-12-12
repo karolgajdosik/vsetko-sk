@@ -37,6 +37,8 @@ export function getPracticalGuideRoutes(guides){
   if(!Array.isArray(guide.practical)||guide.practical.length<5||guide.practical.some(tip=>!tip.title?.trim()||!tip.body?.trim())){
    throw new Error('Missing practical advice for '+slug);
   }
+  // Guides moved to the compact answer template show verified facts instead of the tips section.
+  if(guide.answer)return {path:'/navody/'+slug+'/',markers:[{heading:guide.title},'id="v-skratke"']};
   return {path:'/navody/'+slug+'/',markers:[{heading:guide.title},{practicalTitles:guide.practical.map(tip=>tip.title)}]};
  });
 }

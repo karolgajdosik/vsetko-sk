@@ -42,6 +42,8 @@ test('production smoke covers all four merged backlog practical guides',()=>{
  assert.deepEqual(routes.map(route=>route.path),practicalGuideSlugs.map(slug=>'/navody/'+slug+'/'));
  for(const route of routes){
   assert.equal(route.markers.length,2);
+  const guide=guides.find(item=>'/navody/'+item.slug+'/'===route.path);
+  if(guide.answer){assert.equal(route.markers[1],'id="v-skratke"');continue;}
   assert.equal(route.markers[1].practicalTitles.length,5);
   assert.ok(route.markers[1].practicalTitles.every(title=>title.length>8));
  }

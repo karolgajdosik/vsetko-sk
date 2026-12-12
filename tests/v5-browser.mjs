@@ -38,7 +38,8 @@ try {
  await page.screenshot({path:'v5-workspace-mobile-dark.png',fullPage:true});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'workspace mobile overflow');
  await page.goto(origin+'/navody/prepis-auta/');
- await page.locator('[data-report-step]').first().click();
+ // Compact answer guides open the report form from the feedback question instead of per-step buttons.
+ await page.locator('[data-feedback]:not([data-feedback="yes"])').first().click();
  await page.locator('#report-detail').fill('Odkaz v tomto kroku neotvoril očakávanú stránku.');
  await page.locator('#content-report-form button[type=submit]').click();
  assert.match(await page.locator('#report-preview').inputValue(),/prepis-auta/);
