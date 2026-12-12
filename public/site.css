@@ -573,13 +573,13 @@ html[data-theme=dark] .theme-icon-moon,html:not([data-theme=dark]) .theme-icon-s
 /* ===== V10.5: fuller main navigation ===== */
 html[data-theme=light] .orbit-site .orbit-header{--nav-ink:#24324a;--nav-hover:#eef3fb;--nav-active:#184bd4;--nav-line:#d5deeb}
 html[data-theme=dark] .orbit-site .orbit-header{--nav-ink:#e3eaf6;--nav-hover:#1d2b43;--nav-active:#9bb9ff;--nav-line:#33425b}
-@media(min-width:761px){.orbit-header .topinner{gap:28px;min-height:76px}.orbit-header .brand{font-size:1.45rem}}
+@media(min-width:761px){.orbit-header .topinner{gap:20px;min-height:76px}.orbit-header .brand{font-size:1.45rem}.orbit-nav-search span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html[data-theme] .orbit-site .orbit-header .access-tools{flex-shrink:0}}
 .orbit-header .nav-primary{display:flex;align-items:center;gap:2px}
 html[data-theme] .orbit-site .orbit-header #site-nav{justify-content:flex-start;gap:2px}
-html[data-theme] .orbit-site .orbit-header #site-nav :is(.nav-primary a,.orbit-nav-search),html[data-theme] .orbit-site .orbit-header summary{color:var(--nav-ink);font-size:.95rem;font-weight:600;padding:10px 12px;border-radius:8px;position:relative;background:transparent}
+html[data-theme] .orbit-site .orbit-header #site-nav :is(.nav-primary a,.orbit-nav-search),html[data-theme] .orbit-site .orbit-header summary{color:var(--nav-ink);font-size:.95rem;font-weight:600;padding:10px 10px;border-radius:8px;position:relative;background:transparent}
 html[data-theme] .orbit-site .orbit-header #site-nav :is(.nav-primary a,.orbit-nav-search):hover,html[data-theme] .orbit-site .orbit-header summary:hover,html[data-theme] .orbit-site .orbit-header details[open]>summary{background:var(--nav-hover);color:var(--nav-ink)}
 html[data-theme] .orbit-site .orbit-header #site-nav .nav-primary a[aria-current=page]{background:transparent;color:var(--nav-active)}
-html[data-theme] .orbit-site .orbit-header #site-nav .nav-primary a[aria-current=page]::after{content:'';position:absolute;left:12px;right:12px;bottom:-15px;height:3px;border-radius:3px 3px 0 0;background:var(--nav-active)}
+html[data-theme] .orbit-site .orbit-header #site-nav .nav-primary a[aria-current=page]::after{content:'';position:absolute;left:10px;right:10px;bottom:-15px;height:3px;border-radius:3px 3px 0 0;background:var(--nav-active)}
 .orbit-caret{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px;opacity:.7;transition:transform .15s}
 details[open]>summary .orbit-caret{transform:translateY(1px) rotate(225deg)}
 html[data-theme] .orbit-site .orbit-header #site-nav .orbit-nav-search{margin-left:auto;display:inline-flex;align-items:center;gap:7px}
@@ -592,7 +592,7 @@ html[data-theme] .orbit-site .orbit-header .access-tools button:hover{background
 html[data-theme] .orbit-site .orbit-header .orbit-dropdown>div{top:calc(100% + 8px)}
 @media(min-width:761px) and (max-width:1279px){.orbit-header .topinner{gap:20px}}
 @media(max-width:1279px){.orbit-header .access-tools button:not(#theme-toggle){display:none}html[data-theme] .orbit-site .orbit-header .access-tools{border:0;padding:0}}
-@media(min-width:761px) and (max-width:1180px){.orbit-header .nav-primary a:is([href="/navody/"],[href="/kalkulacky/"]){display:none}.orbit-nav-search span{display:none}}
+@media(min-width:761px) and (max-width:1180px){.orbit-header .nav-primary a:is([href="/navody/"],[href="/kalkulacky/"]){display:none}}
 @media(min-width:761px) and (max-width:940px){.orbit-header .nav-primary{display:none}}
 @media(max-width:760px){
  .orbit-header .nav-primary{display:none}
