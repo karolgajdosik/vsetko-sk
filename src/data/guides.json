@@ -346,6 +346,78 @@
         }
       ],
       "summary": "Pri PZP si overte krytie, výluky a postup pri poistnej udalosti."
+    },
+    "answer": {
+      "facts": [
+        {
+          "label": "Čo kryje",
+          "value": "Škody, ktoré spôsobíte iným: zdravie, majetok, ušlý zisk a právne zastúpenie. Vaše auto nekryje."
+        },
+        {
+          "label": "Limity",
+          "value": "Zdravie 6,45 mil. €, majetok a ušlý zisk 1,3 mil. € na jednu udalosť."
+        },
+        {
+          "label": "Doklad",
+          "value": "Zelenú kartu vydá poisťovňa. Pri kontrole a v zahraničí ju majte pri sebe."
+        },
+        {
+          "label": "Na STK",
+          "value": "Od 1. 10. 2026 sa PZP overuje automaticky. Bez neho je auto nespôsobilé."
+        },
+        {
+          "label": "Bez poistenia",
+          "value": "Hrozí pokuta. Škodu, ktorú spôsobíte, zaplatí SKP z garančného fondu a potom ju vymáha od vás."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Chcem kryť aj vlastné auto",
+          "body": "Na to je havarijné poistenie, PZP ho nenahrádza."
+        },
+        {
+          "label": "Neviem, či mám platné PZP",
+          "body": "Overte si ho podľa EČV na stránke SKP.",
+          "link": {
+            "label": "Overiť PZP",
+            "url": "https://www.skp.sk/vyhladat-poistovatela-vozidla-a-overit-platnost-pzp/"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pripravte údaje o aute",
+          "body": "VIN, EČV a údaje držiteľa z osvedčenia o evidencii."
+        },
+        {
+          "title": "Porovnajte viac ponúk",
+          "body": "Okrem ceny aj asistenciu, výluky a hlásenie škody. Poisťovne cenu počítajú podľa vlastných kritérií."
+        },
+        {
+          "title": "Skontrolujte začiatok krytia",
+          "body": "Dátum a hodinu v zmluve, potom overte poistenie v registri SKP.",
+          "action": {
+            "label": "Overiť PZP",
+            "url": "https://www.skp.sk/vyhladat-poistovatela-vozidla-a-overit-platnost-pzp/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "PZP neplatí opravu vášho auta.",
+        "Ak register poistenie neukazuje, opraviť ho môže iba poisťovňa.",
+        "Najlacnejšia ponuka môže mať slabšiu asistenciu."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "SKP – Prečo je PZP dôležité",
+          "url": "https://www.skp.sk/preco-je-pzp-dolezite/"
+        },
+        {
+          "label": "MD SR – kontrola PZP na STK od októbra 2026",
+          "url": "https://www.mindop.sk/media/tlacove-spravy/detail/od-oktobra-sa-bude-na-stk-kontrolovat-aj-povinne-zmluvne-poistenie"
+        }
+      ]
     }
   },
   {
@@ -499,7 +571,71 @@
         "title": "Odovzdajte aj servisné a digitálne podklady",
         "body": "Spíšte, ktoré servisné doklady, návody, nabíjacie príslušenstvo a prístupové karty odovzdávate. Pri vozidle s online službami si overte postup prevodu vlastníckeho účtu u výrobcu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Lehota",
+          "value": "Zmenu držiteľa oznámite do 30 dní od predaja."
+        },
+        {
+          "label": "Kde",
+          "value": "Ktorýkoľvek dopravný inšpektorát alebo elektronicky cez slovensko.sk."
+        },
+        {
+          "label": "Kupujúci",
+          "value": "Jeho súhlas musí byť úradne overený; prevzatie vozidla potvrdzuje."
+        },
+        {
+          "label": "Tabuľky (EČV)",
+          "value": "Môžu zostať na aute, alebo si ich necháte a do roka pridelíte inému vozidlu."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Kupujúci nepríde na úrad",
+          "body": "Stačí jeho splnomocnenie s úradne osvedčeným podpisom. Pri blízkej osobe overenie netreba."
+        },
+        {
+          "label": "Kupujúci sa neozýva a zmenu nedokončí",
+          "body": "Povinnosť oznámiť zmenu má predávajúci. Dohodnite si preto termín na úrade ešte pred odovzdaním auta."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pripravte doklady a pravdivý opis auta",
+          "body": "Servisné záznamy a známe nedostatky uveďte písomne."
+        },
+        {
+          "title": "Zmluva a odovzdávací protokol",
+          "body": "Cena, spôsob platby, dátum a čas odovzdania, kilometre, kľúče."
+        },
+        {
+          "title": "Auto odovzdajte až po prijatí platby",
+          "body": "Overte si platbu na účte, nie iba potvrdenie z aplikácie."
+        },
+        {
+          "title": "Do 30 dní zmena v evidencii",
+          "body": "Osobne alebo elektronicky, ideálne spolu s kupujúcim.",
+          "action": {
+            "label": "Elektronická zmena držby",
+            "url": "https://www.slovensko.sk/sk/detail-sluzby?externalCode=ks_235405"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Kým zmena nie je v evidencii, auto sa vedie na vás.",
+        "Kupujúci bez úradne overeného súhlasu znamená ďalšiu cestu na úrad.",
+        "Zrušte alebo upravte svoje PZP až po zmene držiteľa."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Predaj auta",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_predaj-auta/"
+        }
+      ]
+    }
   },
   {
     "slug": "nabijanie-elektromobilu",
@@ -651,7 +787,79 @@
         "title": "Zaznamenajte si výsledok overenia platnosti",
         "body": "Pred vstupom na spoplatnený úsek si poznačte dátum kontroly a evidované obdobie platnosti. Pri nezrovnalosti použite oficiálnu zákaznícku podporu a uschovajte komunikáciu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Ročná (365 dní)",
+          "value": "90 €"
+        },
+        {
+          "label": "30-dňová",
+          "value": "17,10 €"
+        },
+        {
+          "label": "10-dňová",
+          "value": "10,80 €"
+        },
+        {
+          "label": "Jednodňová",
+          "value": "8,10 €, platí iba vo zvolený kalendárny deň do 23:59:59."
+        },
+        {
+          "label": "Začiatok platnosti",
+          "value": "Ročná, 30- a 10-dňová platia od dňa, ktorý si zvolíte, vrátane."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Idem cez polnoc",
+          "body": "Jednodňová známka končí o 23:59:59, nie po 24 hodinách. Na ďalší deň potrebujete ďalšiu alebo dlhšiu známku."
+        },
+        {
+          "label": "Kupujem v decembri",
+          "body": "30- a 10-dňová známka kúpená v decembri platí aj do januára."
+        },
+        {
+          "label": "Idem aj do zahraničia",
+          "body": "Slovenská známka platí iba na Slovensku. Každú krajinu riešte osobitne."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Vyberte dĺžku platnosti",
+          "body": "Dva dni v rámci 10 dní: 10-dňová. Tri dni v rámci 30 dní: 30-dňová. Viac ako päť mesiacov v roku: ročná."
+        },
+        {
+          "title": "Kúpte na oficiálnom eznamka.sk",
+          "body": "Skontrolujte EČV, krajinu a dátum začiatku.",
+          "action": {
+            "label": "eznamka.sk",
+            "url": "https://eznamka.sk/sk/dialnicne-znamky/typy-a-ceny"
+          }
+        },
+        {
+          "title": "Uložte si potvrdenie",
+          "body": "Platba je dokončená až po vydaní potvrdenia o úhrade."
+        }
+      ],
+      "pitfalls": [
+        "Sprostredkovateľské weby účtujú k cene vlastný poplatok.",
+        "Preklep v EČV znamená, že známka nepatrí vášmu autu.",
+        "Jednodňová známka nie je na 24 hodín."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "eZnamka – Typy a ceny diaľničných známok",
+          "url": "https://eznamka.sk/sk/dialnicne-znamky/typy-a-ceny"
+        },
+        {
+          "label": "eZnamka – Spôsob úhrady",
+          "url": "https://eznamka.sk/sk/zakaznicke-sluzby/sposob-uhrady"
+        }
+      ]
+    }
   },
   {
     "slug": "strata-obcianskeho-preukazu",
@@ -2831,7 +3039,83 @@
         "title": "Pripravte si plán pri neúplných údajoch",
         "body": "Ak sa údaje v dokladoch, zmluve a elektronickej žiadosti nezhodujú, pred odoslaním úkon prerušte a vyjasnite rozdiel s druhou stranou alebo príslušným pracoviskom. Nespoliehajte sa na neskoršiu automatickú opravu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Kto to hlási",
+          "value": "Predávajúci (doterajší držiteľ) oznámi zmenu do 30 dní od predaja."
+        },
+        {
+          "label": "Kde",
+          "value": "Na ktoromkoľvek dopravnom inšpektoráte alebo elektronicky cez slovensko.sk."
+        },
+        {
+          "label": "Súhlas kupujúceho",
+          "value": "Musí byť úradne overený. Ak kupujúci nepríde, treba splnomocnenie s úradne osvedčeným podpisom (okrem blízkej osoby)."
+        },
+        {
+          "label": "Expresne",
+          "value": "Osvedčenie o evidencii časť I do 2 pracovných dní za 45 €."
+        },
+        {
+          "label": "Tabuľky (EČV)",
+          "value": "Spravidla zostávajú na vozidle. Ak si ich predávajúci nechá, môže ich do roka prideliť inému autu."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Kupujúci nemôže prísť na úrad",
+          "body": "Predávajúci predloží splnomocnenie kupujúceho s úradne osvedčeným podpisom. Pri blízkej osobe overený podpis netreba."
+        },
+        {
+          "label": "Auto je na leasing alebo úver",
+          "body": "Vlastníkom môže byť financujúca spoločnosť. Bez jej súhlasu sa vlastníctvo previesť nedá."
+        },
+        {
+          "label": "Chcem si nechať svoje EČV",
+          "body": "Povedzte to pri zmene. Tabuľky potom môžete do jedného roka prideliť inému vozidlu."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Porovnajte VIN a doklady",
+          "body": "VIN na aute, v technickom preukaze a v zmluve musia sedieť."
+        },
+        {
+          "title": "Podpíšte zmluvu a odovzdávací protokol",
+          "body": "Dátum a čas odovzdania, stav kilometrov, kľúče a doklady."
+        },
+        {
+          "title": "Do 30 dní oznámte zmenu",
+          "body": "Osobne na dopravnom inšpektoráte alebo elektronicky.",
+          "action": {
+            "label": "Elektronická zmena držby",
+            "url": "https://www.slovensko.sk/sk/detail-sluzby?externalCode=ks_235405"
+          }
+        },
+        {
+          "title": "Skontrolujte nové doklady",
+          "body": "Údaje nového držiteľa v osvedčení o evidencii a v poistnej zmluve."
+        }
+      ],
+      "pitfalls": [
+        "Podpísaná kúpna zmluva ešte nezmení záznam v evidencii.",
+        "Bez úradne overeného súhlasu kupujúceho úrad zmenu nezapíše.",
+        "Kým zmena nie je zapísaná, vedie sa auto stále na predávajúceho."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Predaj auta",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_predaj-auta/"
+        },
+        {
+          "label": "Slovensko.sk – Elektronické služby evidencie vozidiel",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_elektronicke-sluzby-evidencie"
+        }
+      ]
+    }
   },
   {
     "slug": "stk-priprava",
@@ -2930,6 +3214,82 @@
         }
       ],
       "summary": "Kontrolný zoznam pred STK: osvetlenie, pneumatiky, sklá, brzdy, doklady a prípadná emisná kontrola."
+    },
+    "answer": {
+      "facts": [
+        {
+          "label": "Kedy ďalšia",
+          "value": "Dátum platnosti máte v protokole, osvedčení a na kontrolnej nálepke. Lehoty určuje vyhláška podľa kategórie vozidla."
+        },
+        {
+          "label": "Čo si zobrať",
+          "value": "Doklad totožnosti, osvedčenie o evidencii (obe časti), pri prestavbe na LPG/CNG protokol, pri opakovanej kontrole predchádzajúci protokol."
+        },
+        {
+          "label": "Cena",
+          "value": "Nie je regulovaná, každá stanica má vlastný cenník."
+        },
+        {
+          "label": "PZP",
+          "value": "Od 1. 10. 2026 sa overuje automaticky. Bez platného PZP je auto nespôsobilé, aj keď je technicky v poriadku."
+        },
+        {
+          "label": "Zmeškaná kontrola",
+          "value": "Pokuta 165 € za každú kontrolu, pri zaplatení do 15 dní tretina (55 €)."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Výsledok: dočasne spôsobilé",
+          "body": "Máte 60 dní na odstránenie chýb a opakovanú kontrolu."
+        },
+        {
+          "label": "Výsledok: nespôsobilé",
+          "body": "Nedostanete nálepku a auto nesmie na cestu, kým chyby neodstránite. Jazda je priestupok."
+        },
+        {
+          "label": "Neviem, kedy mi končí STK",
+          "body": "Pozrite nálepku na čelnom skle alebo osvedčenie o evidencii."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Overte PZP",
+          "body": "Podľa EČV alebo VIN, trvá to pár sekúnd.",
+          "action": {
+            "label": "Overiť platnosť PZP",
+            "url": "https://www.skp.sk/vyhladat-poistovatela-vozidla-a-overit-platnost-pzp/"
+          }
+        },
+        {
+          "title": "Prejdite svetlá, stierače, pneumatiky a sklá",
+          "body": "Smerovky, brzdové svetlá, ostrekovače, klaksón, praskliny v zornom poli."
+        },
+        {
+          "title": "Pri problémoch s brzdami alebo riadením najprv servis",
+          "body": "Ťahanie do strany, zvuky alebo únik kvapalín riešte pred STK."
+        },
+        {
+          "title": "Objednajte sa a zoberte doklady",
+          "body": "Doklad totožnosti a osvedčenie o evidencii (obe časti)."
+        }
+      ],
+      "pitfalls": [
+        "Bez platného PZP vás od októbra 2026 vyhodnotia ako nespôsobilé a auto musíte odtiahnuť.",
+        "Dočasná spôsobilosť platí iba 60 dní.",
+        "Zhasnutá kontrolka bez opravy chybu neodstráni."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Emisná a technická kontrola",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_emisna-a-technicka-kontrola/"
+        },
+        {
+          "label": "MD SR – kontrola PZP na STK od októbra 2026",
+          "url": "https://www.mindop.sk/media/tlacove-spravy/detail/od-oktobra-sa-bude-na-stk-kontrolovat-aj-povinne-zmluvne-poistenie"
+        }
+      ]
     }
   },
   {
@@ -3033,6 +3393,78 @@
           "url": "https://www.skp.sk/vyhladat-poistovatela-vozidla-a-overit-platnost-pzp/"
         }
       ]
+    },
+    "answer": {
+      "facts": [
+        {
+          "label": "Najprv",
+          "value": "Zabezpečte miesto a zranených. Tiesňová linka 112."
+        },
+        {
+          "label": "Polícia",
+          "value": "Pri zranení, väčšej škode, poškodenom dopravnom značení, úniku nebezpečných látok alebo keď druhá strana odmieta doklady či vinu."
+        },
+        {
+          "label": "Tlačivo",
+          "value": "Správa o nehode. Originál si nechá poškodený, kópiu vinník."
+        },
+        {
+          "label": "Nehoda v zahraničí",
+          "value": "Do 30 dní po návrate ju oznámte svojej poisťovni PZP."
+        },
+        {
+          "label": "Neviete poisťovňu vinníka",
+          "value": "Pomôže SKP, tel. +421 2 4911 3497."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Nikto nie je zranený a dohodneme sa",
+          "body": "Vyplňte spolu Správu o nehode, odfoťte škody a doklady druhého auta s čitateľným EČV."
+        },
+        {
+          "label": "Nesúhlasím s tým, čo je v správe",
+          "body": "Pred podpisom to do správy napíšte po slovensky. Po rozdelení originálu a kópie nič nedopisujte."
+        },
+        {
+          "label": "Auto je nepojazdné",
+          "body": "Volajte asistenčnú službu svojej poisťovne, zabezpečí odťah."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zabezpečte miesto a ľudí",
+          "body": "Výstražné znamenie, vesta, pri zranení 112."
+        },
+        {
+          "title": "Vyplňte Správu o nehode",
+          "body": "Údaje over podľa dokladov druhej strany, aj keď prišla polícia.",
+          "action": {
+            "label": "Tlačivá SKP",
+            "url": "https://www.skp.sk/tlaciva-na-stiahnutie/"
+          }
+        },
+        {
+          "title": "Odfoťte škody, doklady a EČV",
+          "body": "Pri kamióne s návesom obe EČV. Zapíšte si svedkov."
+        },
+        {
+          "title": "Nahláste škodu poisťovni vinníka",
+          "body": "Pri zahraničnom vinníkovi z EÚ cez jeho likvidačného zástupcu na Slovensku."
+        }
+      ],
+      "pitfalls": [
+        "Podpísanie neúplnej správy, ktorú už neopravíte.",
+        "Spoliehanie sa, že polícia zapíše všetko za vás.",
+        "V zahraničí ústna dohoda namiesto privolania polície."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "SKP – Ako postupovať pri dopravnej nehode",
+          "url": "https://www.skp.sk/ako-postupovat-pri-dopravnej-nehode/"
+        }
+      ]
     }
   },
   {
@@ -3132,6 +3564,74 @@
         }
       ],
       "summary": "Na čo nezabudnúť pri poistení vozidla"
+    },
+    "answer": {
+      "facts": [
+        {
+          "label": "Kedy",
+          "value": "Pred prvou jazdou. Bez PZP hrozí pokuta a škodu vymáha SKP od vás."
+        },
+        {
+          "label": "Čo potrebujete",
+          "value": "VIN, EČV, údaje nového držiteľa a dátum prevzatia auta."
+        },
+        {
+          "label": "Doklad",
+          "value": "Zelenú kartu vydá poisťovňa pri uzavretí PZP."
+        },
+        {
+          "label": "Zmena držiteľa",
+          "value": "Predávajúci ju oznámi do 30 dní na dopravnom inšpektoráte alebo elektronicky."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Odchádzam s autom hneď od predajcu",
+          "body": "Dohodnite začiatok poistenia na deň a hodinu prevzatia, nie až na deň zápisu v evidencii."
+        },
+        {
+          "label": "Predávajúci si nechá svoje EČV",
+          "body": "Na aute budú nové tabuľky, preto číslo v poistnej zmluve skontrolujte po zmene evidencie."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pred prevzatím si vyžiadajte ponuky",
+          "body": "Porovnajte cenu, asistenciu a výluky."
+        },
+        {
+          "title": "Začiatok krytia zosúlaďte s odovzdaním",
+          "body": "Dátum a hodina v zmluve aj v protokole."
+        },
+        {
+          "title": "Overte poistenie v registri SKP",
+          "body": "Podľa EČV alebo VIN.",
+          "action": {
+            "label": "Overiť PZP",
+            "url": "https://www.skp.sk/vyhladat-poistovatela-vozidla-a-overit-platnost-pzp/"
+          }
+        },
+        {
+          "title": "Po zmene evidencie skontrolujte zmluvu",
+          "body": "Najmä EČV a údaje držiteľa."
+        }
+      ],
+      "pitfalls": [
+        "EČV v zmluve musí zodpovedať tabuľkám, ktoré sú na aute.",
+        "Krytie od polnoci nasledujúceho dňa nechráni jazdu v deň kúpy.",
+        "Na STK bez platného PZP auto neprejde."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "SKP – Prečo je PZP dôležité",
+          "url": "https://www.skp.sk/preco-je-pzp-dolezite/"
+        },
+        {
+          "label": "Slovensko.sk – Predaj auta",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_predaj-auta/"
+        }
+      ]
     }
   },
   {
@@ -3338,6 +3838,74 @@
         {
           "label": "eZnamka – postup opravy nesprávnych údajov",
           "url": "https://eznamka.sk/sk/dialnicne-znamky/rady-a-pomoc/oprava-udajov-postup"
+        }
+      ]
+    },
+    "answer": {
+      "facts": [
+        {
+          "label": "Kde kúpiť",
+          "value": "Na eznamka.sk, v mobilnej aplikácii eznamka alebo na predajnom mieste uvedenom na portáli."
+        },
+        {
+          "label": "Ceny",
+          "value": "Ročná 90 €, 30-dňová 17,10 €, 10-dňová 10,80 €, jednodňová 8,10 €."
+        },
+        {
+          "label": "Kedy je kúpená",
+          "value": "Až keď systém vydá potvrdenie o úhrade. Samotné odoslanie platby nestačí."
+        },
+        {
+          "label": "Kontrola",
+          "value": "Funkcia Kontrola platnosti na webe, v aplikácii alebo cez call centrum."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Zadal som zlé EČV",
+          "body": "Použite oficiálny postup na opravu údajov na eznamka.sk.",
+          "link": {
+            "label": "Oprava údajov",
+            "url": "https://eznamka.sk/sk/dialnicne-znamky/rady-a-pomoc/oprava-udajov-postup"
+          }
+        },
+        {
+          "label": "Neprišlo mi potvrdenie",
+          "body": "Overte známku cez Kontrolu platnosti. Ak tam nie je, nákup sa nedokončil."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Otvorte oficiálny portál alebo aplikáciu",
+          "body": "Nie stránku z reklamy vo vyhľadávači.",
+          "action": {
+            "label": "Ako uhradiť známku",
+            "url": "https://eznamka.sk/sk/dialnicne-znamky/rady-a-pomoc/ako-uhradit-postup"
+          }
+        },
+        {
+          "title": "Zadajte EČV, krajinu a začiatok platnosti",
+          "body": "Pred platbou ich ešte raz skontrolujte."
+        },
+        {
+          "title": "Zaplaťte a uložte potvrdenie",
+          "body": "Potom si známku overte cez Kontrolu platnosti."
+        }
+      ],
+      "pitfalls": [
+        "Neoficiálne weby predávajú tú istú známku drahšie.",
+        "Pri požičanom aute zadajte jeho EČV, nie svoje.",
+        "Bez potvrdenia o úhrade známka neplatí."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "eZnamka – Spôsob úhrady",
+          "url": "https://eznamka.sk/sk/zakaznicke-sluzby/sposob-uhrady"
+        },
+        {
+          "label": "eZnamka – Typy a ceny",
+          "url": "https://eznamka.sk/sk/dialnicne-znamky/typy-a-ceny"
         }
       ]
     }
