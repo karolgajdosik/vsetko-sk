@@ -4,13 +4,14 @@ Kód je pripravený tak, že sa nič nezmení, kým vlastník neurobí kroky ni�
 
 ## 1. Google Search Console a Bing Webmaster Tools
 
-**Odporúčaný spôsob (bez zmeny kódu):**
-1. Otvorte https://search.google.com/search-console a pridajte vlastníctvo typu **Doména** pre `vsetko24.sk`.
-2. Google ponúkne overenie cez DNS. Pri Cloudflare zvoľte automatické overenie (prihlásite sa do Cloudflare a záznam TXT sa pridá sám), prípadne skopírujte TXT záznam a pridajte ho v Cloudflare → DNS. Iné DNS záznamy nemeňte.
-3. V Search Console → Sitemapy odošlite `https://vsetko24.sk/sitemap.xml`.
-4. Na https://www.bing.com/webmasters zvoľte **Import zo Search Console**, tým sa overí aj Bing.
+**Stav (12. 12. 2026):** `vsetko24.sk` je v Google Search Console už overené.
 
-**Náhradný spôsob (meta značka):** v Cloudflare Pages → vsetko-sk → Settings → Variables and Secrets (Production) pridajte `PUBLIC_GOOGLE_SITE_VERIFICATION` (hodnota `content` z meta značky Google) a prípadne `PUBLIC_BING_SITE_VERIFICATION`. Potom spustite nové nasadenie (Retry deployment). Značky sa vložia do hlavičky každej stránky.
+Čo ešte skontrolovať:
+1. Search Console → Sitemapy: je odoslaná `https://vsetko24.sk/sitemap.xml` a má stav „Úspešné“? Ak nie, odošlite ju (sitemap sa generuje automaticky zo všetkých stránok).
+2. Bing Webmaster Tools (https://www.bing.com/webmasters): ak web ešte nie je pridaný, zvoľte **Import zo Search Console**.
+3. Pri upozornení na pokles zobrazení konkrétnej stránky: Výkonnosť → filter Stránka → porovnanie posledných 28 dní s predchádzajúcim obdobím → karta Dopyty. Pri malom počte zobrazení ide často o bežné výkyvy.
+
+**Náhradné overenie meta značkou** (ak by bolo treba overiť nové vlastníctvo): v Cloudflare Pages → vsetko-sk → Settings → Variables and Secrets (Production) pridajte `PUBLIC_GOOGLE_SITE_VERIFICATION` alebo `PUBLIC_BING_SITE_VERIFICATION` a spustite nové nasadenie.
 
 ## 2. Partnerské (affiliate) odkazy
 
