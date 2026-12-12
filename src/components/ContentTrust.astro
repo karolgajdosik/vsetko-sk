@@ -1,11 +1,15 @@
 ---
 import { contentSourceUrl } from '../lib/content-trust.mjs';
 import operations from '../data/site-operations.json';
-const { updated, verification, sourceNote, sources = [], steps = 0, detailedSteps = 0 } = Astro.props;
+const { updated, verification, sourceNote, sources = [], steps = 0, detailedSteps = 0, compact = false, checked = '' } = Astro.props;
 const safeSources = sources.filter((source, i, all) => contentSourceUrl(source?.url) && all.findIndex(other => other.url === source.url) === i);
 ---
-<section class="panel content-trust" id="overenie" aria-labelledby="overenie-heading" data-content-trust data-report-path={Astro.url.pathname} data-report-email={operations.privacyEmailActive && operations.privacyEmailVerifiedAt ? operations.privacyEmail : ''}>
-  <h2 id="overenie-heading">Aktuálnosť, zdroje a opravy</h2>
+<section class={'panel content-trust' + (compact ? ' content-trust-compact' : '')} id={compact ? 'zdroje' : 'overenie'} aria-labelledby="overenie-heading" data-content-trust data-report-path={Astro.url.pathname} data-report-email={operations.privacyEmailActive && operations.privacyEmailVerifiedAt ? operations.privacyEmail : ''}>
+  <h2 id="overenie-heading">{compact ? 'Zdroje a opravy' : 'Aktuálnosť, zdroje a opravy'}</h2>
+  {compact ? <>
+  <p>Údaje sme overili {checked} na týchto oficiálnych stránkach. Pri zmene zákona alebo poplatkov majú prednosť ony.</p>
+  {safeSources.length > 0 && <ul>{safeSources.map(source => <li><a href={contentSourceUrl(source.url)} target="_blank" rel="noopener noreferrer">{source.label || 'Zdrojová stránka'} ↗</a></li>)}</ul>}
+  </> : <>
   <p><strong>Posledná evidovaná redakčná úprava:</strong> {updated || 'Samostatný dátum úpravy tejto stránky nie je evidovaný.'}</p>
   <p class="note">Dátum redakčnej úpravy nie je dátumom nového overenia zdrojov. Dostupnosť odkazu ani právnu správnosť týmto označením nepotvrdzujeme.</p>
   {verification ? <p><strong>Rozsah evidovaného overenia:</strong> {verification}</p> : <p><strong>Overenie:</strong> Samostatné aktuálne vecné alebo právne overenie tejto stránky nie je doložené. Pozrite rozsah overenia v súvisiacich návodoch.</p>}
@@ -13,6 +17,7 @@ const safeSources = sources.filter((source, i, all) => contentSourceUrl(source?.
   <h3>Zdrojové stránky</h3>
   {safeSources.length ? <ul>{safeSources.map(source => <li><a href={contentSourceUrl(source.url)} target="_blank" rel="noopener noreferrer">{source.label || 'Zdrojová stránka'} ↗</a></li>)}</ul> : <p>Pre túto stránku nie je uvedený podporovaný externý zdroj.</p>}
   <p>Pred vybavovaním overte aktuálne podmienky, požadované formuláre, lehoty a poplatky priamo na príslušnom úrade alebo u poskytovateľa. Návod je orientačný a nenahrádza právne ani finančné poradenstvo.</p>
+  </>}
   <div class="guide-feedback" data-guide-feedback>
     <p id="guide-feedback-q"><strong>Pomohol vám tento návod?</strong></p>
     <div role="group" aria-labelledby="guide-feedback-q"><button type="button" data-feedback="yes">Áno</button> <button type="button" data-feedback="no">Nie, niečo chýba</button></div>

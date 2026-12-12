@@ -657,17 +657,18 @@
     "slug": "strata-obcianskeho-preukazu",
     "category": "urady",
     "title": "Strata občianskeho preukazu",
-    "description": "Pri strate dokladu riešte nahlásenie a vydanie nového dokladu.",
+    "description": "Stratu nahláste hneď, online alebo na polícii. Nový OP stojí 25 €, žiadosť treba podať do 30 dní a hotový je do 30 dní.",
     "steps": [
-      "Zistite, či ide o stratu alebo odcudzenie; pripravte si údaje o doklade a okolnostiach udalosti.",
-      "Na oficiálnej stránke overte, či môžete stratu nahlásiť elektronicky, alebo treba navštíviť oddelenie dokladov; nepoužívajte neoficiálne formuláre.",
-      "Po nahlásení si uschovajte potvrdenie, overte zneplatnenie elektronických certifikátov a dohodnite si postup vydania nového preukazu."
+      "Nahláste stratu alebo krádež hneď: online na slovensko.sk (treba diskrétny údaj nastavený vopred) alebo osobne na ktoromkoľvek oddelení dokladov či útvare polície.",
+      "Pri osobnom nahlásení dostanete potvrdenie o občianskom preukaze. Nahrádza doklad najviac 90 dní.",
+      "Do 30 dní podajte žiadosť o nový OP na ktoromkoľvek oddelení dokladov. Poplatok 25 € zaplatíte eKolkom, so sebou majte rodný list alebo cestovný pas.",
+      "Nový OP je hotový do 30 dní (expresne do 2 pracovných dní za príplatok). Po prevzatí zmeňte číslo dokladu v banke a tam, kde ho máte uložené."
     ],
     "source": {
       "label": "Slovensko.sk – strata alebo odcudzenie občianskeho preukazu",
       "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_co-robit-pri-strate-alebo-odcu"
     },
-    "updated": "13. 11. 2026",
+    "updated": "12. 12. 2026",
     "keywords": "strata obcianskeho preukazu",
     "audience": "Držitelia občianskeho preukazu, ktorí ho stratili alebo im bol odcudzený a potrebujú riešiť náhradný doklad a ochranu identity.",
     "preparation": [
@@ -675,7 +676,7 @@
       "Iný dostupný doklad totožnosti alebo identifikačné údaje na komunikáciu s príslušným pracoviskom",
       "Zoznam služieb, pri ktorých sa používal elektronický podpis alebo prihlasovanie strateným dokladom"
     ],
-    "verification": "12. 11. 2026: Overený postup hlásenia straty, zneplatnenia dokladu a žiadosti o nový preukaz. Úplná právna revízia, aktuálne poplatky a lehoty neboli samostatne overené. Doplnené tematické odkazy 13. 11. 2026: overený verejný obsah nových informačných stránok; interaktívne formuláre a individuálne právne podmienky neboli testované.",
+    "verification": "12. 12. 2026: Poplatky (25 €, 14 €, oslobodenia), lehoty (30 dní na žiadosť, vyhotovenie do 30 dní, expres do 2 pracovných dní, 90 dní s potvrdením), pokuty (33 €, 331 €) a postup online nahlásenia overené na troch stránkach slovensko.sk. Výška príplatku za expres a doručenie poštou sa na zdrojoch líši, preto ju neuvádzame.",
     "sourceNote": "Slovensko.sk opisuje osobné aj elektronické hlásenie; dostupnosť konkrétnej elektronickej služby a podmienky poplatkov overte pred podaním.",
     "detail": {
       "summary": "Pri strate alebo krádeži občianskeho preukazu je prioritou nahlásenie neplatného dokladu a následné vybavenie nového. Ak máš aktivované elektronické funkcie, rieš aj ochranu prístupových údajov.",
@@ -707,9 +708,9 @@
         }
       ],
       "pitfalls": [
-        "Nájdený doklad po nahlásení straty nemusí byť opäť platný.",
-        "Nevyhlasuj neoverené termíny vybavenia alebo poplatky za univerzálne; líšia sa podľa situácie.",
-        "Pri pobyte v zahraničí môže byť potrebný osobitný postup."
+        "Nájdený starý OP po nahlásení nepoužívajte. Je neplatný natrvalo.",
+        "Online nahlásenie nefunguje bez diskrétneho údaja nastaveného vopred na slovensko.sk. Ak ho nemáte, nahláste stratu osobne.",
+        "Lehota 30 dní na žiadosť platí od nahlásenia, nie od straty."
       ],
       "outcome": "Strata je zaevidovaná, starý doklad nemožno používať a máš vybavený alebo rozpracovaný nový občiansky preukaz.",
       "links": [
@@ -773,7 +774,111 @@
         "title": "Skontrolujte riziko zneužitia údajov",
         "body": "Ak máte podozrenie, že údaje z dokladu niekto použil, uložte si súvisiace oznámenia a komunikáciu, kontaktujte dotknutú inštitúciu a zistite oficiálny postup ďalšieho oznámenia. Nezdieľajte fotografie nového dokladu cez neoverené kanály."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Nahlásiť",
+          "value": "Hneď. Online na slovensko.sk alebo osobne na oddelení dokladov či na polícii."
+        },
+        {
+          "label": "Poplatok",
+          "value": "25 € za nový OP (14 €, ak mal stratený OP platnosť kratšiu ako 10 rokov). Platí sa eKolkom."
+        },
+        {
+          "label": "Zadarmo",
+          "value": "Ľudia nad 60 rokov, držitelia preukazu ŤZP a ak vám OP vzali násilím a nahlásili ste to polícii."
+        },
+        {
+          "label": "Lehota na žiadosť",
+          "value": "Do 30 dní od nahlásenia straty. Po lehote hrozí pokuta do 33 €."
+        },
+        {
+          "label": "Kedy bude hotový",
+          "value": "Do 30 dní. Expresne do 2 pracovných dní za príplatok."
+        },
+        {
+          "label": "Zobrať si",
+          "value": "Rodný list alebo cestovný pas a potvrdenie o OP, ak ste ho dostali. Fotku urobia priamo na úrade."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Ukradli mi ho",
+          "body": "Krádež oznámte polícii. Ak vám OP vzali násilím a polícia o tom vie, nový dostanete bez poplatku."
+        },
+        {
+          "label": "Som v zahraničí",
+          "body": "Stratu nahláste online alebo na slovenskom zastupiteľskom úrade. Tam môžete podať aj žiadosť o nový OP.",
+          "link": {
+            "label": "MZVEZ SR – strata dokladov v zahraničí",
+            "url": "https://www.mzv.sk/web/sk/sluzby/ak-cestujete-do-zahranicia/strata-alebo-odcudzenie-dokladov"
+          }
+        },
+        {
+          "label": "Používal som eID (čip)",
+          "body": "Pri online nahlásení sa certifikáty vrátane kvalifikovaného elektronického podpisu zrušia automaticky. Potvrdenie príde do elektronickej schránky na slovensko.sk."
+        },
+        {
+          "label": "Starý OP sa našiel",
+          "body": "Po nahlásení je neplatný natrvalo, aj keď sa nájde. Ak ste už žiadali o nový, nájdený OP odovzdajte na úrade."
+        },
+        {
+          "label": "Stratil som aj vodičák alebo pas",
+          "body": "Vodičský preukaz nahláste do 7 dní na okresnom dopravnom inšpektoráte. Cestovný pas hneď, inak hrozí pokuta do 331 €.",
+          "link": {
+            "label": "Postup pri strate cestovného pasu",
+            "url": "/navody/strata-cestovneho-pasu/"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Nahláste stratu",
+          "body": "Online bez prihlásenia: zadáte rodné číslo, meno, priezvisko a diskrétny údaj. Ak diskrétny údaj nemáte nastavený, choďte osobne na ktorékoľvek oddelenie dokladov alebo na políciu.",
+          "action": {
+            "label": "Nahlásiť stratu online",
+            "url": "https://www.slovensko.sk/sk/detail-sluzby?externalCode=sluzba_egov_1065"
+          }
+        },
+        {
+          "title": "Vezmite si potvrdenie o OP",
+          "body": "Pri osobnom nahlásení vám vydajú potvrdenie o občianskom preukaze. Nahrádza doklad najviac 90 dní."
+        },
+        {
+          "title": "Do 30 dní požiadajte o nový OP",
+          "body": "Na ktoromkoľvek oddelení dokladov v SR. Kúpte si eKolok za 25 € a vezmite rodný list alebo pas. Termín si môžete rezervovať vopred, nie je to povinné.",
+          "action": {
+            "label": "Ako vybaviť nový OP",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_vybavujem-obciansky-preukaz-s"
+          }
+        },
+        {
+          "title": "Prevezmite nový OP",
+          "body": "Príde vám SMS. Prevziať ho môžete vy, blízka osoba s vlastným dokladom, alebo si ho necháte poslať poštou za poplatok. Potom zmeňte číslo dokladu v banke."
+        }
+      ],
+      "pitfalls": [
+        "Nájdený starý OP po nahlásení nepoužívajte. Je neplatný natrvalo.",
+        "Online nahlásenie nefunguje bez diskrétneho údaja nastaveného vopred na slovensko.sk. Ak ho nemáte, nahláste stratu osobne.",
+        "Lehota 30 dní na žiadosť platí od nahlásenia, nie od straty."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – ukradli mi doklady, stratil som ich",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_ukradli-mi-doklady-stratili"
+        },
+        {
+          "label": "Slovensko.sk – čo robiť pri strate alebo odcudzení OP",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_co-robit-pri-strate-alebo-odcu"
+        },
+        {
+          "label": "Slovensko.sk – vybavujem občiansky preukaz (poplatky)",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_vybavujem-obciansky-preukaz-s"
+        }
+      ]
+    }
   },
   {
     "slug": "vymena-cestovneho-pasu",
