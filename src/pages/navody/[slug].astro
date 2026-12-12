@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ContentTrust from '../../components/ContentTrust.astro';
 import PartnerOffers from '../../components/PartnerOffers.astro';
+import GuideAnswer from '../../components/GuideAnswer.astro';
 import {GUIDE_PARTNER_CATEGORY} from '../../lib/partners.mjs';
 import {photoFor} from '../../lib/editorial-photos.mjs';
 import guides from '../../data/guides.json';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 const {guide: sourceGuide}=Astro.props;
 const supplement=guideDetails[sourceGuide.slug];
 const guide={...sourceGuide,preparation:sourceGuide.preparation?.length ? sourceGuide.preparation : (supplement?.before ?? []),steps:sourceGuide.steps?.length ? sourceGuide.steps : (supplement?.detailed.map(step=>step.title) ?? []),updated:sourceGuide.updated,detail:sourceGuide.detail??(supplement?{...supplement,summary:sourceGuide.description,links:[sourceGuide.source,...(supplement.links??[])]}:undefined)};
+const answer=sourceGuide.answer;
 const labels={financie:'Financie',auto:'Auto',urady:'Úrady'};
 const categoryLabel=labels[guide.category] ?? guide.category;
 const categoryUrl = '/' + guide.category + '/';
@@ -109,13 +111,18 @@ const jsonLd={
  publisher:{'@type':'Organization',name:'VŠETKO24.sk',url:'https://vsetko24.sk/'}
 };
 ---
-<Base title={guide.title} description={guide.description} updated={guide.updated} sourceLinks={[guide.source]}>
+<Base title={guide.title} description={guide.description} updated={answer ? undefined : guide.updated} sourceLinks={answer ? [] : [guide.source]}>
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 <main class="wrap main" id="obsah">
 <nav class="guide-breadcrumbs" aria-label="Drobečková navigácia"><ol><li><a href="/">Domov</a></li><li><a href="/navody/">Praktické návody</a></li><li><a href={categoryUrl}>{categoryLabel}</a></li><li><span aria-current="page">{guide.title}</span></li></ol></nav>
 <p class="eyebrow">Praktický návod · {categoryLabel}</p>
 <h1>{guide.title}</h1><p class="intro">{guide.description}</p>
+{answer ? <>
+<GuideAnswer answer={answer} />
+{GUIDE_PARTNER_CATEGORY[guide.slug] && <PartnerOffers category={GUIDE_PARTNER_CATEGORY[guide.slug]} />}
+<ContentTrust compact checked={answer.checked} sources={answer.sources} />
+</> : <>
 <p class="guide-update"><strong>Posledná evidovaná úprava obsahu:</strong> {guide.updated}. Aktuálne poplatky, lehoty a podmienky si skontrolujte na oficiálnom zdroji.</p>
 <img class="detail-photo" src={photoFor(guide)} alt="" width="1400" height="420" loading="lazy" decoding="async" /><nav class="panel" aria-label="Obsah návodu"><strong>V tomto návode</strong><ol><li><a href="#priprava">Čo si pripraviť</a></li><li><a href="#postup">Postup krok za krokom</a></li>{guide.detail && <li><a href="#podrobne">Podrobný postup</a></li>}{guide.detail?.screenGuide && <li><a href="#online">Navigácia na oficiálnom portáli</a></li>}{guide.detail && <li><a href="#pozor">Na čo si dať pozor</a></li>}{guide.practical?.length > 0 && <li><a href="#prakticke-tipy">Praktické rady</a></li>}<li><a href="#overenie">Overenie a oficiálny zdroj</a></li>{relatedGuides.length > 0 && <li><a href="#suvisiace-navody">Súvisiace návody</a></li>}</ol></nav>
 <section class="panel" id="priprava"><h2>Pre koho je návod určený</h2><p>{guide.audience}</p><h2>Čo si pripraviť</h2><ul>{guide.preparation.map(item=><li>{item}</li>)}</ul></section>
@@ -126,6 +133,7 @@ const jsonLd={
 {guide.practical?.length > 0 && <section class="panel" id="prakticke-tipy"><h2>Praktické rady pred rozhodnutím</h2>{guide.practical.map(item=><article><h3>{item.title}</h3><p>{item.body}</p></article>)}</section>}
 {GUIDE_PARTNER_CATEGORY[guide.slug] && <PartnerOffers category={GUIDE_PARTNER_CATEGORY[guide.slug]} />}
 <ContentTrust updated={guide.updated} verification={guide.verification} sourceNote={guide.sourceNote} sources={[guide.source, ...detailLinks]} steps={guide.steps.length} detailedSteps={guide.detail?.detailed?.length || 0} />
+</>}
 {relatedGuides.length > 0 && <section class="panel" id="suvisiace-navody" aria-labelledby="suvisiace-navody-heading">
   <h2 id="suvisiace-navody-heading">Súvisiace praktické návody</h2>
   <p>Odporúčané nadväzujúce postupy a ďalšie tematicky súvisiace návody.</p>

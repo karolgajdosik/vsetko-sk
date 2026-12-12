@@ -3,7 +3,8 @@ import {setTimeout as delay} from 'node:timers/promises';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 const guides=await read('src/data/guides.json'),details=await read('src/data/guide-details.json'),operations=await read('src/data/site-operations.json');
 const origin=process.env.VSETKO_ORIGIN??'https://vsetko24.sk';
-const checks=guides.map(g=>({route:'/navody/'+g.slug+'/',title:g.title,markers:['id="podrobne"','id="pozor"',...((g.detail??details[g.slug])?.detailed.map(s=>s.body)??[])]}));
+const checks=guides.map(g=>({route:'/navody/'+g.slug+'/',title:g.title,markers:g.answer?['id="v-skratke"',...g.answer.steps.map(s=>s.body)]:['id="podrobne"','id="pozor"',...((g.detail??details[g.slug])?.detailed.map(s=>s.body)??[])]}));
+// Guides with an `answer` object use the compact answer-first template (GuideAnswer.astro).
 // Cloudflare may obfuscate email literals in delivered HTML. The production browser step verifies the exact rendered alias.
 for(const [route,title] of [['/kontakt/','Kontakt a spätná väzba'],['/ochrana-sukromia/','Ochrana súkromia'],['/pristupnost/','Prístupnosť a európske pravidlá']])checks.push({route,title,markers:[operations.operator,...(operations.privacyEmailActive?[]:['čaká na aktiváciu'])]});
 async function check(item){

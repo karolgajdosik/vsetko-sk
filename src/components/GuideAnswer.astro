@@ -1,0 +1,69 @@
+---
+// Compact "answer first" guide template: verified facts on top, situation variants,
+// short steps with direct actions, pitfalls and a single source line.
+// Used by /navody/[slug]/ when a guide has an `answer` object in guides.json.
+const { answer } = Astro.props;
+const isExternal = (url: string) => /^https:\/\//.test(url);
+---
+<section class="ga-facts" id="v-skratke" aria-labelledby="ga-facts-heading">
+  <h2 id="ga-facts-heading">V skratke</h2>
+  <dl>
+    {answer.facts.map((fact: {label: string; value: string}) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+  </dl>
+  <p class="ga-checked">Overené {answer.checked} na <a href="#zdroje">oficiálnych stránkach</a>.</p>
+</section>
+
+{answer.cases?.length > 0 && <section class="ga-cases" aria-labelledby="ga-cases-heading">
+  <h2 id="ga-cases-heading">Vaša situácia</h2>
+  <div class="ga-case-list">
+    {answer.cases.map((item: {label: string; body: string; link?: {label: string; url: string}}) => <details>
+      <summary>{item.label}</summary>
+      <p>{item.body}</p>
+      {item.link && <p><a href={item.link.url} {...(isExternal(item.link.url) ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{item.link.label}{isExternal(item.link.url) ? ' ↗' : ' →'}</a></p>}
+    </details>)}
+  </div>
+</section>}
+
+<section class="ga-steps" id="postup" aria-labelledby="ga-steps-heading">
+  <h2 id="ga-steps-heading">Postup</h2>
+  <ol>
+    {answer.steps.map((step: {title: string; body: string; action?: {label: string; url: string}}) => <li>
+      <h3>{step.title}</h3>
+      <p>{step.body}</p>
+      {step.action && <a class="ga-action" href={step.action.url} {...(isExternal(step.action.url) ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{step.action.label}{isExternal(step.action.url) ? ' ↗' : ' →'}</a>}
+    </li>)}
+  </ol>
+</section>
+
+{answer.pitfalls?.length > 0 && <section class="ga-pitfalls" aria-labelledby="ga-pitfalls-heading">
+  <h2 id="ga-pitfalls-heading">Na tomto sa ľudia často pomýlia</h2>
+  <ul>{answer.pitfalls.map((item: string) => <li>{item}</li>)}</ul>
+</section>}
+
+<style>
+.ga-facts{margin:1.25rem 0 1.5rem;padding:1.25rem 1.4rem;border:2px solid var(--accent,#2563eb);border-radius:14px;background:var(--surface)}
+.ga-facts h2,.ga-cases h2,.ga-steps h2,.ga-pitfalls h2{margin:0 0 .8rem;font-size:1.25rem}
+.ga-facts dl{display:grid;gap:.1rem;margin:0}
+.ga-facts dl>div{display:grid;grid-template-columns:minmax(8.5rem,11rem) 1fr;gap:.25rem 1rem;padding:.6rem 0;border-top:1px solid var(--line,#cbd5e1)}
+.ga-facts dl>div:first-child{border-top:0}
+.ga-facts dt{font-weight:700}
+.ga-facts dd{margin:0}
+.ga-checked{margin:.8rem 0 0;font-size:.9rem;color:var(--muted,#475569)}
+.ga-cases{margin:0 0 1.5rem}
+.ga-case-list{display:grid;gap:.5rem}
+.ga-case-list details{border:1px solid var(--line,#cbd5e1);border-radius:10px;background:var(--surface)}
+.ga-case-list summary{min-height:44px;display:flex;align-items:center;padding:.55rem 1rem;font-weight:650;cursor:pointer}
+.ga-case-list details[open] summary{border-bottom:1px solid var(--line,#cbd5e1)}
+.ga-case-list details p{margin:.7rem 1rem}
+.ga-steps{margin:0 0 1.5rem}
+.ga-steps ol{margin:0;padding-left:1.4rem;display:grid;gap:1rem}
+.ga-steps h3{margin:0 0 .3rem;font-size:1.05rem}
+.ga-steps p{margin:0 0 .5rem}
+.ga-action{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .95rem;border-radius:10px;background:var(--accent,#2563eb);color:#fff;font-weight:650;text-decoration:none}
+:global(html[data-theme=dark]) .ga-action{color:#07101f}
+.ga-action:hover,.ga-action:focus-visible{text-decoration:underline}
+.ga-pitfalls{margin:0 0 1.5rem}
+.ga-pitfalls ul{margin:0;padding-left:1.2rem}
+.ga-pitfalls li{margin:.35rem 0}
+@media (max-width:520px){.ga-facts{padding:1rem}.ga-facts dl>div{grid-template-columns:1fr;gap:.1rem}}
+</style>
