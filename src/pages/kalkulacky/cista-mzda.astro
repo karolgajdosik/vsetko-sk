@@ -1,5 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ReadyTable from '../../components/ReadyTable.astro';
+import { netWage } from '../../lib/net-wage-2026.mjs';
+const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);
+const wageRows=[700,800,900,1000,1100,1200,1300,1400,1500,1600,1800,2000,2200,2500,3000,3500,4000,5000].map(g=>{const r=netWage({gross:g})!;return [eur(g),eur(r.social+r.health),eur(r.tax),eur(r.net)];});
+
 
 const socialItems = [
   { id: 'sick', label: 'Nemocenské poistenie', percent: 1.4 },
@@ -58,6 +63,8 @@ const socialItems = [
       </section>
     </div>
 
+    <ReadyTable id="tabulka-cistej-mzdy" title="Čistá mzda 2026 pre bežné hrubé mzdy" intro="Hotové sumy bez vypĺňania: zamestnanec s podpísaným vyhlásením na nezdaniteľnú časť, bez daňového bonusu na deti." headers={["Hrubá mzda","Odvody spolu","Preddavok na daň","Čistá mzda"]} rows={wageRows} note="Vypočítané rovnakými pravidlami ako kalkulačka vyššie. Daňový bonus na dieťa čistú mzdu ešte zvyšuje." />
+
     <section class="panel" aria-labelledby="paycheck-method-heading">
       <h2 id="paycheck-method-heading">Ako sa výpočet počíta</h2>
       <p>Pre štandardného zamestnanca sa v roku 2026 používa sociálne poistenie 1,4 % + 4 % + 3 % + 1 % (najviac z mesačného vymeriavacieho základu 16 764 €) a zdravotné poistenie 5 %. Voliteľná mesačná nezdaniteľná časť je 497,23 €. Mesačný zdaniteľný základ sa zdaňuje postupne sadzbami 19 %, 25 %, 30 % a 35 % pri hraniciach 3 665,28 €, 5 029,10 € a 6 250,86 €. Zobrazené hodnoty sú informatívne a jednotlivé zložky sa zaokrúhľujú na centy.</p>
@@ -77,44 +84,22 @@ const socialItems = [
     .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
   </style>
   <script>
+    import { netWage } from '../../lib/net-wage-2026.mjs';
     const money = new Intl.NumberFormat('sk-SK', { style:'currency', currency:'EUR' });
     const input = (id: string) => document.getElementById(id) as HTMLInputElement;
     const out = (id: string) => document.getElementById(id) as HTMLElement;
-    const round = (number: number) => Math.round((number + Number.EPSILON) * 100) / 100;
-    const down = (number: number) => Math.floor((number + 1e-9) * 100) / 100;
-    const bands = [[3665.28, .19], [5029.10, .25], [6250.86, .30], [Infinity, .35]] as const;
-    function monthlyTax(base: number) {
-      let rest = Math.max(0, base), lower = 0, total = 0;
-      for (const [upper, rate] of bands) {
-        const slice = Math.min(rest, upper - lower);
-        if (slice <= 0) break;
-        total += slice * rate;
-        rest -= slice;
-        lower = upper;
-      }
-      return round(total);
-    }
     function calculate() {
-      const gross = input('paycheck-gross').valueAsNumber;
-      const valid = Number.isFinite(gross) && gross >= 0 && gross <= 100000;
-      out('paycheck-error').hidden = valid;
+      const r = netWage({ gross: input('paycheck-gross').valueAsNumber, allowance: input('paycheck-allowance').checked });
+      out('paycheck-error').hidden = Boolean(r);
       const ids = ['net','gross-out','social','health','allowance-out','taxbase','tax','year-gross','year-net','sick','oldAge','invalidity','unemployment'];
-      if (!valid) {
+      if (!r) {
         for (const id of ids) out('paycheck-' + id).textContent = '—';
         return;
       }
-      const base = Math.min(gross, 16764);
-      const sick = down(base * .014), oldAge = down(base * .04);
-      const invalidity = down(base * .03), unemployment = down(base * .01);
-      const social = round(sick + oldAge + invalidity + unemployment);
-      const health = round(gross * .05);
-      const allowance = input('paycheck-allowance').checked ? 497.23 : 0;
-      const taxable = Math.max(0, round(gross - social - health - allowance));
-      const tax = monthlyTax(taxable);
-      const net = round(gross - social - health - tax);
       const values: Record<string,number> = {
-        net, 'gross-out': gross, social, health, 'allowance-out': Math.min(allowance,Math.max(0,gross-social-health)),
-        taxbase: taxable, tax, 'year-gross': round(gross*12), 'year-net': round(net*12), sick, oldAge, invalidity, unemployment
+        net: r.net, 'gross-out': r.gross, social: r.social, health: r.health, 'allowance-out': r.allowanceUsed,
+        taxbase: r.taxBase, tax: r.tax, 'year-gross': Math.round(r.gross * 1200) / 100, 'year-net': Math.round(r.net * 1200) / 100,
+        sick: r.sick, oldAge: r.oldAge, invalidity: r.invalidity, unemployment: r.unemployment
       };
       for (const [id, value] of Object.entries(values)) out('paycheck-' + id).textContent = money.format(value);
     }

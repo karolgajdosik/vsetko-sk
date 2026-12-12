@@ -1,5 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ReadyTable from '../../components/ReadyTable.astro';
+import { annuity } from '../../lib/calculations.mjs';
+const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);
+const mtgRates=[3,3.5,4,4.5,5];
+const mtgRows=[80000,100000,120000,150000,180000,200000,250000,300000].map(p=>[eur(p),...mtgRates.map(r=>eur(Math.round(annuity(p,r,30)*100)/100))]);
+
 ---
 <Base title="Hypotekárna kalkulačka – splátka, úroky a zostatok po fixácii" description="Vypočítajte mesačnú splátku hypotéky, celkové úroky, zostatok po skončení fixácie a úsporu pri mimoriadnych splátkach. Ročný splátkový kalendár bez registrácie." updated="8. 12. 2026" sourceLinks={[{label:'NBS – ako porovnávať hypotéky',url:'https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/chceme-byvat-sami/'},{label:'NBS – schopnosť splácať úver (DSTI)',url:'https://nbs.sk/financna-stabilita/nastroje-fs/dsti/'}]}>
   <main class="wrap main paycheck" id="obsah">
@@ -41,6 +47,8 @@ import Base from '../../layouts/Base.astro';
         <div class="actions"><a class="primary" href="/financie/porovnanie-hypotek/">Porovnať tri ponuky bánk →</a></div>
       </section>
     </div>
+
+    <ReadyTable id="tabulka-splatok" title="Mesačná splátka hypotéky na 30 rokov" intro="Hotové splátky pre bežné sumy úveru a úrokové sadzby. Riadok je výška úveru, stĺpec ročná úroková sadzba." headers={["Úver",...mtgRates.map(r=>new Intl.NumberFormat('sk-SK').format(r)+' %')]} rows={mtgRows} note="Anuitná splátka pri nemennej sadzbe počas celej splatnosti, bez poplatkov a poistenia. Skutočné sadzby bánk porovnajte v písomných ponukách." />
 
     <section class="panel" aria-labelledby="mtg-schedule-heading">
       <h2 id="mtg-schedule-heading">Ročný splátkový kalendár</h2>

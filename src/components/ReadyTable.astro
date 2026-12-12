@@ -1,0 +1,26 @@
+---
+// Precomputed table so visitors see typical results without typing anything.
+const { id, title, intro = '', headers = [], rows = [], note = '' } = Astro.props;
+---
+<section class="panel ready-table" id={id} aria-labelledby={id + '-heading'}>
+  <h2 id={id + '-heading'}>{title}</h2>
+  {intro && <p>{intro}</p>}
+  <div class="ready-table-wrap" tabindex="0" role="region" aria-labelledby={id + '-heading'}>
+    <table>
+      <thead><tr>{headers.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{rows.map((row: string[]) => <tr>{row.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  {note && <p class="ready-table-note">{note}</p>}
+</section>
+<style>
+.ready-table{margin:1.5rem 0}
+.ready-table h2{margin-top:0}
+.ready-table-wrap{overflow-x:auto}
+.ready-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+.ready-table th,.ready-table td{padding:.5rem .65rem;border-bottom:1px solid var(--line,#cbd5e1);text-align:right;white-space:nowrap}
+.ready-table thead th{font-size:.85rem;color:var(--muted,#52647c)}
+.ready-table th:first-child,.ready-table td:first-child{text-align:left}
+.ready-table tbody th{font-weight:700}
+.ready-table-note{font-size:.9rem;color:var(--muted,#52647c);margin-bottom:0}
+</style>

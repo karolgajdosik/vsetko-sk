@@ -1,5 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ReadyTable from '../../components/ReadyTable.astro';
+import { sicknessBenefit } from '../../lib/work-benefits.mjs';
+const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);
+const pnRows=[800,1000,1200,1500,1800,2000,2500,3000].map(g=>{const a=sicknessBenefit({monthlyGross:g,days:14})!;const b=sicknessBenefit({monthlyGross:g,days:30})!;const c=sicknessBenefit({monthlyGross:g,days:60})!;return [eur(g),eur(a.total),eur(b.total),eur(c.total)];});
+
 ---
 <Base title="Nemocenské a náhrada príjmu pri PN 2026 – kalkulačka" description="Vypočítajte, koľko dostanete počas PN v roku 2026: náhrada príjmu od zamestnávateľa za prvých 14 dní (25 % a 55 %) a nemocenské od Sociálnej poisťovne od 15. dňa." updated="8. 12. 2026" sourceLinks={[{label: "Sociálna poisťovňa – nemocenské od 15. dňa PN (zmena 2026)", url: "https://www.socpoist.sk/news/zmena-2026-socialna-poistovna-bude-nemocensku-davku-od-noveho-roku-vyplacat-od-15-dna"}, {label: "Sociálna poisťovňa – nemocenské, ďalšie informácie", url: "https://www.socpoist.sk/socialne-poistenie/nemocenske-poistenie/nemocenske-davka-pocas-pn/dalsie-informacie-nemocenske"}]}>
   <main class="wrap main paycheck" id="obsah">
@@ -33,6 +38,8 @@ import Base from '../../layouts/Base.astro';
         <p class="muted" id="pn-note"></p>
       </section>
     </div>
+
+    <ReadyTable id="tabulka-pn" title="Koľko dostanete na PN v roku 2026" intro="Hotové sumy spolu (náhrada od zamestnávateľa za prvých 14 dní + nemocenské zo Sociálnej poisťovne) podľa hrubej mzdy a dĺžky PN." headers={["Hrubá mzda","PN 14 dní","PN 30 dní","PN 60 dní"]} rows={pnRows} note="Model: PN vznikla v roku 2026, rozhodujúce obdobie je celý minulý rok s rovnakou mzdou." />
 
     <section class="panel" aria-labelledby="pn-method-heading">
       <h2 id="pn-method-heading">Ako sa PN v roku 2026 počíta</h2>
