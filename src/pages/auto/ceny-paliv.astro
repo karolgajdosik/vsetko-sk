@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import fuel from '../../data/fuel-prices.json';
+const price = new Intl.NumberFormat('sk-SK', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const change = (n: number) => n === 0 ? 'bez zmeny' : (n > 0 ? '+' : '−') + new Intl.NumberFormat('sk-SK', { maximumFractionDigits: 1 }).format(Math.abs(n) * 100) + ' centu';
+const [y, m, d] = fuel.published.split('-');
+const published = `${Number(d)}. ${Number(m)}. ${y}`;
+---
+<Base title={`Ceny benzínu a nafty na Slovensku – ${fuel.week}. týždeň ${fuel.year}`} description={`Priemerné ceny benzínu 95, nafty, LPG a CNG na Slovensku podľa Štatistického úradu SR za ${fuel.week}. týždeň ${fuel.year} a kalkulačka ceny cesty.`} updated={published} sourceLinks={[{ label: fuel.source, url: fuel.sourceUrl }]}>
+<main id="obsah" class="wrap main">
+<p class="eyebrow"><a href="/auto/">Auto</a> · Ceny palív</p>
+<h1>Ceny palív na Slovensku</h1>
+<p class="intro">Priemerné ceny pohonných látok za {fuel.week}. týždeň {fuel.year}, zverejnené Štatistickým úradom SR {published}. Ide o celoslovenský priemer; konkrétna čerpacia stanica môže mať inú cenu.</p>
+<section class="panel" aria-labelledby="fuel-table-heading">
+<h2 id="fuel-table-heading">Priemerné ceny v {fuel.week}. týždni</h2>
+<div class="table-scroll"><table><caption>Priemerné ceny pohonných látok v SR, {fuel.week}. týždeň {fuel.year}</caption><thead><tr><th scope="col">Palivo</th><th scope="col">Cena</th><th scope="col">Zmena oproti predchádzajúcemu týždňu</th></tr></thead><tbody>
+{fuel.fuels.map(f => <tr><th scope="row">{f.name}</th><td>{price.format(f.price)} {f.unit}</td><td>{change(f.change)}</td></tr>)}
+</tbody></table></div>
+<p class="note">Zdroj: <a href={fuel.sourceUrl} target="_blank" rel="noopener noreferrer">{fuel.source} ↗</a>. Štatistický úrad zverejňuje nové údaje spravidla v piatok; tabuľku aktualizujeme redakčne.</p>
+</section>
+<section class="panel" aria-labelledby="trip-heading">
+<h2 id="trip-heading">Koľko ma bude stáť cesta?</h2>
+<form id="trip-form">
+<label for="trip-fuel">Palivo</label>
+<select id="trip-fuel">{fuel.fuels.map(f => <option value={String(f.price)}>{f.name} – {price.format(f.price)} {f.unit}</option>)}</select>
+<label for="trip-km">Vzdialenosť (km)</label>
+<input id="trip-km" type="number" min="0" max="100000" step="1" value="200" inputmode="numeric" />
+<label for="trip-cons">Spotreba na 100 km (l alebo kg)</label>
+<input id="trip-cons" type="number" min="0" max="100" step="0.1" value="6.5" inputmode="decimal" />
+<label for="trip-price">Cena za liter alebo kg (€)</label>
+<input id="trip-price" type="number" min="0" max="100" step="0.001" value={String(fuel.fuels[0].price)} inputmode="decimal" />
+</form>
+<p id="trip-result" role="status" aria-live="polite">—</p>
+<p class="note">Cenu môžete prepísať podľa vašej čerpacej stanice. Výpočet nezahŕňa diaľničnú známku, mýto ani parkovanie. Pozrite si aj <a href="/kalkulacky/naklady-na-auto/">celkové náklady na auto</a> a <a href="/auto/porovnanie-nakladov/">porovnanie elektromobilu so spaľovacím autom</a>.</p>
+</section>
+</main>
+<script>
+import { tripFuelCost } from '../../lib/household-energy.mjs';
+const eur = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+const select = document.getElementById('trip-fuel') as HTMLSelectElement;
+const priceInput = document.getElementById('trip-price') as HTMLInputElement;
+const result = document.getElementById('trip-result') as HTMLElement;
+function update() {
+  const r = tripFuelCost({ km: num('trip-km'), per100: num('trip-cons'), price: num('trip-price') });
+  result.textContent = r ? 'Palivo na cestu: ' + eur.format(r.cost) + ' (' + new Intl.NumberFormat('sk-SK').format(r.units) + ' l alebo kg, ' + eur.format(r.perKm) + ' na km).' : 'Zadajte nezáporné hodnoty v povolenom rozsahu.';
+}
+select.addEventListener('change', () => { priceInput.value = select.value; update(); });
+document.getElementById('trip-form')!.addEventListener('input', update);
+update();
+</script>
+<style>.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.65rem;text-align:right;border-bottom:1px solid var(--border,#bbb)}th:first-child{text-align:left}#trip-form label{display:block;font-weight:700;margin:.6rem 0 .3rem}#trip-form input,#trip-form select{width:100%;max-width:24rem}#trip-result{font-size:1.2rem;font-weight:700}</style>
+</Base>

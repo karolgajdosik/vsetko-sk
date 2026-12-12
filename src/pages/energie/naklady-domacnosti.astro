@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Náklady domácnosti na elektrinu a plyn – kalkulačka" description="Spočítajte ročné a mesačné náklady domácnosti na elektrinu a plyn podľa vlastnej spotreby a cenníka dodávateľa. Ako fungujú regulované ceny ÚRSO." updated="12. 12. 2026" sourceLinks={[{ label: 'ÚRSO – Úrad pre reguláciu sieťových odvetví', url: 'https://www.urso.gov.sk/' }]}>
+<main id="obsah" class="wrap main">
+<p class="eyebrow"><a href="/porovnavace/">Porovnávače</a> · Energie</p>
+<h1>Koľko domácnosť zaplatí za elektrinu a plyn</h1>
+<p class="intro">Zadajte ročnú spotrebu z vyúčtovania a ceny z cenníka svojho dodávateľa. Kalkulačka spočíta ročné náklady a primeranú mesačnú zálohu. Údaje sa neukladajú ani neodosielajú.</p>
+<section class="panel" aria-labelledby="energy-input-heading">
+<h2 id="energy-input-heading">Spotreba a ceny</h2>
+<form id="home-energy-form">
+<fieldset><legend>Elektrina</legend>
+<label for="e-kwh">Ročná spotreba (kWh)</label><input id="e-kwh" type="number" min="0" max="1000000" step="1" value="2500" inputmode="numeric" />
+<label for="e-price">Cena za kWh vrátane distribúcie, daní a DPH (€)</label><input id="e-price" type="number" min="0" max="10" step="0.0001" value="0.20" inputmode="decimal" />
+<label for="e-fee">Mesačné fixné poplatky (€)</label><input id="e-fee" type="number" min="0" max="10000" step="0.01" value="8" inputmode="decimal" />
+</fieldset>
+<fieldset><legend>Plyn</legend>
+<label for="g-kwh">Ročná spotreba (kWh, 0 ak plyn nemáte)</label><input id="g-kwh" type="number" min="0" max="1000000" step="1" value="12000" inputmode="numeric" />
+<label for="g-price">Cena za kWh vrátane distribúcie, daní a DPH (€)</label><input id="g-price" type="number" min="0" max="10" step="0.0001" value="0.06" inputmode="decimal" />
+<label for="g-fee">Mesačné fixné poplatky (€)</label><input id="g-fee" type="number" min="0" max="10000" step="0.01" value="10" inputmode="decimal" />
+</fieldset>
+</form>
+<p id="home-energy-result" role="status" aria-live="polite">—</p>
+<div class="table-scroll"><table><caption>Rozpis ročných nákladov</caption><thead><tr><th scope="col">Položka</th><th scope="col">Elektrina</th><th scope="col">Plyn</th></tr></thead><tbody id="home-energy-table"></tbody></table></div>
+<p class="note">Predvolené hodnoty sú len príklad, nie aktuálny cenník. Vzorec: ročná spotreba × cena za kWh + 12 × mesačné fixné poplatky. Spotrebu plynu máte na faktúre v kWh; ak ju poznáte len v m³, prepočítavací koeficient je uvedený vo vyúčtovaní distribútora. Model nepokrýva dvojtarifné sadzby ani zmenu cien počas roka.</p>
+</section>
+<section class="panel" aria-labelledby="regulated-heading">
+<h2 id="regulated-heading">Regulované ceny pre domácnosti</h2>
+<p>Ceny elektriny a plynu pre domácnosti na Slovensku sú regulované. Úrad pre reguláciu sieťových odvetví (ÚRSO) schvaľuje maximálne ceny dodávky aj tarify za distribúciu, prenos a systémové služby. Nové ceny na ďalší rok úrad spravidla rozhoduje koncom predchádzajúceho roka a dodávatelia ich potom zverejnia vo svojich cenníkoch.</p>
+<p>Aktuálnu cenu teda nájdete v cenníku vášho dodávateľa alebo v cenových rozhodnutiach na <a href="https://www.urso.gov.sk/" target="_blank" rel="noopener noreferrer">stránke ÚRSO ↗</a>. Ak porovnávate dve ponuky elektriny, použite <a href="/energie/porovnanie-cien-elektriny/">porovnanie taríf elektriny</a>. Pri zmene dodávateľa pomôže návod <a href="/navody/zmena-dodavatela-energii/">Zmena dodávateľa energií</a>.</p>
+</section>
+</main>
+<script>
+import { householdEnergy } from '../../lib/household-energy.mjs';
+const eur = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+const num = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
+const result = document.getElementById('home-energy-result') as HTMLElement;
+const tbody = document.getElementById('home-energy-table') as HTMLTableSectionElement;
+function update() {
+  const r = householdEnergy({ electricity: { kwh: num('e-kwh'), pricePerKwh: num('e-price'), monthlyFee: num('e-fee') }, gas: { kwh: num('g-kwh'), pricePerKwh: num('g-price'), monthlyFee: num('g-fee') } });
+  tbody.replaceChildren();
+  if (!r) { result.textContent = 'Zadajte nezáporné hodnoty v povolenom rozsahu.'; return; }
+  result.textContent = 'Spolu ' + eur.format(r.yearly) + ' ročne, teda približne ' + eur.format(r.monthly) + ' mesačne.';
+  for (const [label, key] of [['Spotreba', 'variable'], ['Fixné poplatky', 'fixed'], ['Spolu za rok', 'yearly'], ['Mesačne', 'monthly']] as const) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th'); th.scope = 'row'; th.textContent = label; tr.append(th);
+    for (const part of [r.electricity, r.gas]) { const td = document.createElement('td'); td.textContent = eur.format(part[key]); tr.append(td); }
+    tbody.append(tr);
+  }
+}
+document.getElementById('home-energy-form')!.addEventListener('input', update);
+update();
+</script>
+<style>.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.65rem;text-align:right;border-bottom:1px solid var(--border,#bbb)}th:first-child{text-align:left}#home-energy-form fieldset{border:1px solid #8290a544;border-radius:.8rem;margin:0 0 1rem;padding:.8rem 1rem}#home-energy-form label{display:block;font-weight:600;margin:.5rem 0 .25rem}#home-energy-form input{width:100%;max-width:24rem}#home-energy-result{font-size:1.2rem;font-weight:700}</style>
+</Base>
