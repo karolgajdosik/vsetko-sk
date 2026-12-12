@@ -520,3 +520,52 @@ html[data-theme] .orbit-site :is(.auto-hub,.offices) .eyebrow{color:var(--accent
 html[data-theme] .orbit-site :is(.auto-hero-actions,.offices-nav)>a.primary,
 html[data-theme] .orbit-site :is(.auto-pills,.offices-pills) button[aria-pressed=true]{background:#2455ed;border-color:#577df4;color:#fff}
 .orbit-visual picture{display:contents}
+
+/* ===== V10.4: light header and homepage in light mode, lighter dark header, theme toggle on every width ===== */
+html[data-theme=dark] .orbit-site .orbit-header{background:#111b2b;border-bottom-color:#2c3a52}
+html[data-theme=light] .orbit-site .orbit-header{background:#fff;color:#152138;border-bottom:1px solid #dbe3ef;box-shadow:0 1px 10px #1521380d}
+html[data-theme=light] .orbit-site .orbit-header .brand{color:#152138}
+html[data-theme=light] .orbit-site .orbit-header #site-nav a,html[data-theme=light] .orbit-site .orbit-header summary{color:#152138}
+html[data-theme=light] .orbit-site .orbit-header #site-nav a:is(:hover,[aria-current=page]),html[data-theme=light] .orbit-site .orbit-header summary:hover{background:#eaf0ff;color:#123fc0}
+html[data-theme=light] .orbit-site .orbit-header #site-nav .orbit-open-center{border-color:#9fb0cb}
+html[data-theme=light] .orbit-site .orbit-header .orbit-dropdown>div{background:#fff;border-color:#cbd5e5;box-shadow:0 16px 40px #1521381f}
+html[data-theme=light] .orbit-site .orbit-header .mobile-core-links a{background:#eef3fb;color:#152138}
+html[data-theme=light] .orbit-site .orbit-header :is(.mobile-menu-toggle,.mobile-quick-actions button,.access-tools button){color:#152138;background:transparent}
+html[data-theme=light] .orbit-site .orbit-header .access-tools button{border-color:#b9c5d8}
+html[data-theme=light] .orbit-site .orbit-header :is(.access-tools,.mobile-quick-actions) button:hover{background:#eaf0ff}
+html[data-theme=light] .orbit-site .mobile-bottom-nav{background:#fff;border-top-color:#dbe3ef}
+html[data-theme=light] .orbit-site .mobile-bottom-nav a{color:#33445f}
+html[data-theme=light] .orbit-site .mobile-bottom-nav a[href="/ai/"] svg{color:#184bd4}
+@media(max-width:760px){html[data-theme=light] .orbit-site .orbit-header #site-nav{background:#fff;border-color:#cbd5e5;box-shadow:0 18px 40px #1521381f}html[data-theme=light] .orbit-site .orbit-header .orbit-dropdown>div{background:#f3f6fb;box-shadow:none}}
+/* 761–1100 px: font tools stay hidden, but the theme toggle remains available */
+@media(min-width:761px) and (max-width:1100px){.orbit-header .access-tools{display:flex}.orbit-header .access-tools button:not(#theme-toggle){display:none}}
+/* Homepage hero follows the selected theme */
+html[data-theme=light] .orbit-home .orbit-stage{background:radial-gradient(ellipse at 85% 35%,#dbe6ff,transparent 45%),#f2f5fb;color:#152138}
+html[data-theme=light] .orbit-home :is(.orbit-intro h1,.orbit-overview>h2){color:#152138}
+html[data-theme=light] .orbit-home .orbit-intro h1 span{color:#184bd4;-webkit-text-fill-color:#184bd4}
+html[data-theme=light] .orbit-home .orbit-lead{color:#33445f}
+html[data-theme=light] .orbit-home .orbit-privacy{color:#4f6079}
+html[data-theme=light] .orbit-home .orbit-eyebrow{color:#152138;border-left-color:#13a9bd}
+html[data-theme=light] .orbit-home .orbit-visual .hero-art{mix-blend-mode:normal;opacity:.95}
+html[data-theme=light] .orbit-site .orbit-search{background:#fff;border-color:#9fb0cb;box-shadow:0 4px 16px #1521380f}
+html[data-theme=light] .orbit-site .orbit-search>svg{color:#33445f}
+html[data-theme=light] .orbit-site .orbit-search input{color:#152138}
+html[data-theme=light] .orbit-site .orbit-search input::placeholder{color:#5a6b84}
+html[data-theme=light] .orbit-site .orbit-search-wrap .suggestions{background:#fff;color:#152138;border-color:#cbd5e5}
+html[data-theme=light] .orbit-site .orbit-search-wrap .suggestions a{background:#fff;color:#152138}
+html[data-theme=light] .orbit-site .orbit-search-wrap .suggestions a:is(:hover,:focus){background:#eaf0ff}
+html[data-theme=light] .orbit-home .orbit-shortcuts a{background:#fff;color:#152138;border-color:#b9c5d8}
+html[data-theme=light] .orbit-home .orbit-shortcuts a:hover{background:#eaf0ff;border-color:#184bd4}
+html[data-theme=light] .orbit-home .orbit-tile:not(.orbit-household){background:#fff;border-color:#cbd5e5;color:#152138;box-shadow:0 6px 20px #15213810}
+html[data-theme=light] .orbit-home .orbit-tile:not(.orbit-household) :is(h3,p,.orbit-tile-arrow){color:#152138}
+html[data-theme=light] .orbit-home .orbit-steps span{border-color:#13a9bd;color:#152138}
+html[data-theme=light] .orbit-home .orbit-categories{border-color:#cbd5e5}
+html[data-theme=light] .orbit-home .orbit-categories a{color:#152138}
+html[data-theme=light] .orbit-home .orbit-categories a+a{border-color:#cbd5e5}
+html[data-theme=light] .orbit-home .orbit-categories a:hover{color:#184bd4}
+html[data-theme=light] .orbit-site :is(a,button,summary):focus-visible{outline-color:#184bd4}
+/* Theme toggle icons: moon in light mode, sun in dark mode */
+.theme-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.theme-icon-moon{fill:currentColor;stroke-width:1.5}
+html[data-theme=dark] .theme-icon-moon,html:not([data-theme=dark]) .theme-icon-sun{display:none}
+#theme-toggle,#mobile-theme-toggle{display:inline-grid;place-items:center}
