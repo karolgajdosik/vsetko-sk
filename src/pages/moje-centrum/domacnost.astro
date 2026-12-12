@@ -4,12 +4,12 @@ import Base from '../../layouts/Base.astro';
 ---
 <Base title="Osobné centrum domácnosti" description="Prepojené zmluvy, výdavky, povinnosti, dokumenty a životné situácie v súkromnom centre domácnosti.">
 <main class="wrap main household" id="obsah"><MojeCentrumTabs />
-<p class="eyebrow">V9 · Moja domácnosť</p><h1>Osobné centrum domácnosti</h1>
+<p class="eyebrow">Moje centrum · domácnosť</p><h1>Osobné centrum domácnosti</h1>
 <p class="intro">Vaše bývanie, autá, zmluvy a rozpracované situácie na jednom mieste. Údaje zostávajú v tomto prehliadači.</p>
 <nav aria-label="Časti domácnosti" class="actions"><a href="#profile">Profil</a><a href="#duties">Povinnosti</a><a href="#finance">Finančný plán</a><a href="#journeys">Životné situácie</a><a href="#documents">Dokumenty</a><a href="/moje-centrum/zaloha/">Záloha a prenos</a></nav>
 <p>Upozornenia sa zobrazujú pri otvorení centra. Termíny si môžete exportovať cez <a href="/moje-centrum/kalendar/">kalendár</a>. Vymazanie údajov prehliadača odstráni aj dokumenty; pravidelne si ukladajte šifrovanú zálohu.</p>
 <p id="household-status" role="status" aria-live="polite"></p>
-<section class="panel" id="household-setup"><h2>Bezpečne začať s V9</h2><p>Pred prvým uložením vytvoríme a overíme šifrovanú zálohu doterajších údajov. Existujúce zmluvy a prípady sa neprepisujú; centrum ich prepojí s novým profilom. Uložte si stiahnutý súbor a heslo.</p><form id="setup-form"><label>Heslo zálohy (aspoň 12 znakov)<input id="setup-password" type="password" minlength="12" maxlength="1024" required autocomplete="new-password" /></label><label>Zopakovať heslo<input id="setup-repeat" type="password" minlength="12" required autocomplete="new-password" /></label><button type="submit">Zálohovať údaje a aktivovať centrum</button></form></section>
+<section class="panel" id="household-setup"><h2>Bezpečne začať</h2><p>Pred prvým uložením vytvoríme a overíme šifrovanú zálohu doterajších údajov. Existujúce zmluvy a prípady sa neprepisujú; centrum ich prepojí s novým profilom. Uložte si stiahnutý súbor a heslo.</p><form id="setup-form"><label>Heslo zálohy (aspoň 12 znakov)<input id="setup-password" type="password" minlength="12" maxlength="1024" required autocomplete="new-password" /></label><label>Zopakovať heslo<input id="setup-repeat" type="password" minlength="12" required autocomplete="new-password" /></label><button type="submit">Zálohovať údaje a aktivovať centrum</button></form></section>
 <fieldset id="household-workspace" disabled><legend>Moje údaje</legend>
 <section class="panel"><h2>Vyhľadať v osobných údajoch</h2><label>Názov zmluvy, prípadu, situácie alebo dokumentu<input id="household-search" type="search" maxlength="120" /></label><ul id="household-results" aria-live="polite"></ul></section>
 <section class="panel" id="profile"><h2>Profil domácnosti</h2><form id="name-form"><label>Názov domácnosti<input id="household-name" required maxlength="120" /></label><button>Uložiť názov</button></form>

@@ -1,0 +1,24 @@
+---
+// "V skratke" box for section hubs: the same answer-first look as guides (GuideAnswer).
+// Only facts verified on official pages; each hub links the sources it relies on.
+interface Fact { label: string; value: string; href?: string }
+interface Props { facts: Fact[]; checked: string; sources: {label: string; url: string}[]; title?: string }
+const {facts, checked, sources, title = 'V skratke'} = Astro.props;
+---
+<section class="hub-facts" aria-labelledby="hub-facts-heading">
+  <h2 id="hub-facts-heading">{title}</h2>
+  <dl>
+    {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}{fact.href && <> <a href={fact.href}>Podrobne →</a></>}</dd></div>)}
+  </dl>
+  <p class="hub-checked">Overené {checked}: {sources.map((source, i) => <>{i > 0 && ', '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></>)}</p>
+</section>
+<style>
+.hub-facts{margin:1.25rem 0 2rem;padding:1.25rem 1.4rem;border:2px solid var(--accent,#2563eb);border-radius:14px;background:var(--surface)}
+.hub-facts h2{margin:0 0 .8rem;font-size:1.25rem}
+.hub-facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 2rem;margin:0}
+.hub-facts dl>div{display:grid;grid-template-columns:minmax(7.5rem,9rem) 1fr;gap:.25rem 1rem;padding:.6rem 0;border-top:1px solid var(--line,#cbd5e1)}
+.hub-facts dt{font-weight:700}
+.hub-facts dd{margin:0}
+.hub-checked{margin:.8rem 0 0;font-size:.9rem;color:var(--muted,#475569)}
+@media (max-width:520px){.hub-facts{padding:1rem}.hub-facts dl>div{grid-template-columns:1fr;gap:.1rem}}
+</style>

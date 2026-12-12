@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import scenarios from '../data/scenarios.json';
+import HubFacts from '../components/HubFacts.astro';
 const categories = [
   {slug:'praca', title:'Práca a podnikanie', description:'Zamestnanie, podnikanie a praktické finančné rozhodnutia.', tags:['Podnikanie','Financie']},
   {slug:'rodina', title:'Rodina a životné situácie', description:'Narodenie dieťaťa, svadba a pomoc pri náročných životných situáciách.', tags:['Rodina']},
@@ -9,9 +10,16 @@ const categories = [
 ---
 <Base title="Život a vzdelávanie | VŠETKO24.sk" description="Rozcestník pre prácu, rodinu a vzdelávanie na Slovensku.">
   <main class="wrap main" id="obsah">
-    <nav aria-label="Navigácia"><a href="/">Úvod</a> / Život a vzdelávanie</nav>
+    <p class="eyebrow">Práca a rodina · bezplatne</p>
     <h1>Práca, rodina a vzdelávanie</h1>
-    <p>Vyberte si oblasť a pokračujte k existujúcim sprievodcom. Nové návody budeme dopĺňať postupne.</p>
+    <p class="intro">Najdôležitejšie sumy a lehoty hneď hore, podrobný postup v návodoch nižšie.</p>
+    <HubFacts checked="12. 12. 2026" facts={[
+      {label:'Výpovedná doba',value:'1 mesiac pri pomere do 1 roka, inak 2 mesiace, pri organizačných dôvodoch a 5 rokoch 3 mesiace.',href:'/navody/vypoved-a-odstupne/'},
+      {label:'Živnosť',value:'Voľná živnosť online s eID zadarmo, na papieri 7 €.',href:'/navody/zacatie-podnikania/'},
+      {label:'Rodný list',value:'Prvý zadarmo, príde poštou 4. až 5. deň po pôrode, ak rodičia podpísali dohodu o mene.',href:'/navody/rodny-list/'},
+      {label:'Sobáš',value:'Žiadosť na matrike najneskôr 7 dní pred obradom, nový občiansky preukaz do 30 dní.',href:'/navody/sobas-na-slovensku/'},
+      {label:'Príspevok na pohreb',value:'200 €, požiadate do 1 roka od pohrebu.',href:'/navody/vybavenie-po-umrti/'}
+    ]} sources={[{label:'Zákonník práce',url:'https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/'},{label:'slovensko.sk',url:'https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_rodny-list'},{label:'MPSVR SR',url:'https://www.mpsvr.sk/sk/rodina-socialna-pomoc/prispevok-pohreb/'}]} />
     {categories.map(category => {
       const guides = scenarios.filter(s => category.tags.includes(s.category));
       return <section class="panel" id={category.slug} aria-labelledby={category.slug+'-title'}>

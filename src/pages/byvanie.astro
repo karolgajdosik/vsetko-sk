@@ -1,25 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
+import HubFacts from '../components/HubFacts.astro';
+const guides = [
+  { title: 'Kupujem byt', href: '/navody/kupa-bytu/', description: 'Vlastník, ťarchy, zmluva, úschova a vklad do katastra.' },
+  { title: 'Predávam byt', href: '/navody/predaj-bytu/', description: 'List vlastníctva, hypotéka na byte, zmluva a odovzdanie.' },
+  { title: 'Idem do nájmu', href: '/navody/najomna-zmluva/', description: 'Overenie vlastníka, zmluva, protokol a výpovedná lehota.' },
+  { title: 'Overujem nehnuteľnosť', href: '/navody/kataster-vlastnictvo/', description: 'List vlastníctva zadarmo, úradný výpis a plomba.' },
+  { title: 'Beriem prvú hypotéku', href: '/navody/hypoteka-prva-ziadost/', description: 'Limit splátok, rezerva na úrok a písomné ponuky.' },
+  { title: 'Mením dodávateľa energií', href: '/navody/zmena-dodavatela-energii/', description: 'Zmena cez nového dodávateľa a pozor na koniec zmluvy.' }
+];
 const links = [
-  { title: 'Kúpa nehnuteľnosti – kontrolný zoznam', href: '/navody/kupa-bytu/', description: 'Päť krokov od financovania po odovzdanie bytu alebo domu.' },
   { title: 'Celkové náklady na bývanie', href: '/kalkulacky/naklady-na-byvanie/', description: 'Mesačný, ročný a dlhodobý rozpočet vrátane energií a poistenia.' },
-  { title: 'Dostupnosť hypotéky', href: '/kalkulacky/dostupnost-hypoteky/', description: 'Orientačný výpočet dostupnosti bývania.' },
-  { title: 'Porovnanie hypoték', href: '/financie/porovnanie-hypotek/', description: 'Porovnajte splátky a celkové náklady.' },
-  { title: 'Rodinný rozpočet', href: '/kalkulacky/', description: 'Prehľad ďalších kalkulačiek a nástrojov.' }
+  { title: 'Dostupnosť hypotéky', href: '/kalkulacky/dostupnost-hypoteky/', description: 'Koľko vlastných zdrojov a aký úver potrebujete.' },
+  { title: 'Porovnanie hypoték', href: '/financie/porovnanie-hypotek/', description: 'Porovnajte splátky a celkové náklady troch ponúk.' },
+  { title: 'Všetky kalkulačky', href: '/kalkulacky/', description: 'Prehľad ďalších kalkulačiek a nástrojov.' }
 ];
 ---
-<Base title="Bývanie a nehnuteľnosti | VŠETKO24.sk" description="Bývanie na Slovensku: hypotéky, náklady na domácnosť a praktické nástroje.">
+<Base title="Bývanie a nehnuteľnosti | VŠETKO24.sk" description="Bývanie na Slovensku: poplatky za vklad do katastra, výpis z listu vlastníctva, nájom, hypotéka a náklady na domácnosť.">
   <main class="wrap main" id="obsah">
-    <nav aria-label="Navigácia"><a href="/">Úvod</a> / Bývanie</nav>
-    <section class="panel">
-      <h1>Bývanie a nehnuteľnosti</h1>
-      <p>Plánujete kúpu alebo prenájom bývania? Začnite praktickými výpočtami a overenými nástrojmi. Výsledky kalkulačiek sú orientačné.</p>
+    <p class="eyebrow">Bývanie · bezplatne</p>
+    <h1>Bývanie a nehnuteľnosti</h1>
+    <p class="intro">Kúpa, predaj, nájom alebo hypotéka: najdôležitejšie sumy a lehoty hneď hore, podrobný postup v návode.</p>
+    <HubFacts checked="12. 12. 2026" facts={[
+      {label:'Vklad do katastra',value:'50 € elektronicky, 100 € na papieri. Rozhodnutie do 30 dní, zrýchlene do 15 dní.',href:'/navody/kupa-bytu/'},
+      {label:'List vlastníctva',value:'Náhľad zadarmo v CICA, úradný výpis 8 €.',href:'/navody/kataster-vlastnictvo/'},
+      {label:'Výpoveď z nájmu',value:'Najmenej 3 mesiace, od 1. dňa mesiaca po doručení výpovede.',href:'/navody/najomna-zmluva/'},
+      {label:'Limit splátok',value:'Splátky všetkých dlhov najviac 60 % príjmu domácnosti.',href:'/navody/hypoteka-prva-ziadost/'}
+    ]} sources={[{label:'slovensko.sk – prevod nehnuteľnosti',url:'https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_postup-pri-prevode-nehnutelnos'},{label:'ÚGKK SR',url:'https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/'},{label:'NBS',url:'https://nbs.sk/financna-stabilita/nastroje-fs/dsti/'}]} />
+    <section aria-labelledby="byvanie-situacie">
+      <h2 id="byvanie-situacie">Čo práve riešite?</h2>
+      <div class="hub-links">
+        {guides.map(link => <a href={link.href}><strong>{link.title} →</strong><span>{link.description}</span></a>)}
+      </div>
     </section>
     <section aria-labelledby="byvanie-nastroje">
       <h2 id="byvanie-nastroje">Praktické nástroje</h2>
-      <div class="grid">
-        {links.map(link => <article class="panel"><h3><a href={link.href}>{link.title}</a></h3><p>{link.description}</p></article>)}
+      <div class="hub-links">
+        {links.map(link => <a href={link.href}><strong>{link.title} →</strong><span>{link.description}</span></a>)}
       </div>
     </section>
   </main>
 </Base>
+<style>
+.hub-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin:1rem 0 2rem}
+.hub-links a{display:flex;flex-direction:column;gap:.5rem;border:1px solid var(--line,#cbd5e1);border-radius:14px;padding:1.1rem;color:var(--ink);text-decoration:none;background:var(--surface)}
+.hub-links a:hover,.hub-links a:focus-visible{border-color:var(--accent,#2563eb)}
+.hub-links span{line-height:1.5;color:var(--muted,#475569)}
+</style>

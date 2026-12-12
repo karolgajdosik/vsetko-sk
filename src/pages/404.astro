@@ -1,4 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+const links = [
+  {title: 'Čísla roka 2026', href: '/cisla-2026/', description: 'Mzda, dane, materská, PN a poplatky na jednom mieste.'},
+  {title: 'Praktické návody', href: '/navody/', description: 'Sumy, lehoty a postup pre 50 životných situácií.'},
+  {title: 'Kalkulačky', href: '/kalkulacky/', description: 'Čistá mzda, hypotéka, odstupné, materská a ďalšie.'},
+  {title: 'Úrady', href: '/urady/', description: 'Doklady, pobyt, živnosť, kataster a úmrtie.'}
+];
 ---
-<Base title="Stránka sa nenašla" description="Požadovaná stránka na portáli VŠETKO24.sk neexistuje."><main id="obsah" class="wrap main"><p class="eyebrow">Chyba 404</p><h1>Túto stránku sme nenašli</h1><p>Odkaz môže byť neaktuálny alebo adresa obsahuje preklep.</p><p><a class="primary" href="/">Späť na úvodnú stránku →</a></p></main></Base>
+<Base title="Stránka sa nenašla" description="Požadovaná stránka na portáli VŠETKO24.sk neexistuje."><main id="obsah" class="wrap main"><p class="eyebrow">Chyba 404</p><h1>Túto stránku sme nenašli</h1><p class="intro">Odkaz môže byť neaktuálny alebo adresa obsahuje preklep. Skúste vyhľadávanie alebo jednu z týchto stránok.</p>
+<form class="nf-search" action="/hladat/" method="get" role="search"><label for="nf-q">Čo hľadáte?</label><div><input id="nf-q" name="q" type="search" placeholder="Napríklad pas, čistá mzda, prepis auta" autocomplete="off" /><button class="primary" type="submit">Hľadať</button></div></form>
+<div class="nf-links">{links.map(link => <a href={link.href}><strong>{link.title} →</strong><span>{link.description}</span></a>)}</div>
+<p><a href="/">← Späť na úvodnú stránku</a></p></main></Base>
+<style>
+.nf-search{margin:1.5rem 0;max-width:40rem}.nf-search label{display:block;font-weight:700;margin-bottom:.5rem}.nf-search div{display:flex;gap:.6rem;flex-wrap:wrap}.nf-search input{flex:1 1 14rem;min-height:48px;padding:.6rem .8rem;font:inherit;border:1px solid #94a3b8;border-radius:.6rem}.nf-search button{min-height:48px}
+.nf-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;margin:1.5rem 0}
+.nf-links a{display:flex;flex-direction:column;gap:.5rem;border:1px solid var(--line,#cbd5e1);border-radius:14px;padding:1.1rem;color:var(--ink);text-decoration:none;background:var(--surface)}
+.nf-links a:hover,.nf-links a:focus-visible{border-color:var(--accent,#2563eb)}.nf-links span{color:var(--muted,#475569);line-height:1.5}
+</style>
