@@ -1,6 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
 import integrations from '../../data/integrations.json';
-const labels={ready:'Pripravené na integráciu','key-required':'Vyžaduje API kľúč',evaluate:'V preverovaní'};
+const tools = [
+  {title: 'Výmenné kurzy ECB', href: '/data/kurzy/', description: 'Referenčné kurzy eura k iným menám, nie kurzy bánk.'},
+  {title: 'Firma podľa IČO', href: '/data/firmy/', description: 'Názov, adresa a právna forma z registra právnických osôb.'},
+  {title: 'Nabíjacie stanice', href: '/data/nabijacky/', description: 'Mapa staníc s filtrom AC a DC.'},
+  {title: 'Slovensko v číslach', href: '/data/ukazovatele/', description: 'Obyvateľstvo, HDP a ďalšie ročné ukazovatele.'},
+  {title: 'Hypotéky a sadzby NBS', href: '/data/hypoteky-nbs/', description: 'Úrokové miery z nových úverov a ceny bytov.'},
+  {title: 'STATdata', href: '/data/statdata/', description: 'Oficiálna databáza Štatistického úradu SR.'}
+];
 ---
-<Base title="Dáta a API" description="Prehľad zdrojov otvorených údajov pre VŠETKO24.sk."><main class="wrap main" id="obsah"><p class="eyebrow">Otvorené dáta</p><h1>Dáta a API</h1><p class="intro">Budujeme prepojenie na dôveryhodné dátové zdroje. Uvedenie zdroja neznamená, že už poskytujeme živé údaje.</p><p><a class="primary" href="/data/kurzy/">Zobraziť referenčné kurzy ECB →</a></p><p><a class="primary" href="/data/firmy/">Vyhľadať firmu podľa IČO →</a></p><p><a class="primary" href="/data/nabijacky/">Mapa nabíjacích staníc →</a></p><p><a class="primary" href="/data/ukazovatele/">Slovensko v číslach →</a></p><p><a class="primary" href="/data/hypoteky-nbs/">Hypotéky a sadzby NBS →</a></p><p><a class="primary" href="/data/statdata/">STATdata – oficiálne štatistiky →</a></p><div class="list">{integrations.map(item=><article class="article"><span class="tag">{item.category} · {labels[item.status]}</span><h2>{item.title}</h2><p>{item.note}</p><p>Zdroj: <a href={item.url} target="_blank" rel="noopener noreferrer">{item.provider} ↗</a></p></article>)}</div></main></Base>
+<Base title="Dáta a API" description="Živé údaje zo Slovenska: kurzy ECB, firmy podľa IČO, nabíjacie stanice, sadzby NBS a štatistiky.">
+<main class="wrap main" id="obsah">
+<p class="eyebrow">Otvorené dáta · bezplatne</p><h1>Dáta a API</h1>
+<p class="intro">Údaje priamo z oficiálnych a otvorených zdrojov. Vyberte, čo potrebujete zistiť.</p>
+<div class="hub-links">{tools.map(link => <a href={link.href}><strong>{link.title} →</strong><span>{link.description}</span></a>)}</div>
+<section class="panel" aria-labelledby="data-zdroje"><h2 id="data-zdroje">Zdroje údajov</h2>
+<ul>{integrations.map(item => <li><strong>{item.title}</strong> – <a href={item.url} target="_blank" rel="noopener noreferrer">{item.provider} ↗</a>. {item.note}</li>)}</ul>
+</section>
+</main></Base>
+<style>
+.hub-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin:1.5rem 0 2rem}
+.hub-links a{display:flex;flex-direction:column;gap:.5rem;border:1px solid var(--line,#cbd5e1);border-radius:14px;padding:1.1rem;color:var(--ink);text-decoration:none;background:var(--surface)}
+.hub-links a:hover,.hub-links a:focus-visible{border-color:var(--accent,#2563eb)}
+.hub-links span{line-height:1.5;color:var(--muted,#475569)}
+.panel ul{line-height:1.7;padding-left:1.2rem}
+</style>

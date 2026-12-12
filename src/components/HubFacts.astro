@@ -19,6 +19,7 @@ const {facts, checked, sources, title = 'V skratke'} = Astro.props;
 .hub-facts dl>div{display:grid;grid-template-columns:minmax(7.5rem,9rem) 1fr;gap:.25rem 1rem;padding:.6rem 0;border-top:1px solid var(--line,#cbd5e1)}
 .hub-facts dt{font-weight:700}
 .hub-facts dd{margin:0}
+.hub-facts dd a{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .hub-checked{margin:.8rem 0 0;font-size:.9rem;color:var(--muted,#475569)}
 @media (max-width:520px){.hub-facts{padding:1rem}.hub-facts dl>div{grid-template-columns:1fr;gap:.1rem}}
 </style>
