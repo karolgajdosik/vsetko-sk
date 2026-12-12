@@ -67,6 +67,6 @@ Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušn
 ## Prevádzka
 
 - `production-api-health.yml` denne kontroluje produkciu a otvára issues „Production API health check failing“ a „Production UI health check failing“. Výpadky externých API (ECB, World Bank, RPO, Open Charge Map) môžu byť prechodné.
-- AI asistent (`/api/assistant`) beží iba s Cloudflare bindingom `AI`; bez neho vracia 503. Podrobnosti v `docs/AI-ASSISTANT-V3.8.md`.
+- AI asistent (`/api/assistant`) beží iba s Cloudflare bindingom `AI`; bez neho vracia 503. Podrobnosti v `docs/AI-ASSISTANT-V3.8.md`. Voliteľný väčší model (`AI_MODEL`), Vectorize (`VECTORIZE`), overenie Search Console a partnerské odkazy (`src/data/partners.json`) popisuje `docs/RAST-A-AI-NASTAVENIA.md`.
 - Repozitár nesmie obsahovať heslá, tokeny ani kľúče. Premenné patria do nastavení Cloudflare.
 - Nemeň DNS, MX, nastavenia Cloudflare ani viditeľnosť repozitára bez výslovného súhlasu vlastníka.
