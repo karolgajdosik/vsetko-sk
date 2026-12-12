@@ -1,0 +1,26 @@
+name: AI assistant vector index
+# Refreshes the optional Vectorize index after content changes. Does nothing until the repository
+# secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are set (see docs/AI-ASSISTANT-VECTORIZE.md).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'functions/api/assistant-catalog.mjs'
+      - 'scripts/build-vector-index.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Upload vectors
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VECTORIZE_INDEX: ${{ vars.VECTORIZE_INDEX }}
+        run: node scripts/build-vector-index.mjs

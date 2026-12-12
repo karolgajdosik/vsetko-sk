@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import partners from '../../data/partners.json';
+import { validPartner, PARTNER_CATEGORIES } from '../../lib/partners.mjs';
+const active = (partners as unknown[]).filter(validPartner) as { id: string; name: string; category: keyof typeof PARTNER_CATEGORIES; network?: string }[];
+---
+<Base title="Partnerské odkazy" description="Ako VŠETKO24.sk označuje partnerské (affiliate) odkazy, čo za ne dostáva a prečo neovplyvňujú obsah návodov, kalkulačiek ani poradie ponúk.">
+<main class="wrap main" id="obsah">
+  <p class="eyebrow">Transparentnosť</p>
+  <h1>Partnerské odkazy</h1>
+  <section class="panel">
+    <h2>Ako to funguje</h2>
+    <p>Pri niektorých porovnaniach (poistenie, energie, hypotéky, sporenie) môžeme zobraziť odkazy na ponuky partnerov. Ak cez taký odkaz uzavriete zmluvu, partner nám môže zaplatiť províziu. Pre vás sa cena nemení.</p>
+    <ul>
+      <li>Partnerské odkazy sú vždy označené ako <strong>Reklama · partnerské odkazy</strong> a sú oddelené od textu návodu.</li>
+      <li>Obsah návodov, kalkulačky ani poradie ponúk nezávisia od provízie. Oficiálne zdroje uvádzame aj vtedy, keď na nich nič nezarábame.</li>
+      <li>Portál kvôli partnerom nepridáva sledovacie skripty ani reklamné cookies. Po kliknutí na odkaz sa uplatňujú podmienky a cookies partnera alebo affiliate siete na ich stránke.</li>
+      <li>Nepoužívame reklamné bannery.</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Aktuálni partneri</h2>
+    {active.length ? <ul>{active.map(p => <li>{p.name} ({PARTNER_CATEGORIES[p.category]}{p.network ? ', cez ' + p.network : ''})</li>)}</ul> : <p>Momentálne nemáme žiadnych partnerov. Všetky odkazy na portáli sú nekomerčné.</p>}
+  </section>
+</main>
+</Base>

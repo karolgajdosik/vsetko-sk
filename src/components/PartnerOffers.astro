@@ -1,0 +1,19 @@
+---
+import partners from '../data/partners.json';
+import { partnersFor, PARTNER_CATEGORIES } from '../lib/partners.mjs';
+const { category } = Astro.props;
+const offers = partnersFor(partners, category);
+---
+{offers.length > 0 && (
+  <section class="panel partner-offers" aria-labelledby={'partneri-' + category}>
+    <p class="partner-label">Reklama · partnerské odkazy</p>
+    <h2 id={'partneri-' + category}>Ponuky partnerov: {PARTNER_CATEGORIES[category]}</h2>
+    <p class="note">Za uzavretie zmluvy cez tieto odkazy môžeme dostať províziu. Obsah návodov, kalkulačiek ani poradie ponúk to neovplyvňuje a ponuky si vždy porovnajte aj sami. <a href="/partnerske-odkazy/">Ako fungujú partnerské odkazy</a></p>
+    <ul>{offers.map(p => <li><a href={p.url} rel="sponsored noopener noreferrer" target="_blank"><strong>{p.name}</strong>: {p.title} ↗</a><br /><span class="note">{p.description}</span></li>)}</ul>
+  </section>
+)}
+<style>
+.partner-offers{border-style:dashed}
+.partner-label{margin:0 0 .3rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#667085)}
+.partner-offers ul{padding-left:1.2rem;line-height:1.7}
+</style>

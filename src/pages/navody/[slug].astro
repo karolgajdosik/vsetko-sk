@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ContentTrust from '../../components/ContentTrust.astro';
+import PartnerOffers from '../../components/PartnerOffers.astro';
+import {GUIDE_PARTNER_CATEGORY} from '../../lib/partners.mjs';
 import {photoFor} from '../../lib/editorial-photos.mjs';
 import guides from '../../data/guides.json';
 import guideDetails from '../../data/guide-details.json';
@@ -122,6 +124,7 @@ const jsonLd={
 {guide.detail?.screenGuide && <section class="panel" id="online"><h2>Navigácia na oficiálnom portáli</h2><p>Nasledujúce kroky sú textovou navigáciou na odkazované externé stránky. Rozloženie obrazoviek externého portálu sa môže meniť; aktuálny formulár si vždy pozrite na oficiálnej stránke.</p><ol class="guide-online">{guide.detail.screenGuide.map(item=><li><h3>{item.title}</h3><p>{item.instruction}</p><a href={item.url} target="_blank" rel="noopener noreferrer">Externá stránka: {item.title} ↗</a></li>)}</ol></section>}
 {guide.detail && <section class="panel" id="pozor"><h2>Najčastejšie chyby a upozornenia</h2><ul>{guide.detail.pitfalls.map(x=><li>{x}</li>)}</ul><p class="muted">Obrazové návody doplníme až po overení aktuálnej podoby oficiálnych obrazoviek. Nezobrazujeme fiktívne screenshoty.</p></section>}
 {guide.practical?.length > 0 && <section class="panel" id="prakticke-tipy"><h2>Praktické rady pred rozhodnutím</h2>{guide.practical.map(item=><article><h3>{item.title}</h3><p>{item.body}</p></article>)}</section>}
+{GUIDE_PARTNER_CATEGORY[guide.slug] && <PartnerOffers category={GUIDE_PARTNER_CATEGORY[guide.slug]} />}
 <ContentTrust updated={guide.updated} verification={guide.verification} sourceNote={guide.sourceNote} sources={[guide.source, ...detailLinks]} steps={guide.steps.length} detailedSteps={guide.detail?.detailed?.length || 0} />
 {relatedGuides.length > 0 && <section class="panel" id="suvisiace-navody" aria-labelledby="suvisiace-navody-heading">
   <h2 id="suvisiace-navody-heading">Súvisiace praktické návody</h2>
