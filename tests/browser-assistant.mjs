@@ -98,7 +98,7 @@ try{
      await goal.selectOption('home');
      assert.equal(await plan.locator('li').count(), 5);
      await plan.getByRole('checkbox').first().check();
-     const tools = ['/sprievodca/kupa-bytu/', '/financie/porovnanie-hypotek/', '/kupa-nehnutelnosti/'];
+     const tools = ['/navody/kupa-bytu/', '/financie/porovnanie-hypotek/', '/navody/kataster-vlastnictvo/'];
      for (const path of tools) {
        await plan.locator('a[href="' + path + '"]').click();
        await page.waitForURL(url => url.pathname === path);

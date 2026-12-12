@@ -1,20 +1,25 @@
 ---
 // Shared tab bar for all personal tools under /moje-centrum/.
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
-const tabs: [string, string][] = [
+// V11: only the tools people actually use stay in the main bar; the rest is listed on /moje-centrum/.
+const mainTabs: [string, string][] = [
   ['/moje-centrum/', 'Prehľad'],
-  ['/moje-centrum/kalendar/', 'Kalendár'],
-  ['/moje-centrum/dokumenty/', 'Dokumenty'],
-  ['/moje-centrum/situacie/', 'Situácie'],
+  ['/moje-centrum/kalendar/', 'Termíny'],
   ['/moje-centrum/zmluvy/', 'Zmluvy'],
+  ['/moje-centrum/dokumenty/', 'Dokumenty'],
+  ['/moje-centrum/zaloha/', 'Záloha'],
+];
+const moreTabs: [string, string][] = [
+  ['/moje-centrum/situacie/', 'Situácie'],
   ['/moje-centrum/domacnost/', 'Domácnosť'],
   ['/moje-centrum/uspory/', 'Úspory'],
   ['/moje-centrum/plan/', 'Plán'],
   ['/moje-centrum/rozhodovanie/', 'Rozhodovanie'],
   ['/moje-centrum/kontrolne-zoznamy/', 'Kontrolné zoznamy'],
-  ['/moje-centrum/zaloha/', 'Záloha'],
 ];
 const isCurrent = (href: string) => href === '/moje-centrum/' ? path === href : path.startsWith(href);
+const extra = moreTabs.find(([href]) => isCurrent(href));
+const tabs = extra ? [...mainTabs, extra] : mainTabs;
 ---
 <nav class="mc-tabs" aria-label="Moje centrum">
   <ul>{tabs.map(([href, label]) => <li><a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a></li>)}</ul>

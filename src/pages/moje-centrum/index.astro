@@ -16,7 +16,7 @@ import scenarios from '../../data/scenarios.json';
 <h2>Moje úlohy</h2><p class="muted">Zostavte si vlastný zoznam. Hotové úlohy môžete označiť alebo odstrániť.</p>
 <form id="task-form" class="inline-form"><label for="task-name">Nová úloha</label><div class="fields"><input id="task-name" maxlength="120" required placeholder="Napr. vybaviť nový občiansky preukaz" /><button type="submit">Pridať úlohu</button></div></form>
 <p id="task-count" role="status" aria-live="polite"></p><ul id="task-list" class="task-list"></ul>
-<div class="recommend"><h3>Pridať si úlohu podľa životnej situácie</h3><div class="scenario-grid">{scenarios.slice(0,9).map(s=><button type="button" class="scenario-add" data-title={s.title}>+ {s.title}</button>)}</div><p><a href="/sprievodca/">Všetky životné situácie →</a></p></div>
+<div class="recommend"><h3>Pridať si úlohu podľa životnej situácie</h3><div class="scenario-grid">{scenarios.slice(0,9).map(s=><button type="button" class="scenario-add" data-title={s.title}>+ {s.title}</button>)}</div><p><a href="/navody/">Všetky životné situácie →</a></p></div>
 </section>
 <section id="terminy" class="panel tool">
 <h2>Dôležité termíny</h2><p class="muted">Súkromný prehľad dátumov. Termíny zobrazujeme podľa dátumu; neposielame automatické upozornenia ani e-maily.</p>
@@ -57,6 +57,7 @@ import scenarios from '../../data/scenarios.json';
 <div class="actions"><button id="export-data" type="button">Stiahnuť zálohu JSON</button><label class="import-label" for="import-data">Obnoviť zo zálohy</label><input id="import-data" type="file" accept=".json,application/json" /><button id="clear-data" type="button" class="danger">Vymazať moje údaje</button></div>
 <p id="data-status" role="status" aria-live="polite"></p>
 </section>
+<section class="panel" id="dalsie-nastroje" aria-labelledby="dalsie-nastroje-heading"><h2 id="dalsie-nastroje-heading">Ďalšie nástroje</h2><p><a href="/moje-centrum/situacie/">Situácie</a> · <a href="/moje-centrum/domacnost/">Domácnosť</a> · <a href="/moje-centrum/uspory/">Úspory</a> · <a href="/moje-centrum/plan/">Plán</a> · <a href="/moje-centrum/rozhodovanie/">Rozhodovanie</a> · <a href="/moje-centrum/kontrolne-zoznamy/">Kontrolné zoznamy</a></p></section>
 </main>
 <script>
 type Task={id:string,title:string,done:boolean};

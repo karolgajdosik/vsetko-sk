@@ -31,11 +31,6 @@ test('AI chat renders only allowlisted official sources using a shared URL valid
  assert.ok(!source.includes("source.url.startsWith('https://www.slovensko.sk/')"),'Old single-domain filter must not hide verified NBS and justice.gov.sk links');
 });
 
-test('suite uses local ISO dates instead of locale-specific date strings',()=>{
- const source=read('src/pages/nastroje/[slug].astro');
- assert.match(source,/function localDateISO\(/);
- assert.doesNotMatch(source,/toLocaleDateString\('en-CA'\)/);
-});
 test('header contains discovery and tools menus and versioned CSS assets',()=>{
  const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.equal((source.match(/class="orbit-dropdown"/g) || []).length, 2);
@@ -56,7 +51,7 @@ test('mobile navigation provides five direct functional section links',()=>{
  const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.match(source,/class="mobile-bottom-nav"/);
  assert.match(source,/class="mobile-quick-actions"/);
- for(const href of ['/sluzby/','/kalkulacky/','/ai/','/navody/','/moje-centrum/'])assert.ok(source.includes('href="'+href+'"'));
+ for(const href of ['/cisla-2026/','/kalkulacky/','/ai/','/navody/','/moje-centrum/'])assert.ok(source.includes('href="'+href+'"'));
  const css=read('public/site.css');
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(css,/\.mobile-bottom-nav/);

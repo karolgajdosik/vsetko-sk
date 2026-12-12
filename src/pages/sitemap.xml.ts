@@ -1,12 +1,9 @@
 import type { APIRoute } from 'astro';
 import guides from '../data/guides.json';
 import calculators from '../data/calculators.json';
-import scenarios from '../data/scenarios.json';
-import hubs from '../data/hubs.json';
-import tools from '../data/suite-tools.json';
 import search from '../data/search.json';
 
-const paths = ['/moje-centrum/situacie/', '/moje-centrum/uspory/', '/moje-centrum/zaloha/', '/', '/sluzby/', '/ai/', '/moje-centrum/kalendar/', '/moje-centrum/', '/moje-centrum/dokumenty/', '/hladat/', ...hubs.map(h=>`/sluzby/${h.slug}/`), ...tools.map(t=>`/nastroje/${t.slug}/`), '/financie/', '/auto/', '/urady/', '/o-projekte/', '/kontakt/', '/ochrana-sukromia/', '/kalkulacky/', '/navody/', '/financie/porovnanie-hypotek/', '/auto/porovnanie-nakladov/', '/kalkulacky/naklady-na-auto/', '/sprievodca/', '/data/', '/data/kurzy/', '/data/firmy/', '/data/nabijacky/', '/data/ukazovatele/', '/data/hypoteky-nbs/', '/data/statdata/', '/pristupnost/', ...scenarios.map(s=>`/sprievodca/${s.slug}/`),...calculators.map(t=>`/kalkulacky/${t.slug}/`),...guides.map(g=>`/navody/${g.slug}/`)];
+const paths = ['/moje-centrum/situacie/', '/moje-centrum/uspory/', '/moje-centrum/zaloha/', '/', '/ai/', '/moje-centrum/kalendar/', '/moje-centrum/', '/moje-centrum/dokumenty/', '/hladat/', '/financie/', '/auto/', '/urady/', '/o-projekte/', '/kontakt/', '/ochrana-sukromia/', '/kalkulacky/', '/navody/', '/financie/porovnanie-hypotek/', '/auto/porovnanie-nakladov/', '/kalkulacky/naklady-na-auto/', '/navody/', '/data/', '/data/kurzy/', '/data/firmy/', '/data/nabijacky/', '/data/ukazovatele/', '/data/hypoteky-nbs/', '/data/statdata/', '/pristupnost/',...calculators.map(t=>`/kalkulacky/${t.slug}/`),...guides.map(g=>`/navody/${g.slug}/`)];
 // Every static .astro page is included automatically so new pages cannot be forgotten.
 const staticPages = Object.keys(import.meta.glob('./**/*.astro'))
   .filter(file => !file.includes('[') && !/\/404\.astro$/.test(file))
