@@ -107,25 +107,25 @@ const status = document.querySelector<HTMLElement>('#ai-path-status')!;
 const resetPath = document.querySelector<HTMLButtonElement>('#ai-path-reset')!;
 const paths: Record<string, [string, string][]> = {
   home: [
-    ["Prejdite si postup kúpy bytu","/sprievodca/kupa-bytu/"],
+    ["Prejdite si postup kúpy bytu","/navody/kupa-bytu/"],
+    ["Skontrolujte list vlastníctva a ťarchy","/navody/kataster-vlastnictvo/"],
     ["Stanovte si vlastný rozpočet","/moje-centrum/#rozpocet"],
     ["Porovnajte hypotéky","/financie/porovnanie-hypotek/"],
     ["Spočítajte celkové náklady na bývanie","/kalkulacky/naklady-na-byvanie/"],
-    ["Skontrolujte kroky pred kúpou nehnuteľnosti","/kupa-nehnutelnosti/"],
   ],
   car: [
-    ["Prejdite si postup kúpy auta","/sprievodca/nove-auto/"],
+    ["Prejdite si postup kúpy auta","/navody/kontrola-vozidla-pred-kupou/"],
     ["Porovnajte náklady vozidiel","/auto/porovnanie-nakladov/"],
     ["Pripravte si podklady na prepis auta","/navody/prepis-auta/"],
   ],
   documents: [
-    ["Prejdite si postup pri strate dokladu","/sprievodca/strata-obcianskeho/"],
-    ["Prejdite kontrolný zoznam pri strate dokladov","/strata-dokladov/"],
+    ["Prejdite si postup pri strate dokladu","/navody/strata-obcianskeho-preukazu/"],
+    ["Pozrite si poplatky a lehoty roka 2026","/cisla-2026/"],
     ["Zapíšte si vlastný termín","/moje-centrum/kalendar/"],
   ],
   business: [
-    ["Prejdite si sprievodcu založením živnosti","/sprievodca/zivnost/"],
-    ["Otvorte kontrolný zoznam k založeniu živnosti","/zalozenie-zivnosti/"],
+    ["Prejdite si postup založenia živnosti","/navody/zacatie-podnikania/"],
+    ["Spočítajte si odvody živnostníka","/kalkulacky/odvody-szco/"],
     ["Overte údaje firmy podľa IČO","/data/firmy/"],
   ],
   budget: [

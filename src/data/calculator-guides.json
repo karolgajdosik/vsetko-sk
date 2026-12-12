@@ -310,7 +310,7 @@
       },
       {
         "label": "Sprievodca: plánujem cestu",
-        "url": "/sprievodca/dovolenka/"
+        "url": "/navody/vymena-cestovneho-pasu/"
       }
     ],
     "labels": [
@@ -542,7 +542,7 @@
     "related": [
       {
         "label": "Servisný denník auta",
-        "url": "/nastroje/auto-ev/"
+        "url": "/auto/moje-auto/"
       },
       {
         "label": "Návod: príprava na STK",

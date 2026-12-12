@@ -11,5 +11,5 @@ test('category hub has accessible sections and uses real scenario slugs',()=>{
 });
 test('unpublished education content is not represented as a finished guide',()=>{
   assert.match(file,/Prvé návody sa pripravujú/);
-  assert.match(file,/\/sprievodca\//);
+  assert.match(file,/\/navody\//);
 });

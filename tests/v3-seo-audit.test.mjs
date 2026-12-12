@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 
 const source = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('sitemap includes dynamic guides, calculators and life situations', () => {
+test('sitemap includes dynamic guides and calculators', () => {
   const sitemap = source('src/pages/sitemap.xml.ts');
   assert.match(sitemap, /guides\.map\(g=>`\/navody\/\$\{g\.slug\}\/`\)/);
   assert.match(sitemap, /calculators\.map\(t=>`\/kalkulacky\/\$\{t\.slug\}\/`\)/);
-  assert.match(sitemap, /scenarios\.map\(s=>`\/sprievodca\/\$\{s\.slug\}\/`\)/);
+  assert.doesNotMatch(sitemap, /\/sprievodca\//);
   assert.match(sitemap, /application\/xml; charset=utf-8/);
 });
 

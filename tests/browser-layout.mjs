@@ -56,7 +56,7 @@ try {
  }
  for(const width of [320,375,430,768,1024]){
   const page=await browser.newPage({viewport:{width,height:850}});
-  for(const route of ['/sluzby/','/kalkulacky/','/navody/','/sprievodca/','/moje-centrum/','/financie/','/auto/','/urady/','/ai/','/hladat/']){
+  for(const route of ['/cisla-2026/','/kalkulacky/','/navody/','/byvanie/','/moje-centrum/','/financie/','/auto/','/urady/','/ai/','/hladat/']){
    const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
    assert.equal(response.status(),200,`Broken page ${route}`);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);

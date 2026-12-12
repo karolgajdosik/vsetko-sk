@@ -14,7 +14,7 @@ export const VALUE_FIELDS = {
 };
 export const CASE_TEMPLATES = {
  car: { title: 'Kúpa auta', steps: [
-  { id:'guide', title:'Príprava na kúpu auta', href:'/sprievodca/nove-auto/' },
+  { id:'guide', title:'Príprava na kúpu auta', href:'/navody/kontrola-vozidla-pred-kupou/' },
   { id:'budget', title:'Dopad na rozpočet domácnosti', href:'/financie/prehlad/' },
   { id:'costs', title:'Náklady na prevádzku auta', href:'/kalkulacky/naklady-na-auto/' },
   { id:'checklist', title:'Kontrola vozidla pred kúpou', href:'/navody/kontrola-vozidla-pred-kupou/' },
@@ -24,12 +24,12 @@ export const CASE_TEMPLATES = {
   { id:'vehicle', title:'Začať evidenciu prevádzky auta', href:'/auto/moje-auto/' },
  ] },
  home: { title: 'Kúpa bývania', steps: [
-  { id:'guide', title:'Postup kúpy bývania', href:'/sprievodca/kupa-bytu/' },
+  { id:'guide', title:'Postup kúpy bývania', href:'/navody/kupa-bytu/' },
   { id:'budget', title:'Zostaviť rozpočet domácnosti', href:'/financie/prehlad/' },
   { id:'loan', title:'Prepočítať splátku úveru', href:'/kalkulacky/splatka-uveru/' },
   { id:'compare', title:'Porovnať ponuky hypoték', href:'/financie/porovnanie-hypotek/' },
   { id:'costs', title:'Celkové náklady na bývanie', href:'/kalkulacky/naklady-na-byvanie/' },
-  { id:'checklist', title:'Kontrolný zoznam pred kúpou', href:'/kupa-nehnutelnosti/' },
+  { id:'checklist', title:'Kontrolný zoznam pred kúpou', href:'/navody/kupa-bytu/' },
   { id:'documents', title:'Pripraviť žiadosť alebo protokol', href:'/moje-centrum/dokumenty/' },
   { id:'calendar', title:'Uložiť vlastný termín', href:'/moje-centrum/kalendar/' },
  ] },

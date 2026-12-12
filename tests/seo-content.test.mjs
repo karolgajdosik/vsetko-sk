@@ -25,7 +25,7 @@ test('meta description overrides point at real pages and have a useful length', 
     if (parts.length === 0) return existsSync('src/pages/index.astro');
     const [section, slug] = parts;
     if (parts.length === 1) return existsSync(`src/pages/${section}.astro`) || existsSync(`src/pages/${section}/index.astro`);
-    const dynamic = {navody: 'guides', kalkulacky: 'calculators', sprievodca: 'scenarios', sluzby: 'hubs', nastroje: 'suite-tools'}[section];
+    const dynamic = {navody: 'guides', kalkulacky: 'calculators'}[section];
     if (dynamic && json(`src/data/${dynamic}.json`).some(item => item.slug === slug)) return true;
     return existsSync(`src/pages/${section}/${slug}.astro`);
   };

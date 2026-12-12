@@ -17,7 +17,7 @@ const categories = [
       return <section class="panel" id={category.slug} aria-labelledby={category.slug+'-title'}>
         <h2 id={category.slug+'-title'}>{category.title}</h2>
         <p>{category.description}</p>
-        {guides.length ? <ul>{guides.map(guide => <li><a href={'/sprievodca/'+guide.slug+'/'}>{guide.title}</a> – {guide.description}</li>)}</ul> : <p>Prvé návody sa pripravujú. Zatiaľ môžete použiť <a href="/sprievodca/">existujúcich sprievodcov</a>.</p>}
+        {guides.length ? <ul>{guides.map(guide => <li><a href={'/navody/'+guide.guides[0]+'/'}>{guide.title}</a> – {guide.description}</li>)}</ul> : <p>Prvé návody sa pripravujú. Zatiaľ môžete použiť <a href="/navody/">existujúcich sprievodcov</a>.</p>}
       </section>;
     })}
   </main>
