@@ -39,7 +39,7 @@ export async function checkV10Design(browser, origin) {
           }));
           assert.ok(info.overflow <= 1, `${route} ${theme} ${width}: overflow ${info.overflow}`);
           assert.equal(info.body, 'v10.2', `${route}: wrong release`);
-          assert.equal(info.header, 'rgb(7, 12, 20)', `${route}: shared header color`);
+          assert.equal(info.header, theme === 'dark' ? 'rgb(17, 27, 43)' : 'rgb(255, 255, 255)', `${route} ${theme}: shared header color follows theme`);
           assert.ok(info.headerHeight < 110, `${route} ${width}: header too tall`);
           assert.equal(info.headings, 1, `${route}: heading landmark`);
         }
