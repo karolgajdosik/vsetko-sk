@@ -15,9 +15,11 @@ const fields = [
 ---
 <Base title="Celkové výdavky na bývanie – kalkulačka" description="Vypočítajte mesačné, ročné a dlhodobé výdavky na bývanie vrátane energií, správy, poistenia a jednorazových poplatkov.">
   <main class="wrap main" id="obsah">
-    <p class="eyebrow">Bývanie · Bezplatná kalkulačka</p>
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Náklady na bývanie</nav>
+    <p class="eyebrow">Bývanie · bezplatne</p>
     <h1>Koľko vás skutočne stojí bývanie?</h1>
-    <p>Samotné nájomné alebo splátka hypotéky nie sú celý mesačný rozpočet. Doplňte energie, správu, poistenie a ďalšie náklady. Výpočet prebieha iba vo vašom prehliadači, bez registrácie a ukladania údajov.</p>
+    <p class="intro">Samotné nájomné alebo splátka hypotéky nie sú celý mesačný rozpočet. Doplňte energie, správu, poistenie a ďalšie náklady. Výpočet prebieha iba vo vašom prehliadači, bez registrácie a ukladania údajov.</p>
+    <section class="panel" aria-labelledby="housing-input-title"><h2 id="housing-input-title">Vaše údaje</h2>
     <form id="housing-form" class="housing-form" novalidate>
       <div class="housing-fields">
         {fields.map(field => <div class="housing-field">
@@ -32,8 +34,9 @@ const fields = [
       <button type="reset" class="housing-reset">Obnoviť predvolené hodnoty</button>
       <p id="housing-error" role="alert" hidden>Skontrolujte vstupy. Výdavky musia byť nezáporné čísla a obdobie celé číslo od 1 do 30 rokov.</p>
     </form>
+    </section>
     <section aria-labelledby="housing-results-title" class="housing-results">
-      <h2 id="housing-results-title">Váš prehľad výdavkov</h2>
+      <h2 id="housing-results-title">Výsledok</h2>
       <div class="housing-results-grid" aria-live="polite">
         <div class="housing-result"><small>Bežné mesačné výdavky</small><strong id="housing-regular">—</strong></div>
         <div class="housing-result"><small>Mesačný priemer vrátane jednorazových výdavkov</small><strong id="housing-monthly">—</strong></div>
@@ -77,10 +80,13 @@ const fields = [
       <p><strong>Upozornenie:</strong> Toto je model peňažných výdavkov domácnosti, nie investičný výpočet návratnosti nehnuteľnosti. Pri hypotéke zahŕňa aj splácanie istiny, hoci tým vzniká vlastnícky podiel. Nezahŕňa zmeny sadzieb, infláciu, zhodnotenie nehnuteľnosti ani prípadné daňové úľavy. Nedávajte jeden výdavok do viacerých polí.</p>
       <p>Ďalšie nástroje: <a href="/financie/porovnanie-hypotek/">Porovnanie hypoték</a> · <a href="/byvanie/">Bývanie a nehnuteľnosti</a>. Viac o kategóriách nákladov: <a href="https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-slovakia_en" target="_blank" rel="noopener noreferrer">EURES – životné podmienky na Slovensku</a>.</p>
     </section>
+    <p><a href="/kalkulacky/">← Všetky kalkulačky</a></p>
   </main>
 </Base>
 <style>
-  .housing-form{margin:1.5rem 0}
+  .crumbs{font-size:.9rem;margin-bottom:1rem}
+  .housing-form{margin:.5rem 0 0}
+  .housing-result strong{color:var(--accent,#2563eb)}
   .housing-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
   .housing-field{display:flex;flex-direction:column;gap:.4rem}
   .housing-field label{font-weight:650}

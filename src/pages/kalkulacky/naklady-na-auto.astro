@@ -3,11 +3,13 @@ import Base from '../../layouts/Base.astro';
 import WorkspaceTransfer from '../../components/WorkspaceTransfer.astro';
 ---
 <Base title="Kalkulačka nákladov na auto" description="Porovnajte ročné a mesačné náklady benzínového, naftového alebo elektrického auta. Bez registrácie a odosielania údajov." updated="22. 10. 2026">
-<main id="obsah" class="wrap main">
-<p class="eyebrow"><a href="/auto/">Auto</a> / Kalkulačky</p>
-<h1>Kalkulačka nákladov na auto</h1>
-<p class="intro section-intro">Vypočítajte orientačné náklady na jazdu aj vlastníctvo vozidla. Hodnoty si môžete upraviť podľa svojho auta a cien energií.</p>
-<section class="panel calculator-panel">
+<main id="obsah" class="wrap main paycheck">
+<nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Náklady na auto</nav>
+<p class="eyebrow">Auto · bezplatne</p>
+<h1>Koľko vás auto stojí za rok?</h1>
+<p class="intro">Zadajte kilometre, spotrebu a ročné výdavky. Kalkulačka ukáže náklady za rok, mesiac aj na 100 km. Výpočet prebieha len vo vašom prehliadači.</p>
+<div class="paycheck-layout calculator-panel">
+<section class="panel" aria-labelledby="car-input-heading"><h2 id="car-input-heading">Vaše údaje</h2>
 <div class="budget">
 <label for="type">Pohon<select id="type"><option value="petrol">Benzín</option><option value="diesel">Nafta</option><option value="ev">Elektromobil</option></select></label>
 <label for="km">Najazdené kilometre ročne<input id="km" type="number" min="0" max="200000" step="1000" value="15000"/></label>
@@ -18,9 +20,16 @@ import WorkspaceTransfer from '../../components/WorkspaceTransfer.astro';
 <label for="other">Ostatné ročné náklady (€)<input id="other" type="number" min="0" max="100000" value="150"/></label>
 </div>
 <p id="car-validation" class="note" role="status" aria-live="polite" hidden>Skontrolujte hodnoty. Polia musia obsahovať platné nezáporné čísla v uvedenom rozsahu.</p>
-<div class="result" style="margin-top:24px" aria-live="polite"><p>Celkové ročné náklady</p><strong id="annual">—</strong><p>Mesačne: <b id="monthly">—</b></p><p>Na 100 km: <b id="per100">—</b></p><p>Energia/palivo ročne: <b id="energy">—</b></p></div>
-<p class="note">Nezahŕňa obstarávaciu cenu, odpisy, financovanie, parkovanie ani mimoriadne opravy, pokiaľ ich nezahrniete do ostatných nákladov. Ceny sú vaše vstupy, nie aktuálne trhové údaje. Výsledok je orientačný.</p>
-</section><WorkspaceTransfer mode="auto" /></main>
+<p class="limitation"><strong>Model:</strong> nezahŕňa obstarávaciu cenu, odpisy, financovanie, parkovanie ani mimoriadne opravy, pokiaľ ich nezahrniete do ostatných nákladov. Ceny sú vaše vstupy, nie aktuálne trhové údaje.</p></section>
+<section class="panel paycheck-results result" aria-labelledby="car-result-heading" aria-live="polite"><h2 id="car-result-heading">Výsledok</h2><p class="result-label">Celkové ročné náklady</p><strong id="annual">—</strong>
+<div class="stats"><div><span>Mesačne</span><b id="monthly">—</b></div><div><span>Na 100 km</span><b id="per100">—</b></div><div><span>Energia alebo palivo ročne</span><b id="energy">—</b></div></div></section>
+</div>
+<WorkspaceTransfer mode="auto" />
+<p><a href="/kalkulacky/">← Všetky kalkulačky</a> · <a href="/auto/porovnanie-nakladov/">Porovnať dve autá</a></p></main>
+<style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  .paycheck-results>strong{display:block}.paycheck .budget,:global(html[data-theme=dark]) .paycheck .budget{background:transparent;border:0;padding:0;box-shadow:none}.paycheck .budget select{font:inherit;font-size:1.1rem;width:100%;min-height:48px;margin-top:8px;padding:.6rem;border:1px solid #94a3b8;border-radius:.6rem}</style>
 <script>
 type Kind='petrol'|'diesel'|'ev';
 const get=(id:string)=>document.getElementById(id) as HTMLInputElement;
