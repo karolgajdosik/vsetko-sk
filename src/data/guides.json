@@ -44,7 +44,75 @@
         "title": "Vyžiadajte si formulár ESIS",
         "body": "Pri každej ponuke si vyžiadajte európsky štandardizovaný informačný formulár ESIS. Porovnajte údaje pri rovnakom úvere, nie iba reklamovanú úrokovú sadzbu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Porovnávajte",
+          "value": "RPMN, nie iba úrok. RPMN zahŕňa aj jednorazové a pravidelné poplatky."
+        },
+        {
+          "label": "Rovnaké podmienky",
+          "value": "Rovnaká výška úveru, splatnosť a fixácia, inak ponuky neporovnáte."
+        },
+        {
+          "label": "Fixácia",
+          "value": "Najčastejšie 2 až 5 rokov. Dlhšia fixácia má spravidla vyšší úrok."
+        },
+        {
+          "label": "Podmienky zľavy",
+          "value": "Banka môže chcieť účet alebo poistenie cez ňu. Overte, či sa to oplatí."
+        },
+        {
+          "label": "Limit splátok",
+          "value": "Splátky všetkých dlhov môžu tvoriť najviac 60 % príjmu domácnosti."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Banka ponúka nižší úrok s poistením",
+          "body": "Zarátajte cenu poistenia do celkových nákladov a porovnajte s ponukou bez neho."
+        },
+        {
+          "label": "Váham medzi 3 a 5 rokmi fixácie",
+          "body": "Kratšia fixácia býva lacnejšia, ale skôr riskujete vyššiu sadzbu."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zadajte všetkým bankám rovnaké parametre",
+          "body": "Suma, splatnosť, fixácia."
+        },
+        {
+          "title": "Zapíšte si RPMN a celkovú sumu",
+          "body": "Vrátane poplatkov a podmienok zľavy."
+        },
+        {
+          "title": "Spočítajte splátku pre rôzne sadzby",
+          "body": "Aby ste videli rezervu pri raste úroku.",
+          "action": {
+            "label": "Hypotekárna kalkulačka",
+            "url": "/kalkulacky/hypotekarna-kalkulacka/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Porovnanie úroku bez poplatkov.",
+        "Ponuky s rôznou fixáciou alebo splatnosťou.",
+        "Povinné poistenie, ktoré zjedá zľavu z úroku."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Chceme bývať sami",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/chceme-byvat-sami/"
+        },
+        {
+          "label": "NBS – DSTI",
+          "url": "https://nbs.sk/financna-stabilita/nastroje-fs/dsti/"
+        }
+      ]
+    }
   },
   {
     "slug": "refinancovanie-uveru",
@@ -91,7 +159,75 @@
         "title": "Rozlišujte hypotéku a spotrebiteľský úver",
         "body": "Pri úvere na bývanie porovnajte nové podmienky aj vo formulári ESIS. Pri inom úvere si vyžiadajte príslušné predzmluvné informácie; pravidlá a náklady sa môžu líšiť."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Kedy",
+          "value": "Vo výročí fixácie zaplatíte za predčasné splatenie 0 €. Mimo neho poplatok banke."
+        },
+        {
+          "label": "Oplatí sa",
+          "value": "Iba ak úspora prevýši všetky náklady na zmenu: kataster, znalec, poplatok za splatenie a vyčíslenie."
+        },
+        {
+          "label": "Porovnanie",
+          "value": "Pri rovnakej zostávajúcej splatnosti. Dlhšia splatnosť zníži splátku, ale zvýši celkové náklady."
+        },
+        {
+          "label": "Kataster",
+          "value": "Vklad záložného práva: 50 € elektronicky, 100 € na papieri."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Nová banka ponúka nižšiu splátku na 30 rokov",
+          "body": "Porovnajte celkovú zaplatenú sumu, nie splátku. Môže vás to stáť viac."
+        },
+        {
+          "label": "Úspora je pár eur mesačne",
+          "body": "Spravidla to nestojí za námahu a poplatky."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zistite dátum konca fixácie a zostatok",
+          "body": "Od svojej banky."
+        },
+        {
+          "title": "Porovnajte úsporu s nákladmi",
+          "body": "Pri rovnakej zostávajúcej splatnosti.",
+          "action": {
+            "label": "Kalkulačka refinancovania",
+            "url": "/kalkulacky/refinancovanie/"
+          }
+        },
+        {
+          "title": "Požiadajte novú banku",
+          "body": "S pôvodnou zmluvou, záložnou zmluvou a posudkom."
+        },
+        {
+          "title": "Podajte návrh na vklad",
+          "body": "Elektronicky lacnejšie. Nová banka potom splatí starý úver."
+        }
+      ],
+      "pitfalls": [
+        "Refinancovanie mimo výročia fixácie s poplatkom.",
+        "Predĺženie splatnosti, ktoré zvýši celkové náklady.",
+        "Zabudnuté náklady na znalca a kataster."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Ako zmeniť úver",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/ako-zmenit-uver/"
+        },
+        {
+          "label": "Slovensko.sk – Prevod nehnuteľnosti (poplatky za vklad)",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_postup-pri-prevode-nehnutelnos"
+        }
+      ]
+    }
   },
   {
     "slug": "spotrebny-uver",
@@ -142,7 +278,67 @@
         "title": "Vyskúšajte rozpočet pred podpisom",
         "body": "Ak to čas umožňuje, skúste si jeden mesiac odložiť plánovanú splátku bokom. Sledujte, či pritom zvládnete bežné výdavky bez čerpania rezervy; nejde o záruku budúcej schopnosti splácať."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Odstúpenie",
+          "value": "Do 14 kalendárnych dní od podpisu bez udania dôvodu."
+        },
+        {
+          "label": "Predčasné splatenie",
+          "value": "Kedykoľvek. Pri úvere do 10 000 € bez poplatku, pri vyššom je poplatok obmedzený."
+        },
+        {
+          "label": "Porovnávajte",
+          "value": "RPMN a celkovú sumu na zaplatenie, nie iba splátku."
+        },
+        {
+          "label": "Limit splátok",
+          "value": "Splátky všetkých dlhov najviac 60 % príjmu domácnosti."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Úver priamo v obchode",
+          "body": "Aj tu porovnajte RPMN s ponukou banky."
+        },
+        {
+          "label": "Rozmyslel som si to",
+          "body": "Do 14 dní od podpisu môžete odstúpiť bez dôvodu."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Určte splátku, ktorú zvládnete s rezervou",
+          "body": "Podľa rozpočtu domácnosti."
+        },
+        {
+          "title": "Porovnajte RPMN",
+          "body": "Pri rovnakej výške a splatnosti.",
+          "action": {
+            "label": "Kalkulačka RPMN (NBS)",
+            "url": "https://rpmn.nbs.sk/"
+          }
+        },
+        {
+          "title": "Overte poskytovateľa a podmienky",
+          "body": "Omeškanie, predčasné splatenie, poistenie."
+        }
+      ],
+      "pitfalls": [
+        "Nízka splátka na dlhú dobu a vysoká celková suma.",
+        "Povinné poistenie mimo RPMN.",
+        "Neoverený nebankový poskytovateľ."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Spotrebný úver",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/financne-produkty/uvery/spotrebny-uver/"
+        }
+      ]
+    }
   },
   {
     "slug": "financna-rezerva",
@@ -195,7 +391,71 @@
         "title": "Prepočítajte pokrytie výdavkov",
         "body": "Vydelte dostupnú rezervu nevyhnutnými mesačnými výdavkami. Výsledok vyjadruje orientačný počet mesiacov pri nezmenených výdavkoch; pri zmene príjmu alebo nákladov ho prepočítajte. Modelovo rezerva 4 500 € pri nevyhnutných výdavkoch 1 500 € mesačne pokryje tri mesiace bez príjmu; ak výdavky stúpnu na 1 800 €, pokryje 2,5 mesiaca."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Na čo",
+          "value": "Nečakané výdavky a výpadok príjmu, nie bežná spotreba."
+        },
+        {
+          "label": "Výška",
+          "value": "Násobok nevyhnutných mesačných výdavkov podľa stability príjmu a počtu ľudí v domácnosti."
+        },
+        {
+          "label": "Kde",
+          "value": "Na chránenom účte s rýchlym výberom. Vklady do 100 000 € v jednej banke chráni Fond ochrany vkladov."
+        },
+        {
+          "label": "Kontrola",
+          "value": "Raz za štvrťrok porovnajte rezervu s aktuálnymi výdavkami."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Mám nestály príjem",
+          "body": "Počítajte s väčšou rezervou ako pri stálom zamestnaní."
+        },
+        {
+          "label": "Rezervu som minul",
+          "body": "Nastavte pravidelný prevod, kým ju nedoplníte."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Spočítajte nevyhnutné mesačné výdavky",
+          "body": "Bývanie, jedlo, doprava, splátky, poistky."
+        },
+        {
+          "title": "Určte cieľ rezervy",
+          "body": "Kalkulačka ukáže, za ako dlho ho dosiahnete.",
+          "action": {
+            "label": "Kalkulačka rezervy",
+            "url": "/kalkulacky/financna-rezerva/"
+          }
+        },
+        {
+          "title": "Oddeľte rezervu od bežného účtu",
+          "body": "A nastavte trvalý príkaz."
+        }
+      ],
+      "pitfalls": [
+        "Rezerva na bežnom účte sa nepozorovane minie.",
+        "Rezerva v investícii, ktorá môže práve klesnúť.",
+        "Rezerva sa nedopĺňa po použití."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Sporenie a investovanie",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/financne-produkty/sporenie-a-investovanie/"
+        },
+        {
+          "label": "NBS – Sporenie (ochrana vkladov)",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/financne-produkty/sporenie-a-investovanie/sporenie/"
+        }
+      ]
+    }
   },
   {
     "slug": "kontrola-rodinnych-vydavkov",
@@ -248,7 +508,67 @@
         "title": "Zohľadnite vratky a refundácie",
         "body": "Pri vrátenom nákupe alebo refundácii označte pôvodnú platbu a súvisiaci príjem. Pri vyhodnotení kategórie použite čistý výdavok, aby vratka neskreslila porovnanie mesiacov."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Obdobie",
+          "value": "Výpisy aspoň za niekoľko mesiacov, jeden mesiac nestačí."
+        },
+        {
+          "label": "Tri skupiny",
+          "value": "Nevyhnutné, voliteľné a nepravidelné výdavky."
+        },
+        {
+          "label": "Ročné platby",
+          "value": "Poistky, servis či dane rozpočítajte na mesiace."
+        },
+        {
+          "label": "Kontrola",
+          "value": "Raz mesačne porovnajte plán so skutočnosťou."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Platím predplatné, ktoré nepoužívam",
+          "body": "Vyhľadajte opakované platby vo výpise a zrušte ich."
+        },
+        {
+          "label": "Každý mesiac mi chýba",
+          "body": "Pozrite najprv nepravidelné výdavky, ktoré prekvapia."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Stiahnite si výpisy za 3 mesiace",
+          "body": "Zo všetkých účtov a kariet."
+        },
+        {
+          "title": "Roztrieďte platby do troch skupín",
+          "body": "Vyznačte predplatné a poplatky."
+        },
+        {
+          "title": "Nastavte limity a mesačnú kontrolu",
+          "body": "Pri odchýlke zapíšte príčinu.",
+          "action": {
+            "label": "Rozpočet domácnosti",
+            "url": "https://5penazi.sk/financna-kniznica/rodinny-rozpocet-nastavte-si-vydavky-podla-prijmov/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Rozpočet iba z jedného mesiaca.",
+        "Zabudnuté ročné platby.",
+        "Limity, ktoré sa nedajú dodržať."
+      ],
+      "checked": "12. 11. 2026",
+      "sources": [
+        {
+          "label": "5peňazí – Rodinný rozpočet",
+          "url": "https://5penazi.sk/financna-kniznica/rodinny-rozpocet-nastavte-si-vydavky-podla-prijmov/"
+        }
+      ]
+    }
   },
   {
     "slug": "povinne-zmluvne-poistenie",
@@ -516,6 +836,78 @@
           "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_overenie-detailov-a-historie-o"
         }
       ]
+    },
+    "answer": {
+      "facts": [
+        {
+          "label": "História z evidencie",
+          "value": "Služba Overenie vozidla ukáže držiteľov, STK a EK, PZP, nehody, kilometre, blokácie a zmeny na aute."
+        },
+        {
+          "label": "Kto ju získa",
+          "value": "Iba vlastník alebo držiteľ s eID, alebo elektronicky splnomocnená osoba. Požiadajte predávajúceho."
+        },
+        {
+          "label": "PZP",
+          "value": "Platnosť overíte sami zadarmo podľa EČV na stránke SKP."
+        },
+        {
+          "label": "Prepis",
+          "value": "Zmenu držiteľa treba oznámiť do 30 dní."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Predávajúci nechce ukázať výpis",
+          "body": "Je to dôvod na opatrnosť. Bez histórie kilometrov a nehôd kupujete naslepo."
+        },
+        {
+          "label": "Auto je na leasing",
+          "body": "Vyžiadajte si písomný súhlas financujúcej spoločnosti s predajom."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Porovnajte VIN na aute, v dokladoch a v inzeráte",
+          "body": "Nezhoda znamená stop."
+        },
+        {
+          "title": "Požiadajte predávajúceho o výpis Overenie vozidla",
+          "body": "Kilometre, nehody, STK.",
+          "action": {
+            "label": "Elektronické služby evidencie",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_elektronicke-sluzby-evidencie"
+          }
+        },
+        {
+          "title": "Dajte auto skontrolovať v servise podľa vás",
+          "body": "Písomný výsledok pred podpisom zmluvy."
+        },
+        {
+          "title": "Overte PZP a doklady predávajúceho",
+          "body": "Kto je držiteľ a či môže auto predať.",
+          "action": {
+            "label": "Overiť PZP",
+            "url": "https://www.skp.sk/vyhladat-poistovatela-vozidla-a-overit-platnost-pzp/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Platná STK nenahrádza predkúpnu prehliadku.",
+        "Záloha bez jasnej identity príjemcu.",
+        "Krátka skúšobná jazda neodhalí skryté chyby."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Elektronické služby evidencie vozidiel",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_elektronicke-sluzby-evidencie"
+        },
+        {
+          "label": "Slovensko.sk – Predaj auta",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_predaj-auta/"
+        }
+      ]
     }
   },
   {
@@ -740,7 +1132,75 @@
         "title": "Vypočítajte cenu konkrétnej relácie",
         "body": "Modelový príklad: pri účtovaných 40 kWh a cene 0,45 €/kWh stojí energia 18 €. Ak sa pripočíta modelový poplatok 2 €, celková cena je 20 €. Nejde o aktuálny cenník; použite skutočné údaje operátora a nepripočítavajte straty k už vyúčtovanej energii."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Cena relácie",
+          "value": "Odobraté kWh × cena za kWh, plus prípadný časový alebo blokovací poplatok. Napríklad 40 kWh × 0,45 € = 18 €."
+        },
+        {
+          "label": "Výkon",
+          "value": "Rozhoduje auto aj stojan. Stojan 150 kW neznamená, že auto nabíja celý čas 150 kW."
+        },
+        {
+          "label": "Cena sa líši",
+          "value": "Podľa operátora, aplikácie, karty a roamingu. Overte ju pred spustením."
+        },
+        {
+          "label": "Stanice",
+          "value": "Mapa nabíjačiek na Slovensku z otvorenej databázy."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Rýchlonabíjanie sa spomalilo",
+          "body": "Keď percentá pribúdajú neúmerne pomaly, často sa oplatí skončiť a ísť na ďalšiu zastávku."
+        },
+        {
+          "label": "Účet nesedí",
+          "body": "Uložte si ID stojana a relácie, čas, kWh, cenu a doklad o platbe a reklamujte u operátora."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Skontrolujte konektor a výkon auta",
+          "body": "Pred cestou ku stojanu."
+        },
+        {
+          "title": "Overte cenu v aplikácii alebo na stojane",
+          "body": "Aj časové poplatky.",
+          "action": {
+            "label": "Porovnať tarify",
+            "url": "/auto/porovnanie-tarif-nabijania/"
+          }
+        },
+        {
+          "title": "Majte náhradnú stanicu",
+          "body": "Dostupnosť sa môže zmeniť.",
+          "action": {
+            "label": "Mapa nabíjačiek",
+            "url": "/data/nabijacky/"
+          }
+        },
+        {
+          "title": "Po skončení skontrolujte účtovanie",
+          "body": "kWh, čas a konečnú cenu."
+        }
+      ],
+      "pitfalls": [
+        "Blokovací poplatok za státie po nabití.",
+        "Roamingová cena vyššia ako priama.",
+        "Databáza staníc nemusí ukazovať obsadenosť v reálnom čase."
+      ],
+      "checked": "12. 11. 2026",
+      "sources": [
+        {
+          "label": "EAFO – ceny nabíjania elektromobilov",
+          "url": "https://alternative-fuels-observatory.ec.europa.eu/markets-and-policy/market-and-consumer-insights/electric-vehicle-recharging-prices"
+        }
+      ]
+    }
   },
   {
     "slug": "dialnicna-znamka",
@@ -1183,7 +1643,83 @@
         "title": "Pripravte si cestovný kontrolný zoznam",
         "body": "Na jedno miesto si zapíšte dátum odchodu, požadovanú platnosť pasu, podmienky tranzitu a stav víz či cestovných povolení. Pri každej položke uveďte zdroj a dátum kontroly; pred odchodom si zmeniteľné podmienky overte znova."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Poplatok od 16 rokov",
+          "value": "50 € do 30 dní, 100 € do 10 pracovných dní, 150 € do 2 pracovných dní."
+        },
+        {
+          "label": "Platnosť",
+          "value": "10 rokov od 16 rokov veku, 5 rokov do 16, 2 roky do 6 rokov."
+        },
+        {
+          "label": "Kde",
+          "value": "Osobne na oddelení dokladov podľa trvalého alebo prechodného pobytu, alebo tam, kde sa zdržiavate. V zahraničí na zastupiteľskom úrade (60 €)."
+        },
+        {
+          "label": "Čo si zobrať",
+          "value": "Občiansky preukaz, doterajší pas a poplatok. Fotku, odtlačky a podpis nasnímajú na mieste."
+        },
+        {
+          "label": "Prevzatie",
+          "value": "Na mieste podania. Za vás môže prísť blízka osoba alebo človek uvedený v žiadosti."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Letím o pár dní",
+          "body": "Vyberte lehotu do 2 pracovných dní za 150 € alebo do 10 pracovných dní za 100 €."
+        },
+        {
+          "label": "Potrebujem druhý pas",
+          "body": "Môžete mať najviac dva. Druhý pas pre osobu nad 16 rokov platí 5 rokov."
+        },
+        {
+          "label": "Zmenilo sa mi priezvisko",
+          "body": "Prineste aj matričný doklad o zmene (napríklad sobášny list)."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Skontrolujte platnosť a požiadavky krajiny",
+          "body": "Niektoré štáty chcú platnosť ešte mesiace po návrate."
+        },
+        {
+          "title": "Rezervujte si termín",
+          "body": "Na oddelení dokladov podľa vášho výberu.",
+          "action": {
+            "label": "Rezervačný systém MV SR",
+            "url": "https://pes.minv.sk/wps/wcm/connect/sk/site/main/Rezervacny-system/"
+          }
+        },
+        {
+          "title": "Podajte žiadosť a zaplaťte",
+          "body": "Občiansky preukaz a starý pas so sebou."
+        },
+        {
+          "title": "Prevezmite pas a skontrolujte údaje",
+          "body": "Nové číslo pasu zmeňte v letenkách a rezerváciách."
+        }
+      ],
+      "pitfalls": [
+        "Niektoré krajiny vyžadujú platnosť pasu ešte niekoľko mesiacov po návrate.",
+        "Expresná lehota je v pracovných dňoch, víkend sa nepočíta.",
+        "Po výmene má pas nové číslo, ktoré nesedí s už kúpenou letenkou."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Cestovné doklady a náhradné cestovné doklady",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_cestovne-doklady-a-nahradne-ce"
+        },
+        {
+          "label": "Slovensko.sk – Správne poplatky za cestovný pas",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_spravne-poplatky-za-cestovny-p/"
+        }
+      ]
+    }
   },
   {
     "slug": "zmena-trvaleho-pobytu",
@@ -1269,7 +1805,79 @@
         "title": "Uložte potvrdenie a skontrolujte adresu",
         "body": "Po vybavení si odložte potvrdenie alebo číslo podania. Pri prevzatí nového dokladu porovnajte zápis ulice, orientačného a súpisného čísla a obce s potvrdením o pobyte. Nezrovnalosti riešte s príslušným úradom."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Kde",
+          "value": "Osobne na ohlasovni obce novej adresy, v niektorých prípadoch elektronicky."
+        },
+        {
+          "label": "Doklady",
+          "value": "Občiansky preukaz a údaje o vlastníctve nehnuteľnosti. Ak nie ste vlastník, písomný súhlas vlastníka s úradne overeným podpisom."
+        },
+        {
+          "label": "Súhlas netreba",
+          "value": "Vlastníkovi, spoluvlastníkovi, manželovi, dieťaťu, pri doživotnom užívaní, alebo keď všetci spoluvlastníci podpíšu na ohlasovni."
+        },
+        {
+          "label": "Starý úrad",
+          "value": "Pri sťahovaní v rámci Slovenska ho neoznamujete, nová obec to urobí sama."
+        },
+        {
+          "label": "Občiansky preukaz",
+          "value": "Po zmene treba nový, iba osobne (7 €)."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Prihlasujem niekoho iného",
+          "body": "Potrebujete úradne overené splnomocnenie, dá sa vydať aj elektronicky."
+        },
+        {
+          "label": "Nie som zdravotne poistený cez trvalý pobyt na Slovensku",
+          "body": "Poisťovni oznámte zmenu do 8 dní. Slovenským občanom s trvalým pobytom netreba."
+        },
+        {
+          "label": "Mám auto alebo nehnuteľnosť",
+          "body": "Zmenu oznámte dopravnému inšpektorátu a katastru."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pripravte súhlas vlastníka",
+          "body": "S úradne overeným podpisom, ak nie ste vlastník ani blízka osoba."
+        },
+        {
+          "title": "Prihláste sa na ohlasovni novej obce",
+          "body": "Osobne s občianskym preukazom, alebo elektronicky, ak to obec umožňuje.",
+          "action": {
+            "label": "Trvalý pobyt na slovensko.sk",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_trvaly-pobyt-stahovanie"
+          }
+        },
+        {
+          "title": "Požiadajte o nový občiansky preukaz",
+          "body": "Na oddelení dokladov alebo v klientskom centre."
+        },
+        {
+          "title": "Oznámte novú adresu",
+          "body": "Banke, zamestnávateľovi, pri živnosti Sociálnej poisťovni, katastru a dopravnému inšpektorátu."
+        }
+      ],
+      "pitfalls": [
+        "Bez úradne overeného podpisu vlastníka vás neprihlásia.",
+        "Elektronická žiadosť o nový občiansky preukaz už nie je možná.",
+        "Banky a poisťovne sa adresu nedozvedia automaticky."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Trvalý pobyt, sťahovanie",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_trvaly-pobyt-stahovanie"
+        }
+      ]
+    }
   },
   {
     "slug": "zacatie-podnikania",
@@ -1383,7 +1991,87 @@
         "title": "Pripravte si kontrolu prvého mesiaca",
         "body": "Zapíšte si dátum vzniku oprávnenia a prípadné predchádzajúce podnikanie. Podľa Sociálnej poisťovne sa od roku 2026 pri prvom podnikaní povinné sociálne poistenie spravidla začína v šiestom kalendárnom mesiaci po mesiaci začatia. Pri obnovení činnosti platia osobitné pravidlá. Konkrétny dátum, výšku poistného a zdravotné odvody overte samostatne."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Poplatok",
+          "value": "Voľná živnosť online s eID zadarmo, na papieri 7 €. Remeselná a viazaná online 11 €, na papieri 22 €."
+        },
+        {
+          "label": "Vybavenie",
+          "value": "Osvedčenie vydá živnostenský úrad do 3 pracovných dní od úplného ohlásenia."
+        },
+        {
+          "label": "Automaticky",
+          "value": "Úrad vás zaregistruje na daňovom úrade, v zdravotnej poisťovni a oznámi to Sociálnej poisťovni."
+        },
+        {
+          "label": "Do 8 dní",
+          "value": "Oznámte zdravotnej poisťovni výšku preddavku."
+        },
+        {
+          "label": "Remeselná, viazaná",
+          "value": "Potrebujete doklad o odbornej spôsobilosti (výučný list, diplom, osvedčenie)."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Podnikám z inej adresy ako bydlím",
+          "body": "Priložte doklad o práve užívať priestor."
+        },
+        {
+          "label": "Nemám odbornú spôsobilosť",
+          "body": "Pri remeselnej a viazanej živnosti môžete ustanoviť zodpovedného zástupcu s jeho súhlasom."
+        },
+        {
+          "label": "Budem platiť DPH",
+          "body": "Na DPH sa registrujete osobitne na daňovom úrade, automaticky sa to nedeje."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Ohláste živnosť online",
+          "body": "S občianskym preukazom s čipom je voľná živnosť zadarmo.",
+          "action": {
+            "label": "Založenie živnosti",
+            "url": "https://www.nove.slovensko.sk/zivotne-situacie/zacatie-podnikania/zalozenie-zivnosti"
+          }
+        },
+        {
+          "title": "Sledujte elektronickú schránku",
+          "body": "Osvedčenie príde do 3 pracovných dní."
+        },
+        {
+          "title": "Do 8 dní preddavok zdravotnej poisťovni",
+          "body": "Výšku a spôsob platby vám povie poisťovňa."
+        },
+        {
+          "title": "Zistite odvody do Sociálnej poisťovne",
+          "body": "Závisia od príjmu.",
+          "action": {
+            "label": "Kalkulačka odvodov SZČO",
+            "url": "/kalkulacky/odvody-szco/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Neaktívna elektronická schránka, do ktorej chodia rozhodnutia.",
+        "Zabudnutý preddavok do zdravotnej poisťovne.",
+        "Papierové ohlásenie stojí viac ako online."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Založenie živnosti",
+          "url": "https://www.nove.slovensko.sk/zivotne-situacie/zacatie-podnikania/zalozenie-zivnosti"
+        },
+        {
+          "label": "Slovensko.sk – Doklady potrebné k začatiu podnikania",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_doklady-potrebne-k-zacatiu-pod"
+        }
+      ]
+    }
   },
   {
     "slug": "dedicske-konanie",
@@ -1481,7 +2169,71 @@
         "title": "Zachovajte prehľad pohľadávok a dlhov",
         "body": "Pre notára pripravte oddelené zoznamy známych účtov, pohľadávok, úverov a pravidelných platieb s podkladmi a dátumom ich zistenia. Nepovažujte neoverený odhad za potvrdený zostatok."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Začiatok",
+          "value": "Konanie začne súd sám po úmrtí a poverí notára. Vybrať si ho nemôžete."
+        },
+        {
+          "label": "Prvý krok",
+          "value": "Predbežné šetrenie: notár najprv predvolá toho, kto zabezpečil pohreb, potom dedičov."
+        },
+        {
+          "label": "Úmrtný list",
+          "value": "Vydá matrika podľa miesta úmrtia."
+        },
+        {
+          "label": "Kataster",
+          "value": "Stav nehnuteľností zosnulého si overíte zadarmo v CICA. Úradný výpis stojí 8 €."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Zabezpečil som pohreb",
+          "body": "Notár vás predvolá ako prvého. Prineste doklady o pohrebe a čo viete o majetku a dlhoch."
+        },
+        {
+          "label": "Neviem, aký mal majetok",
+          "body": "Pripravte aspoň zoznam bánk, nehnuteľností a áut, o ktorých viete. Notár zisťuje ďalej."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Počkajte na predvolanie od notára",
+          "body": "Notára pridelí súd."
+        },
+        {
+          "title": "Pripravte prehľad majetku a dlhov",
+          "body": "Účty, nehnuteľnosti, autá, úvery a nezaplatené faktúry.",
+          "action": {
+            "label": "Overiť nehnuteľnosti v CICA",
+            "url": "https://kataster.skgeodesy.sk/eskn-portal/"
+          }
+        },
+        {
+          "title": "Dohodnite sa s ostatnými dedičmi",
+          "body": "Na rozdelení majetku, ak to ide."
+        }
+      ],
+      "pitfalls": [
+        "Hľadanie si vlastného notára, keď ho určí súd.",
+        "Prehliadnuté dlhy zosnulého.",
+        "Informatívny náhľad katastra nie je úradný výpis."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Úmrtie",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_umrtie2"
+        },
+        {
+          "label": "ÚGKK SR – Overenie vlastníctva",
+          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+        }
+      ]
+    }
   },
   {
     "slug": "ako-vybavit-obciansky-preukaz",
@@ -1753,7 +2505,79 @@
         "title": "Zabezpečte kontaktné údaje pre prípad komplikácií",
         "body": "Pred cestou si uložte kontakty na zákonných zástupcov, dopravcu a príslušný zastupiteľský úrad. Kópie cestovných podkladov uchovávajte bezpečne a neposielajte ich verejne ani neovereným osobám."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Do 6 rokov",
+          "value": "12 € do 30 dní, 24 € do 10 pracovných dní, 36 € do 2 pracovných dní. Platí 2 roky."
+        },
+        {
+          "label": "6 až 16 rokov",
+          "value": "20 € do 30 dní, 40 € do 10 pracovných dní, 60 € do 2 pracovných dní. Platí 5 rokov."
+        },
+        {
+          "label": "Kto žiada",
+          "value": "Za dieťa do 15 rokov zákonný zástupca. Dieťa musí prísť kvôli nasnímaniu tváre."
+        },
+        {
+          "label": "Súhlas druhého rodiča",
+          "value": "Netreba, ak súd neobmedzil rodičovské práva."
+        },
+        {
+          "label": "Prevzatie",
+          "value": "Pas dieťaťa do 15 rokov prevezme iba zákonný zástupca alebo žiadateľ, bez zastúpenia."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Rodičia sú rozvedení",
+          "body": "Každý rodič môže žiadať sám, pokiaľ súd jeho práva neobmedzil."
+        },
+        {
+          "label": "Dieťa cestuje bez rodiča",
+          "body": "Pri neplnoletom dieťati sa vyžaduje úradne overený súhlas zákonného zástupcu."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Overte požiadavky cieľovej krajiny",
+          "body": "Vrátane cestovania detí bez rodičov.",
+          "action": {
+            "label": "MZV – cestovanie s deťmi",
+            "url": "https://www.mzv.sk/web/sk/sluzby/ak-cestujete-do-zahranicia/cestovanie-s-detmi"
+          }
+        },
+        {
+          "title": "Rezervujte termín a vezmite dieťa so sebou",
+          "body": "Plus váš občiansky preukaz a rodný list dieťaťa, ak nemá doklad.",
+          "action": {
+            "label": "Rezervačný systém MV SR",
+            "url": "https://pes.minv.sk/wps/wcm/connect/sk/site/main/Rezervacny-system/"
+          }
+        },
+        {
+          "title": "Prevezmite pas osobne",
+          "body": "Pri dieťati do 15 rokov to nemôže urobiť splnomocnená osoba."
+        }
+      ],
+      "pitfalls": [
+        "Pas dieťaťa do 6 rokov platí iba 2 roky.",
+        "Bez dieťaťa na mieste žiadosť nepodáte.",
+        "Starý pas sa môže skončiť počas dovolenky; pozrite dátum vopred."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Cestovné doklady",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_cestovne-doklady-a-nahradne-ce"
+        },
+        {
+          "label": "Slovensko.sk – Správne poplatky za cestovný pas",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_spravne-poplatky-za-cestovny-p/"
+        }
+      ]
+    }
   },
   {
     "slug": "strata-cestovneho-pasu",
@@ -1805,7 +2629,75 @@
         "title": "Pripravte podklady pre konzulárnu pomoc",
         "body": "Ak ste v zahraničí, pripravte si dostupné údaje o totožnosti, kontakt, miesto pobytu a plán návratu. Na oficiálnom kontakte zastupiteľského úradu si overte, ktoré podklady potrebujú a aký doklad možno vydať pre vašu trasu. Zapíšte si dohodnuté miesto a čas návštevy, kontaktnú osobu, ak bola určená, a pokyny k ďalšiemu postupu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Nahlásiť",
+          "value": "Bezodkladne na ktoromkoľvek oddelení dokladov alebo polícii. V zahraničí na slovenskom alebo inom úrade EÚ."
+        },
+        {
+          "label": "Neskoré nahlásenie",
+          "value": "Pokuta až 331 €."
+        },
+        {
+          "label": "Nový pas",
+          "value": "Prvá strata: dvojnásobný poplatok. Druhá do 2 rokov: päťnásobný. Tretia do 2 rokov: desaťnásobný."
+        },
+        {
+          "label": "Bez príplatku",
+          "value": "Ak vám pas ukradli násilím a krádež ste nahlásili."
+        },
+        {
+          "label": "Náhradný doklad",
+          "value": "Vydá zastupiteľský úrad na jednu cestu domov, najviac na 6 mesiacov."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Stratil som pas v zahraničí",
+          "body": "Choďte na slovenský zastupiteľský úrad, alebo úrad iného štátu EÚ. Pri krádeži prineste policajný záznam a dve farebné fotky, ak ich chcú."
+        },
+        {
+          "label": "Ukradli mi ho násilím",
+          "body": "Nahláste krádež na polícii a odložte si záznam. Pri nahlásenej násilnej krádeži sa zvýšený poplatok neplatí."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Nahláste stratu ešte dnes",
+          "body": "Oddelenie dokladov alebo polícia, v zahraničí zastupiteľský úrad."
+        },
+        {
+          "title": "Pri krádeži si vezmite policajný záznam",
+          "body": "Pri násilnej krádeži sa neplatí zvýšený poplatok."
+        },
+        {
+          "title": "V zahraničí požiadajte o náhradný doklad",
+          "body": "Iba na cestu domov alebo do štátov, ktoré ho uznávajú."
+        },
+        {
+          "title": "Doma požiadajte o nový pas",
+          "body": "Rovnako ako pri bežnom vydaní, so zvýšeným poplatkom.",
+          "action": {
+            "label": "Rezervačný systém MV SR",
+            "url": "https://pes.minv.sk/wps/wcm/connect/sk/site/main/Rezervacny-system/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Odkladanie nahlásenia môže stáť až 331 €.",
+        "Náhradný doklad nie je pas na ďalšie cestovanie.",
+        "Bez policajného záznamu nedokážete násilnú krádež."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Cestovné doklady a náhradné cestovné doklady",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_cestovne-doklady-a-nahradne-ce"
+        }
+      ]
+    }
   },
   {
     "slug": "zmena-mena-a-priezviska",
@@ -1853,7 +2745,79 @@
         "title": "Zosúlaďte údaje pred cestou",
         "body": "Ak máte rezervovanú cestu, porovnajte meno na rezervácii s dokladom, ktorým budete cestovať. Pred zmenou rezervácie si vyžiadajte podmienky dopravcu; nespoliehajte sa na automatické uznanie starého mena."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Na žiadosť",
+          "value": "Okresný úrad podľa trvalého (alebo posledného) pobytu na Slovensku."
+        },
+        {
+          "label": "Po rozvode späť",
+          "value": "Návrat k predchádzajúcemu priezvisku oznámite matrike, kde bol sobáš, do 3 mesiacov od právoplatnosti rozsudku."
+        },
+        {
+          "label": "Elektronicky",
+          "value": "Občiansky preukaz s čipom, bezpečnostný osobný kód a kvalifikovaný elektronický podpis."
+        },
+        {
+          "label": "Potom",
+          "value": "Nový občiansky preukaz a vodičský preukaz do 30 dní."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Po rozvode chcem iné priezvisko ako predošlé",
+          "body": "To je zmena na žiadosť, podáva sa na okresnom úrade."
+        },
+        {
+          "label": "Chcem priezvisko bez -ová",
+          "body": "Je to zmena priezviska na žiadosť; podmienky vám povie okresný úrad alebo matrika."
+        },
+        {
+          "label": "Ide o dieťa",
+          "body": "Žiadosť podávajú rodičia; na slovensko.sk je na to samostatná služba."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zistite, kam to patrí",
+          "body": "Okresný úrad pri zmene na žiadosť, matrika pri návrate po rozvode."
+        },
+        {
+          "title": "Podajte žiadosť",
+          "body": "Osobne alebo elektronicky s eID.",
+          "action": {
+            "label": "Služby na slovensko.sk",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-suvisiace-so-zmenou-men"
+          }
+        },
+        {
+          "title": "Do 30 dní vymeňte doklady",
+          "body": "Občiansky preukaz, vodičský preukaz a podľa potreby pas."
+        },
+        {
+          "title": "Oznámte zmenu",
+          "body": "Zamestnávateľovi, zdravotnej poisťovni, Sociálnej poisťovni a banke."
+        }
+      ],
+      "pitfalls": [
+        "Lehota 3 mesiace na návrat k priezvisku po rozvode.",
+        "Elektronické podanie bez kvalifikovaného podpisu úrad neprijme.",
+        "Pas a letenky na pôvodné meno."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Služby súvisiace so zmenou mena a priezviska",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-suvisiace-so-zmenou-men"
+        },
+        {
+          "label": "Slovensko.sk – Civilný sobáš (zmena dokladov)",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_civilny-sobas1/"
+        }
+      ]
+    }
   },
   {
     "slug": "rodny-list",
@@ -1955,7 +2919,75 @@
         "title": "Pripravte doklad pre zahraničné použitie",
         "body": "Pred objednaním ďalšieho vyhotovenia sa príjemcu v zahraničí opýtajte na požadovaný typ dokladu, jazyk a prípadné úradné overenie. Požiadavky sa líšia podľa štátu a účelu použitia."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Prvý rodný list",
+          "value": "Zadarmo. Ak rodičia podpísali dohodu o mene, matrika ho pošle doporučene na trvalý pobyt matky, zvyčajne 4. až 5. deň po pôrode."
+        },
+        {
+          "label": "Dohoda o mene",
+          "value": "Podpíšete ju osobne počas tehotenstva, v pôrodnici alebo elektronicky."
+        },
+        {
+          "label": "Duplikát",
+          "value": "7 € osobne, 3,50 € elektronicky."
+        },
+        {
+          "label": "Kto vydáva",
+          "value": "Matrika podľa miesta narodenia."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Rodný list neprišiel poštou",
+          "body": "Vyzdvihnite ho na matrike podľa miesta narodenia. Manželia: otec so sobášnym listom a občianskymi preukazmi oboch rodičov."
+        },
+        {
+          "label": "Nie sme manželia",
+          "body": "Matka prevezme rodný list s občianskym preukazom. Pri určení otcovstva prídu obaja rodičia."
+        },
+        {
+          "label": "Chceme priezvisko bez -ová",
+          "body": "Podáte osobitnú žiadosť na matrike po narodení."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Podpíšte dohodu o mene ešte pred pôrodom",
+          "body": "Potom rodný list príde domov sám.",
+          "action": {
+            "label": "Rodný list na slovensko.sk",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_rodny-list"
+          }
+        },
+        {
+          "title": "Skontrolujte údaje v rodnom liste",
+          "body": "Chyby riešte priamo na matrike."
+        },
+        {
+          "title": "Duplikát si objednajte elektronicky",
+          "body": "Za 3,50 € namiesto 7 €.",
+          "action": {
+            "label": "Duplikát rodného listu",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_vydanie-duplikatu-rodneho-list"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Bez dohody o mene musí niekto ísť na matriku osobne.",
+        "Ak otec nemôže prísť, treba jeho úradne overený súhlas.",
+        "Duplikát na úrade stojí dvakrát viac ako elektronicky."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Rodný list",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_rodny-list"
+        }
+      ]
+    }
   },
   {
     "slug": "sobas-na-slovensku",
@@ -2042,7 +3074,79 @@
         "title": "Potvrďte si termín a spôsob prevzatia dokladu",
         "body": "Pred obradom si s matrikou potvrďte mená snúbencov, termín, miesto, kontaktné údaje, potrebnú prítomnosť osôb, zoznam dokladov a spôsob prevzatia sobášneho listu. Prípadné odlišnosti riešte vopred."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Kde",
+          "value": "Matrika podľa trvalého pobytu jedného zo snúbencov. Iná matrika alebo iné miesto iba s povolením."
+        },
+        {
+          "label": "Kedy podať žiadosť",
+          "value": "Najneskôr 7 dní pred sobášom, osobne obaja."
+        },
+        {
+          "label": "Doklady",
+          "value": "Stačí platný občiansky preukaz. Rozvedení aj právoplatný rozsudok, vdovci úmrtný list."
+        },
+        {
+          "label": "Na obrade",
+          "value": "Obaja snúbenci a dvaja svedkovia."
+        },
+        {
+          "label": "Po sobáši",
+          "value": "Pri zmene priezviska nový občiansky preukaz a vodičský preukaz do 30 dní."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Chceme sa zobrať inde ako na matrike",
+          "body": "Požiadajte matriku o povolenie iného miesta."
+        },
+        {
+          "label": "Jeden z nás je cudzinec",
+          "body": "Zoznam dokladov a ich preklad si vyžiadajte priamo na matrike."
+        },
+        {
+          "label": "Letíme na svadobnú cestu",
+          "body": "Letenku kupujte na meno v pase, ktorý budete mať pri sebe."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Dohodnite termín s matrikou",
+          "body": "Pri inom mieste požiadajte o povolenie."
+        },
+        {
+          "title": "Aspoň 7 dní vopred podajte žiadosť",
+          "body": "Osobne obaja, s občianskymi preukazmi.",
+          "action": {
+            "label": "Civilný sobáš na slovensko.sk",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_civilny-sobas1/"
+          }
+        },
+        {
+          "title": "Zabezpečte dvoch svedkov",
+          "body": "Na obrade musia byť prítomní."
+        },
+        {
+          "title": "Do 30 dní vymeňte doklady",
+          "body": "Pri zmene priezviska. Oznámte to aj zamestnávateľovi, poisťovni a banke."
+        }
+      ],
+      "pitfalls": [
+        "Žiadosť podaná neskôr ako 7 dní pred sobášom.",
+        "Letenka na nové priezvisko, keď pas je ešte na staré.",
+        "Zabudnutá lehota 30 dní na nový občiansky preukaz."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Civilný sobáš",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_civilny-sobas1/"
+        }
+      ]
+    }
   },
   {
     "slug": "vybavenie-po-umrti",
@@ -2150,7 +3254,83 @@
         "title": "Prepojenie na dedičské konanie",
         "body": "Súvisiaci návod Dedičské konanie: /navody/dedicske-konanie/. Vytvorte zoznam majetku, záväzkov a dokumentov, ktoré bude potrebné preveriť s povereným notárom."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Úmrtie doma",
+          "value": "Volajte 112 alebo 155. Lekár vystaví list o prehliadke mŕtveho."
+        },
+        {
+          "label": "Úmrtný list",
+          "value": "Vydá matrika podľa miesta úmrtia. Prineste list o prehliadke, svoj a jeho občiansky preukaz."
+        },
+        {
+          "label": "Doklady zosnulého",
+          "value": "Dňom smrti strácajú platnosť. Odovzdajte ich na okresnom riaditeľstve Policajného zboru."
+        },
+        {
+          "label": "Príspevok na pohreb",
+          "value": "200 €, požiadate na úrade práce do 1 roka od pohrebu."
+        },
+        {
+          "label": "Dedičstvo",
+          "value": "Notára určí súd sám, vybrať si ho nemôžete."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Zomrel v nemocnici",
+          "body": "Úmrtie hlási zdravotnícke zariadenie. Vy idete na matriku a potom do pohrebnej služby."
+        },
+        {
+          "label": "Poberal dôchodok",
+          "body": "Matrika hlási úmrtia Sociálnej poisťovni raz mesačne, sami to robiť nemusíte."
+        },
+        {
+          "label": "Mal zbrane",
+          "body": "Polícia si ich vyzdvihne a ponechá do konca dedičského konania."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zaneste list o prehliadke na matriku",
+          "body": "Dostanete úmrtný list."
+        },
+        {
+          "title": "Dohodnite pohreb",
+          "body": "Pohrebná služba potvrdí aj žiadosť o príspevok na pohreb."
+        },
+        {
+          "title": "Požiadajte o príspevok 200 €",
+          "body": "Na úrade práce podľa posledného pobytu zosnulého, alebo elektronicky.",
+          "action": {
+            "label": "Príspevok na pohreb",
+            "url": "https://www.mpsvr.sk/sk/rodina-socialna-pomoc/prispevok-pohreb/"
+          }
+        },
+        {
+          "title": "Odovzdajte doklady a oznámte úmrtie",
+          "body": "Polícii doklady, banke, dodávateľom energií, operátorovi a správcovi domu."
+        }
+      ],
+      "pitfalls": [
+        "Lehota 1 rok na príspevok na pohreb.",
+        "Zapožičané zdravotné pomôcky treba vrátiť zdravotnej poisťovni.",
+        "Notára si nevyberáte, súd ho pridelí sám."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Úmrtie",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_umrtie2"
+        },
+        {
+          "label": "MPSVR SR – Príspevok na pohreb",
+          "url": "https://www.mpsvr.sk/sk/rodina-socialna-pomoc/prispevok-pohreb/"
+        }
+      ]
+    }
   },
   {
     "slug": "kataster-vlastnictvo",
@@ -2253,7 +3433,71 @@
         "title": "Zaznamenajte stav overenia",
         "body": "Pri kontrole si poznačte dátum, katastrálne územie, číslo listu vlastníctva a to, či ste údaje videli len informatívne. Pred podpisom dokumentov vykonajte novú kontrolu; starý snímok nemusí zachytávať neskoršie zmeny."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Zadarmo",
+          "value": "Vlastníka, list vlastníctva, ťarchy a plomby uvidíte v CICA bez prihlásenia. Je to len informatívne."
+        },
+        {
+          "label": "Úradný výpis",
+          "value": "8 €. Vyžaduje ho banka, súd, notár aj exekútor."
+        },
+        {
+          "label": "Kde ho dostanete",
+          "value": "Elektronicky na portáli ESKN, na ktoromkoľvek katastrálnom odbore alebo na pošte."
+        },
+        {
+          "label": "Plomba (P)",
+          "value": "Na nehnuteľnosti práve prebieha konanie, napríklad prevod alebo záložné právo. Údaje sa ešte môžu zmeniť."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Kupujem byt",
+          "body": "Pozrite ťarchy a plombu. Pri plombe zistite na katastri, o aké konanie ide."
+        },
+        {
+          "label": "Chcem vidieť hranice pozemku",
+          "body": "Použite mapu ZBGIS (MAPKA)."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pozrite si list vlastníctva zadarmo",
+          "body": "V CICA podľa obce a čísla LV alebo parcely.",
+          "action": {
+            "label": "Otvoriť CICA",
+            "url": "https://kataster.vugk.sk/"
+          }
+        },
+        {
+          "title": "Skontrolujte ťarchy a plombu",
+          "body": "Záložné právo, vecné bremeno, prebiehajúce konanie."
+        },
+        {
+          "title": "Pre úrad či banku si objednajte úradný výpis",
+          "body": "Za 8 € na ESKN, katastri alebo pošte.",
+          "action": {
+            "label": "Portál ESKN",
+            "url": "https://kataster.skgeodesy.sk/eskn-portal/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Informatívny výpis banka ani súd neprijme.",
+        "Plomba znamená, že zápis ešte nie je hotový.",
+        "Platenie sprostredkovateľom za výpis, ktorý je na katastri za 8 €."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "ÚGKK SR – Overenie vlastníctva",
+          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+        }
+      ]
+    }
   },
   {
     "slug": "kupa-bytu",
@@ -2384,7 +3628,79 @@
         "title": "Oddeľte kontrolu vlastníctva od platby",
         "body": "Do vlastného kontrolného zoznamu uložte výsledok preverenia vlastníka, podielov, tiarch a plomb a samostatne si nechajte vysvetliť spôsob úschovy a uvoľnenia kúpnej ceny. Samotný náhľad v katastri nepotvrdzuje bezpečnosť platobného postupu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Vlastník a ťarchy",
+          "value": "Zadarmo v CICA. Úradný výpis z listu vlastníctva stojí 8 €."
+        },
+        {
+          "label": "Návrh na vklad",
+          "value": "50 € elektronicky, 100 € na papieri. Zrýchlene do 15 dní za 150 € alebo 300 €."
+        },
+        {
+          "label": "Rozhodnutie katastra",
+          "value": "Do 30 dní, pri zmluve od advokáta alebo notára do 20 dní."
+        },
+        {
+          "label": "Poistenie",
+          "value": "Pri kúpe na úver je poistenie nehnuteľnosti povinné."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Na liste vlastníctva je plomba",
+          "body": "Prebieha konanie. Zistite na katastri, o čo ide, kým zaplatíte."
+        },
+        {
+          "label": "Kupujem na hypotéku",
+          "body": "Rezervačnú zálohu dávajte až s istotou, že banka úver schváli."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Overte vlastníka, ťarchy a plombu",
+          "body": "V CICA zadarmo.",
+          "action": {
+            "label": "Otvoriť CICA",
+            "url": "https://kataster.vugk.sk/"
+          }
+        },
+        {
+          "title": "Dajte si skontrolovať zmluvy",
+          "body": "Rezervačnú aj kúpnu, vrátane úschovy kúpnej ceny."
+        },
+        {
+          "title": "Podajte návrh na vklad elektronicky",
+          "body": "Za polovičný poplatok.",
+          "action": {
+            "label": "Prevod nehnuteľnosti",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_postup-pri-prevode-nehnutelnos"
+          }
+        },
+        {
+          "title": "Prevezmite byt s protokolom",
+          "body": "Stavy meračov, kľúče, prepis energií."
+        }
+      ],
+      "pitfalls": [
+        "Platba predávajúcemu priamo, bez úschovy.",
+        "Prehliadnuté záložné právo alebo vecné bremeno.",
+        "Poplatky za vklad sa nevracajú ani pri zamietnutí."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Postup pri prevode nehnuteľnosti",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_postup-pri-prevode-nehnutelnos"
+        },
+        {
+          "label": "ÚGKK SR – Overenie vlastníctva",
+          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+        }
+      ]
+    }
   },
   {
     "slug": "predaj-bytu",
@@ -2440,7 +3756,75 @@
         "title": "Uložte si doklad o podaní a výsledku vkladu",
         "body": "Po podaní návrhu si bezpečne odložte potvrdenie a identifikátor konania. Pred odovzdaním bytu porovnajte výsledok konania s dohodnutými podmienkami platby a odovzdania; prípadný nesúlad riešte s právnikom."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Návrh na vklad",
+          "value": "50 € elektronicky, 100 € na papieri. Zrýchlene do 15 dní za 150 € alebo 300 €."
+        },
+        {
+          "label": "Rozhodnutie katastra",
+          "value": "Do 30 dní, pri zmluve od advokáta alebo notára do 20 dní."
+        },
+        {
+          "label": "Podpisy",
+          "value": "Na papieri úradne overené, elektronicky kvalifikovaný elektronický podpis s časovou pečiatkou."
+        },
+        {
+          "label": "Úradný výpis z LV",
+          "value": "8 € na katastri, ESKN alebo pošte."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Na byte je hypotéka",
+          "body": "Zistite v banke zostatok a ako sa vymaže záložné právo pri predaji."
+        },
+        {
+          "label": "Byt má viac vlastníkov",
+          "body": "Zmluvu musia podpísať všetci spoluvlastníci."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Skontrolujte list vlastníctva",
+          "body": "Spoluvlastníci, záložné práva, plomby.",
+          "action": {
+            "label": "Otvoriť CICA",
+            "url": "https://kataster.vugk.sk/"
+          }
+        },
+        {
+          "title": "Pripravte zmluvu s právnikom",
+          "body": "Aj spôsob bezpečnej platby."
+        },
+        {
+          "title": "Podajte návrh na vklad",
+          "body": "Dohodnite, kto ho podá a kto sleduje konanie.",
+          "action": {
+            "label": "Prevod nehnuteľnosti",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_postup-pri-prevode-nehnutelnos"
+          }
+        },
+        {
+          "title": "Odovzdajte byt s protokolom",
+          "body": "Oznámte zmenu správcovi domu."
+        }
+      ],
+      "pitfalls": [
+        "Odovzdanie kľúčov pred zaplatením.",
+        "Neúplné prílohy predĺžia konanie na katastri.",
+        "Zaplatený poplatok za vklad sa pri zamietnutí nevracia."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – Postup pri prevode nehnuteľnosti",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_postup-pri-prevode-nehnutelnos"
+        }
+      ]
+    }
   },
   {
     "slug": "hypoteka-prva-ziadost",
@@ -2545,7 +3929,75 @@
         "title": "Chráňte osobné a príjmové doklady",
         "body": "Pred odoslaním výpisov, potvrdení o príjme alebo dokladov totožnosti overte totožnosť príjemcu a bezpečný spôsob doručenia. Uložte si zoznam odovzdaných podkladov a termíny ich platnosti."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Limit splátok (DSTI)",
+          "value": "Splátky všetkých dlhov najviac 60 % príjmu domácnosti."
+        },
+        {
+          "label": "Rezerva na úrok",
+          "value": "Banka počíta so sadzbou vyššou o 2 percentuálne body (najviac 6 %)."
+        },
+        {
+          "label": "Započíta sa",
+          "value": "Čistý príjem, existujúce úvery a životné minimum domácnosti."
+        },
+        {
+          "label": "Poistenie",
+          "value": "Pri kúpe na úver je poistenie nehnuteľnosti povinné."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Mám aj spotrebný úver alebo kreditku",
+          "body": "Znižuje to sumu, ktorú vám banka požičia. Zvážte ich splatenie pred žiadosťou."
+        },
+        {
+          "label": "Ešte nemám vybratú nehnuteľnosť",
+          "body": "Banka vám vie predbežne povedať, koľko požičia, ešte pred rezerváciou."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Spíšte príjmy, výdavky a všetky úvery",
+          "body": "Vrátane limitov kreditných kariet."
+        },
+        {
+          "title": "Spočítajte, akú splátku zvládnete",
+          "body": "Aj pri sadzbe vyššej o 2 body.",
+          "action": {
+            "label": "Hypotekárna kalkulačka",
+            "url": "/kalkulacky/hypotekarna-kalkulacka/"
+          }
+        },
+        {
+          "title": "Vyžiadajte si písomné ponuky",
+          "body": "Pri rovnakej výške a splatnosti, porovnajte RPMN."
+        },
+        {
+          "title": "Pred rezerváciou si overte schválenie",
+          "body": "Čo sa stane so zálohou, ak úver neschvália."
+        }
+      ],
+      "pitfalls": [
+        "Rezervačná záloha bez istoty, že úver schvália.",
+        "Zabudnuté limity kreditných kariet znižujú výšku úveru.",
+        "Žiadna rezerva na rast úroku po fixácii."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – DSTI",
+          "url": "https://nbs.sk/financna-stabilita/nastroje-fs/dsti/"
+        },
+        {
+          "label": "NBS – Chceme bývať sami",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/chceme-byvat-sami/"
+        }
+      ]
+    }
   },
   {
     "slug": "fixacia-hypoteky",
@@ -2598,7 +4050,67 @@
         "title": "Skontrolujte prvú splátku po zmene",
         "body": "Po účinnosti novej sadzby porovnajte skutočne inkasovanú splátku s potvrdeným kalendárom. Pri rozdiele požiadajte banku o písomné vysvetlenie pred vlastnou úpravou trvalého príkazu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Koniec fixácie",
+          "value": "Vo výročí fixácie môžete úver splatiť alebo prejsť inam bez poplatku za predčasné splatenie."
+        },
+        {
+          "label": "Bežné fixácie",
+          "value": "2 až 5 rokov. Dlhšia fixácia býva drahšia."
+        },
+        {
+          "label": "Možnosti",
+          "value": "Prijať novú ponuku banky, vyjednať lepšiu, refinancovať alebo mimoriadne splatiť."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Banka mi poslala novú sadzbu",
+          "body": "Vyžiadajte si aj ponuky iných bánk pri rovnakej zostávajúcej istine a splatnosti."
+        },
+        {
+          "label": "Mám našetrené peniaze",
+          "body": "Vo výročí fixácie ich môžete použiť na mimoriadnu splátku bez poplatku."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Nájdite dátum konca fixácie",
+          "body": "V zmluve alebo oznámení banky."
+        },
+        {
+          "title": "Zoberte si ponuky aspoň troch bánk",
+          "body": "Rovnaká istina a splatnosť."
+        },
+        {
+          "title": "Porovnajte splátku a celkové náklady",
+          "body": "Vrátane nákladov na prechod.",
+          "action": {
+            "label": "Kalkulačka refinancovania",
+            "url": "/kalkulacky/refinancovanie/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Automatické prijatie novej sadzby bez porovnania.",
+        "Rozhodovanie tesne pred koncom fixácie, keď nestihnete refinancovať.",
+        "Porovnanie iba splátky bez celkových nákladov."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Ako zmeniť úver",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/ako-zmenit-uver/"
+        },
+        {
+          "label": "NBS – Chceme bývať sami",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/chceme-byvat-sami/"
+        }
+      ]
+    }
   },
   {
     "slug": "urok-a-rpmn",
@@ -2645,7 +4157,71 @@
         "title": "Skontrolujte predpoklady výpočtu",
         "body": "Pri použití kalkulačky si odložte zadanú výšku úveru, splatnosť, frekvenciu splátok a započítané náklady. Výsledok porovnajte s písomnou ponukou poskytovateľa, ktorá môže obsahovať ďalšie podmienky. Ak sa výsledky líšia, najprv skontrolujte dátum čerpania, dátumy splátok a to, či poplatok platíte vopred alebo je súčasťou úveru."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Úrok",
+          "value": "Cena za požičané peniaze."
+        },
+        {
+          "label": "RPMN",
+          "value": "Úrok plus jednorazové a pravidelné poplatky, prepočítané na rok. Lepšie na porovnanie."
+        },
+        {
+          "label": "Porovnanie",
+          "value": "Iba pri rovnakej sume, splatnosti a fixácii."
+        },
+        {
+          "label": "Kalkulačka NBS",
+          "value": "Informatívne prepočíta RPMN spotrebiteľského úveru."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Nižší úrok, ale vyššie RPMN",
+          "body": "Ponuka má vyššie poplatky. Rozhoduje RPMN a celková suma."
+        },
+        {
+          "label": "Ponuky majú inú splatnosť",
+          "body": "Porovnajte celkovú sumu na zaplatenie, jedno percento nestačí."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pri každej ponuke si zapíšte úrok, RPMN a celkovú sumu",
+          "body": "Z predzmluvných informácií."
+        },
+        {
+          "title": "Skontrolujte, čo RPMN nezahŕňa",
+          "body": "Napríklad poistenie či vedenie účtu."
+        },
+        {
+          "title": "Prepočítajte ponuku",
+          "body": "Ak je to spotrebiteľský úver.",
+          "action": {
+            "label": "Kalkulačka RPMN (NBS)",
+            "url": "https://rpmn.nbs.sk/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Rozhodnutie podľa úroku bez poplatkov.",
+        "Ponuky s rôznou splatnosťou.",
+        "Poplatky, ktoré v RPMN nie sú."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Kalkulačka RPMN",
+          "url": "https://rpmn.nbs.sk/"
+        },
+        {
+          "label": "NBS – Chceme bývať sami",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/zivotne-situacie/chceme-byvat-sami/"
+        }
+      ]
+    }
   },
   {
     "slug": "bezpecne-sporenie",
@@ -2694,7 +4270,67 @@
         "title": "Zaznamenajte podmienky zmeny produktu",
         "body": "Pred otvorením sporenia si uložte aktuálne podmienky, informáciu o dostupnosti vkladu a postup pri zmene sadzby alebo poplatkov. Pri oznámení zmeny ich porovnajte s pôvodnými dokumentmi."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Ochrana vkladov",
+          "value": "Do 100 000 € v jednej banke, chráni Fond ochrany vkladov."
+        },
+        {
+          "label": "Chránené",
+          "value": "Bežné a sporiace účty, termínované vklady, vkladné knižky na meno."
+        },
+        {
+          "label": "Nechránené",
+          "value": "Investičné životné poistenie, podielové fondy, dôchodkové sporenie, zlato."
+        },
+        {
+          "label": "Termínovaný vklad",
+          "value": "Pri predčasnom výbere môžete prísť o úrok alebo zaplatiť sankciu."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Mám viac ako 100 000 €",
+          "body": "Ochrana platí na každú banku osobitne. Rozdeľte peniaze medzi viac bánk."
+        },
+        {
+          "label": "Ponúkajú mi vyšší výnos",
+          "body": "Ak závisí od trhov, nejde o sporenie a vklad nie je chránený."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Určte cieľ a kedy peniaze potrebujete",
+          "body": "Rezerva musí byť dostupná rýchlo."
+        },
+        {
+          "title": "Porovnajte úrok, poplatky a výber",
+          "body": "Aj kedy sa úrok vypláca."
+        },
+        {
+          "title": "Nastavte trvalý príkaz",
+          "body": "Hneď po výplate.",
+          "action": {
+            "label": "Kalkulačka sporenia",
+            "url": "/kalkulacky/sporenie/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Investícia predaná ako sporenie.",
+        "Viazanosť, keď peniaze potrebujete skôr.",
+        "Vyšší úrok vyplácaný až na konci môže vyniesť menej ako nižší vyplácaný ročne."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Sporenie",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/financne-produkty/sporenie-a-investovanie/sporenie/"
+        }
+      ]
+    }
   },
   {
     "slug": "rodinny-financny-plan",
@@ -2743,7 +4379,71 @@
         "title": "Rozdeľte úlohy a bezpečne aktualizujte plán",
         "body": "Určte zodpovednú osobu, termíny kontroly platieb a obnov, miesto aktuálnej verzie rozpočtu a kto zapisuje zmeny. Zdieľajte len nevyhnutné údaje; heslá ani citlivé doklady neukladajte do verejných odkazov či spoločnej tabuľky."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Základ",
+          "value": "Čisté príjmy domácnosti, splátky a nevyhnutné výdavky."
+        },
+        {
+          "label": "Poradie",
+          "value": "Najprv rezerva, potom ciele s termínom a mesačnou sumou."
+        },
+        {
+          "label": "Jedny peniaze, jeden cieľ",
+          "value": "Tú istú sumu nepočítajte do viacerých cieľov."
+        },
+        {
+          "label": "Revízia",
+          "value": "Pri zmene príjmu, bývania alebo záväzkov."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Šetríme na viac vecí naraz",
+          "body": "Ku každému cieľu priraďte sumu, termín a samostatný mesačný príspevok."
+        },
+        {
+          "label": "Narodilo sa dieťa",
+          "body": "Prepočítajte príjmy a výdavky, materská a rodičovský príspevok menia rozpočet."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Spíšte príjmy a pevné výdavky",
+          "body": "Aj splátky a poistky."
+        },
+        {
+          "title": "Vytvorte rezervu",
+          "body": "Skôr ako začnete šetriť na ciele.",
+          "action": {
+            "label": "Kalkulačka rezervy",
+            "url": "/kalkulacky/financna-rezerva/"
+          }
+        },
+        {
+          "title": "Pridajte ciele so sumou a termínom",
+          "body": "Mesačný príspevok na každý zvlášť.",
+          "action": {
+            "label": "Kalkulačka sporenia",
+            "url": "/kalkulacky/sporenie/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Plán bez rezervy na nečakané výdavky.",
+        "Tie isté peniaze vo viacerých cieľoch.",
+        "Plán, ktorý sa po zmene príjmu neupraví."
+      ],
+      "checked": "12. 11. 2026",
+      "sources": [
+        {
+          "label": "5peňazí – Ako na domáci rozpočet",
+          "url": "https://5penazi.sk/financna-kniznica/ako-na-domaci-rozpocet/"
+        }
+      ]
+    }
   },
   {
     "slug": "kupa-elektromobilu",
@@ -2804,7 +4504,75 @@
         "title": "Porovnajte náklady na rovnaký počet kilometrov",
         "body": "Modelovo pri 15 000 km ročne a spotrebe 20 kWh/100 km potrebuje auto 3 000 kWh z batérie. Ak nameraná energia zo siete vrátane strát predstavuje 3 300 kWh a priemerná cena je 0,25 €/kWh, ročný výdavok na elektrinu je 825 €. Pri porovnaní áut použite rovnaký nájazd a samostatne započítajte ostatné náklady."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Najprv",
+          "value": "Kde budete nabíjať. Bez nabíjania doma alebo v práci sa náklady zvyšujú."
+        },
+        {
+          "label": "Pri aute zistite",
+          "value": "Využiteľnú kapacitu batérie, nabíjaciu krivku, konektory a záruku na batériu."
+        },
+        {
+          "label": "Jazdené auto",
+          "value": "Stav batérie z dôveryhodnej diagnostiky a zostávajúca záruka."
+        },
+        {
+          "label": "Náklady",
+          "value": "Porovnajte celkové: cena, poistenie, pneumatiky, nabíjanie, wallbox."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Jazdím najmä po meste",
+          "body": "Stačí menšia batéria, ak nabíjate doma alebo v práci."
+        },
+        {
+          "label": "Často chodím na dlhé trasy",
+          "body": "Sledujte rýchlosť nabíjania a reálnu diaľničnú spotrebu."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Spíšte bežné a dlhé trasy",
+          "body": "A kde môžete nabíjať."
+        },
+        {
+          "title": "Porovnajte náklady s benzínom",
+          "body": "Podľa vášho nájazdu.",
+          "action": {
+            "label": "Elektromobil vs. benzín",
+            "url": "/kalkulacky/ev-vs-benzin/"
+          }
+        },
+        {
+          "title": "Pri jazdenom aute si vyžiadajte diagnostiku batérie",
+          "body": "A históriu z evidencie.",
+          "action": {
+            "label": "Kontrola auta pred kúpou",
+            "url": "/navody/kontrola-vozidla-pred-kupou/"
+          }
+        },
+        {
+          "title": "Pred podpisom potvrďte výbavu a káble",
+          "body": "Aj záruky a odovzdanie."
+        }
+      ],
+      "pitfalls": [
+        "Kúpa bez vyriešeného nabíjania.",
+        "Dojazd z katalógu namiesto reálneho v zime.",
+        "Jazdené auto bez overeného stavu batérie."
+      ],
+      "checked": "12. 11. 2026",
+      "sources": [
+        {
+          "label": "EAFO – spotrebiteľský portál",
+          "url": "https://alternative-fuels-observatory.ec.europa.eu/consumer-portal"
+        }
+      ]
+    }
   },
   {
     "slug": "domace-nabijanie",
@@ -2852,7 +4620,75 @@
         "title": "Dohodnite spôsob merania spotreby",
         "body": "Ak sa o elektrinu delíte s ďalšími osobami, vopred si dohodnite meranie a vyúčtovanie spotreby wallboxu. Pri dynamickom riadení výkonu si nechajte vysvetliť, ako reaguje na ostatné spotrebiče. Nechajte si vysvetliť správu používateľov a aktualizácie; predvolené heslá zmeňte podľa pokynov výrobcu a nezapisujte ich do protokolu."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Kto to posúdi",
+          "value": "Kvalifikovaný elektrikár: rozvádzač, istenie, príkon a vedenie k parkovaniu."
+        },
+        {
+          "label": "Viac príkonu",
+          "value": "Zmenu hlavného ističa alebo kapacity rieši váš distribútor."
+        },
+        {
+          "label": "Rýchlosť",
+          "value": "30 kWh pri 3,7 kW trvá asi 8,1 hodiny, pri 11 kW asi 2,7 hodiny (bez strát)."
+        },
+        {
+          "label": "Obmedzenie",
+          "value": "Výkon určuje aj palubná nabíjačka auta. Silnejší wallbox nemusí nabíjať rýchlejšie."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Bývam v bytovke",
+          "body": "Inštaláciu v spoločných priestoroch a meranie spotreby preberte vopred so správcom domu."
+        },
+        {
+          "label": "Chcem nabíjať zo zásuvky",
+          "body": "Nech to posúdi elektrikár. Predlžovačka nie je trvalé riešenie."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zavolajte elektrikára na posúdenie",
+          "body": "Písomný rozsah montáže a rozpočet."
+        },
+        {
+          "title": "Ak treba viac príkonu, požiadajte distribútora",
+          "body": "Postup pri existujúcom odbernom mieste.",
+          "action": {
+            "label": "ZSD – e-mobilita",
+            "url": "https://www.zsdis.sk/Uvod/E-mobilita"
+          }
+        },
+        {
+          "title": "Spočítajte náklady na nabíjanie doma",
+          "body": "Podľa vašej ceny elektriny.",
+          "action": {
+            "label": "Kalkulačka ceny nabíjania",
+            "url": "/kalkulacky/cena-nabijania/"
+          }
+        },
+        {
+          "title": "Uložte si revíziu a nastavenia",
+          "body": "Doklady o kontrole, nastavený prúd, kontakt na servis."
+        }
+      ],
+      "pitfalls": [
+        "Svojpomocné zapojenie wallboxu.",
+        "Wallbox silnejší, ako zvládne auto alebo prípojka.",
+        "Predlžovací kábel ako trvalé riešenie."
+      ],
+      "checked": "12. 11. 2026",
+      "sources": [
+        {
+          "label": "ZSD – E-mobilita",
+          "url": "https://www.zsdis.sk/Uvod/E-mobilita"
+        }
+      ]
+    }
   },
   {
     "slug": "cesta-elektromobilom",
@@ -2908,7 +4744,71 @@
         "title": "Prepočítajte rezervu na percentá batérie",
         "body": "Modelovo pri využiteľnej kapacite 75 kWh a štarte na 80 % máte 60 kWh. Ak úsek spotrebuje 45 kWh, zostáva 15 kWh, teda približne 20 %. Ak si stanovíte rezervu 15 %, plánovaná spotreba môže byť najviac 48,75 kWh. Pri zhoršení podmienok zvoľte skoršiu zastávku; percentá a spotreba sú odhady."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Spotreba",
+          "value": "Na diaľnici, v zime a vo vetre je vyššia. Počítajte so spotrebou z podobných podmienok, nie z katalógu."
+        },
+        {
+          "label": "Rezerva",
+          "value": "Prichádzajte na každú zastávku aj do cieľa s rezervou energie."
+        },
+        {
+          "label": "Zastávky",
+          "value": "Podľa konektora, výkonu, prevádzky a spôsobu platby. Ku každej majte náhradnú."
+        },
+        {
+          "label": "Cena",
+          "value": "Verejné rýchlonabíjanie býva drahšie ako domáce."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Je mráz",
+          "body": "Rezervu zvýšte, v chlade auto spotrebuje viac energie."
+        },
+        {
+          "label": "Stanica nefunguje",
+          "body": "Choďte na náhradnú, preto plánujte rezervu aj na presun."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Naplánujte trasu a zastávky",
+          "body": "S náhradnou stanicou ku každej.",
+          "action": {
+            "label": "Mapa nabíjačiek",
+            "url": "/data/nabijacky/"
+          }
+        },
+        {
+          "title": "Spočítajte cenu cesty",
+          "body": "Podľa spotreby a cien nabíjania.",
+          "action": {
+            "label": "Kalkulačka ceny cesty",
+            "url": "/kalkulacky/cena-cesty/"
+          }
+        },
+        {
+          "title": "Pred odchodom skontrolujte aplikácie a karty",
+          "body": "Funkčné prihlásenie a platbu."
+        }
+      ],
+      "pitfalls": [
+        "Plán bez rezervy energie.",
+        "Jediná stanica bez náhrady.",
+        "Spotreba z katalógu namiesto reálnej na diaľnici."
+      ],
+      "checked": "12. 11. 2026",
+      "sources": [
+        {
+          "label": "EAFO – ceny nabíjania elektromobilov",
+          "url": "https://alternative-fuels-observatory.ec.europa.eu/markets-and-policy/market-and-consumer-insights/electric-vehicle-recharging-prices"
+        }
+      ]
+    }
   },
   {
     "slug": "prepis-auta",
@@ -3689,7 +5589,67 @@
         "title": "Pripravte si scenár predaja pred splatením",
         "body": "Požiadajte financujúcu spoločnosť o písomný postup a orientačné vyčíslenie záväzku k zvolenému dátumu. Overte, či je na prevod vozidla potrebný jej súhlas a ako sa uvoľní prípadné zabezpečenie."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Úver",
+          "value": "Auto je vaše od kúpy."
+        },
+        {
+          "label": "Finančný leasing",
+          "value": "Auto patrí leasingovej spoločnosti, vaše bude až po poslednej splátke. Havarijné poistenie je povinné."
+        },
+        {
+          "label": "Operatívny leasing",
+          "value": "Auto nikdy nebude vaše. Poistenie, servis aj opravy rieši leasingová spoločnosť."
+        },
+        {
+          "label": "Porovnanie",
+          "value": "Celková zaplatená suma pri rovnakej cene auta, dobe a akontácii, plus čo vám na konci zostane."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Chcem auto po splatení vlastniť",
+          "body": "Úver alebo finančný leasing. Pozrite poslednú splátku a odkúpenie."
+        },
+        {
+          "label": "Chcem iba platiť mesačne a vymeniť auto",
+          "body": "Operatívny leasing, ale skontrolujte limity nájazdu a sankcie."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Vyžiadajte si ponuky na to isté auto",
+          "body": "Rovnaká cena, doba a akontácia."
+        },
+        {
+          "title": "Sčítajte všetky platby",
+          "body": "Akontácia, splátky, odkúpenie, poistenie.",
+          "action": {
+            "label": "Kalkulačka leasingu",
+            "url": "/kalkulacky/leasing/"
+          }
+        },
+        {
+          "title": "Prečítajte si predčasné ukončenie a totálnu škodu",
+          "body": "Komu poisťovňa vyplatí plnenie."
+        }
+      ],
+      "pitfalls": [
+        "Porovnanie iba mesačnej splátky.",
+        "Vysoká posledná splátka alebo povinné odkúpenie.",
+        "Prekročený nájazd pri operatívnom leasingu."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "NBS – Lízing",
+          "url": "https://nbs.sk/dohlad-nad-financnym-trhom/ofs/financne-produkty/uvery/lizing/"
+        }
+      ]
+    }
   },
   {
     "slug": "zimne-pneumatiky",
@@ -3741,7 +5701,75 @@
         "title": "Založte si záznam o sezónnej kontrole",
         "body": "Poznačte rozmery a označenie pneumatík, nameraný tlak podľa odporúčania výrobcu, zistené poškodenia a dátum prezutia. Nejasnosti v označení riešte s pneuservisom. Pri uskladnení si označte pôvodnú pozíciu kolies a zaznamenajte nerovnomerné opotrebenie; vhodnosť ďalšieho použitia a prípadnej zmeny pozície nechajte posúdiť pneuservisom."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Kedy povinne",
+          "value": "Keď je na ceste sneh, ľad alebo námraza. Osobné autá (M1, N1) musia mať zimné pneumatiky na všetkých nápravách."
+        },
+        {
+          "label": "Ako ich spoznáte",
+          "value": "Symbol hory so snehovou vločkou alebo označenie M+S, M.S, M&S."
+        },
+        {
+          "label": "Podľa trasy",
+          "value": "Ak sa dá v danom ročnom období na trase čakať sneh či ľad, musíte ich mať už pri odchode."
+        },
+        {
+          "label": "Autobusy, nákladné",
+          "value": "Od 15. novembra do 31. marca aspoň na jednej hnacej náprave."
+        },
+        {
+          "label": "Pred jazdou",
+          "value": "Odstráňte z auta sneh a ľad, ktorý by počas jazdy mohol odpadnúť."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Je november, ale cesty sú suché",
+          "body": "Pre osobné autá zákon neurčuje dátum. Povinnosť vzniká podľa stavu cesty a očakávaných podmienok na trase."
+        },
+        {
+          "label": "Idem na hory alebo do zahraničia",
+          "body": "Počítajte so snehom na trase. Pravidlá každej krajiny si overte osobitne."
+        },
+        {
+          "label": "Mám rezervu inú ako zimnú",
+          "body": "Pri núdzovom použití rezervy sa povinnosť neuplatní."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Skontrolujte označenie a rozmer",
+          "body": "Symbol vločky alebo M+S a rozmer povolený pre vaše auto."
+        },
+        {
+          "title": "Pozrite dezén a poškodenia",
+          "body": "Pri pochybnostiach v pneuservise."
+        },
+        {
+          "title": "Nastavte tlak podľa výrobcu",
+          "body": "Po prezutí a po veľkej zmene teploty."
+        },
+        {
+          "title": "Pred cestou sledujte počasie",
+          "body": "Aj na úsekoch, kam idete."
+        }
+      ],
+      "pitfalls": [
+        "Letné pneumatiky na ceste, kde sa dá čakať sneh.",
+        "Zimné pneumatiky iba na jednej náprave osobného auta.",
+        "Sneh na streche auta, ktorý počas jazdy odpadne."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Zákon č. 8/2009 Z. z., § 38 (znenie od 1. 10. 2026)",
+          "url": "https://static.slov-lex.sk/static/SK/ZZ/2009/8/20261001.print.html"
+        }
+      ]
+    }
   },
   {
     "slug": "dialnicna-znamka-kupa",
@@ -4066,7 +6094,71 @@
         "title": "Skontrolujte potvrdenia",
         "body": "Údaje v priznaní musia sedieť s potvrdeniami od zamestnávateľov. Pri viacerých zamestnávateľoch sčítajte príjmy, poistné aj zrazené preddavky zo všetkých potvrdení."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Termín",
+          "value": "31. 3. 2027 za rok 2026. Do vtedy aj zaplatíte daň."
+        },
+        {
+          "label": "Predĺženie",
+          "value": "Oznámením správcovi dane do 31. 3. 2027. V predĺženej lehote treba daň aj zaplatiť."
+        },
+        {
+          "label": "Typ A",
+          "value": "Iba príjmy zo zamestnania. Pri živnosti či prenájme typ B."
+        },
+        {
+          "label": "2 % alebo 3 %",
+          "value": "Poukážete priamo v priznaní, oddiel VIII."
+        },
+        {
+          "label": "Namiesto zúčtovania",
+          "value": "Ak ste do 15. 2. 2027 nepožiadali o ročné zúčtovanie, preplatok si vrátite cez priznanie."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Mal som viac zamestnávateľov naraz",
+          "body": "Potrebujete potvrdenia od všetkých a príjmy aj preddavky sčítate."
+        },
+        {
+          "label": "Chcem vrátiť preplatok",
+          "body": "Požiadate o to priamo v priznaní, uveďte IBAN."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Vyžiadajte si potvrdenia o príjmoch",
+          "body": "Od všetkých zamestnávateľov za rok 2026."
+        },
+        {
+          "title": "Vyplňte priznanie typu A online",
+          "body": "Na portáli Finančnej správy.",
+          "action": {
+            "label": "Finančná správa",
+            "url": "https://podpora.financnasprava.sk/697911-Poskytnutie-podielu-zaplatenej-dane-zamestnancom"
+          }
+        },
+        {
+          "title": "Podajte a zaplaťte do 31. 3. 2027",
+          "body": "Preplatok vám vrátia na účet."
+        }
+      ],
+      "pitfalls": [
+        "Chýbajúce potvrdenie od jedného zo zamestnávateľov.",
+        "Predĺženie lehoty predĺži aj splatnosť dane, nie iba podanie.",
+        "Zabudnutý IBAN pri žiadosti o preplatok."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Finančná správa SR – podanie priznania a podiel zaplatenej dane",
+          "url": "https://podpora.financnasprava.sk/697911-Poskytnutie-podielu-zaplatenej-dane-zamestnancom"
+        }
+      ]
+    }
   },
   {
     "slug": "poukazanie-2-percent-dane",
@@ -4555,7 +6647,75 @@
         "title": "Keď dávate výpoveď vy",
         "body": "Zamestnanec môže dať výpoveď z akéhokoľvek dôvodu alebo bez udania dôvodu. Výpovedná doba je 1 mesiac pri pomere kratšom ako rok, inak 2 mesiace. Odstupné v tomto prípade nepatrí."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Výpovedná doba",
+          "value": "1 mesiac pri pomere do 1 roka, inak 2 mesiace. Pri organizačných alebo zdravotných dôvodoch a aspoň 5 rokoch 3 mesiace."
+        },
+        {
+          "label": "Začiatok",
+          "value": "Od prvého dňa mesiaca po doručení výpovede."
+        },
+        {
+          "label": "Odstupné pri výpovedi",
+          "value": "Organizačné alebo zdravotné dôvody: 2 až 5 rokov 1×, 5 až 10 rokov 2×, 10 až 20 rokov 3×, nad 20 rokov 4× priemerný zárobok."
+        },
+        {
+          "label": "Odstupné pri dohode",
+          "value": "O jeden priemerný zárobok viac: do 2 rokov 1×, až po 5× nad 20 rokov."
+        },
+        {
+          "label": "Pracovný úraz",
+          "value": "Najmenej 10× priemerný zárobok."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Dávam výpoveď ja",
+          "body": "Netreba dôvod. Výpovedná doba 1 alebo 2 mesiace, odstupné nepatrí."
+        },
+        {
+          "label": "Ponúkajú mi dohodu",
+          "body": "Pri zrušení miesta alebo nadbytočnosti je odstupné vyššie ako pri výpovedi. Dôvod a sumu si nechajte napísať do dohody."
+        },
+        {
+          "label": "Mám kolektívnu zmluvu",
+          "body": "Zákon určuje minimum, zmluva môže dať viac."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Zistite dôvod a formu skončenia",
+          "body": "Výpoveď, dohoda, kto ju dáva."
+        },
+        {
+          "title": "Spočítajte výpovednú dobu a odstupné",
+          "body": "Podľa odpracovaných rokov.",
+          "action": {
+            "label": "Kalkulačka odstupného",
+            "url": "/kalkulacky/odstupne/"
+          }
+        },
+        {
+          "title": "Pred podpisom dohody skontrolujte dôvod a sumu",
+          "body": "Pri pochybnostiach kontaktujte inšpektorát práce."
+        }
+      ],
+      "pitfalls": [
+        "Dohoda bez uvedeného dôvodu môže znamenať nižšie odstupné.",
+        "Výpovedná doba nezačína dňom doručenia, ale až od 1. dňa ďalšieho mesiaca.",
+        "Pri vlastnej výpovedi odstupné nepatrí."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Zákonník práce (§ 62 a § 76) – Slov-Lex",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/"
+        }
+      ]
+    }
   },
   {
     "slug": "zmena-dodavatela-energii",
@@ -4592,7 +6752,71 @@
         "title": "Hromadná zmena",
         "body": "Domácnosti môžu zmeniť dodávateľa aj spoločne prostredníctvom zástupcu (kolektívna zmena dodávateľa)."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Ako",
+          "value": "Podpíšete zmluvu s novým dodávateľom, zmenu zariadi on registráciou na vašom odbernom mieste."
+        },
+        {
+          "label": "Starý dodávateľ",
+          "value": "Zmenu nemôže namietať."
+        },
+        {
+          "label": "Nepodarilo sa",
+          "value": "Ak zmena neprebehne do 6 mesiacov od novej zmluvy, môžete od nej odstúpiť."
+        },
+        {
+          "label": "Pozor na koniec zmluvy",
+          "value": "Ak nový dodávateľ registruje skôr, ako skončí stará zmluva, pôvodný môže žiadať náhradu škody."
+        },
+        {
+          "label": "Spoločne",
+          "value": "Domácnosti môžu zmeniť dodávateľa aj hromadne cez zástupcu."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Mám zmluvu na dobu určitú",
+          "body": "Pozrite, kedy končí a akú má výpovednú lehotu. Zmenu načasujte na jej koniec."
+        },
+        {
+          "label": "Sťahujem sa do nájmu",
+          "body": "Dohodnite sa s prenajímateľom, kto bude mať zmluvu a zapíšte stav meračov."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Z faktúry si zapíšte EIC a ročnú spotrebu",
+          "body": "A dátum konca zmluvy."
+        },
+        {
+          "title": "Porovnajte celkovú ročnú cenu",
+          "body": "Vrátane mesačného poplatku a ceny po skončení akcie."
+        },
+        {
+          "title": "Podpíšte zmluvu s novým dodávateľom",
+          "body": "Zmenu zariadi on.",
+          "action": {
+            "label": "Práva odberateľov (ÚRSO)",
+            "url": "https://www.urso.gov.sk/data/files/467_infografika_urso_05.pdf"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Porovnávanie iba ceny za kWh.",
+        "Zmena pred koncom viazanosti a náhrada škody.",
+        "Akciová cena, ktorá po roku stúpne."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "ÚRSO – práva odberateľov energií",
+          "url": "https://www.urso.gov.sk/data/files/467_infografika_urso_05.pdf"
+        }
+      ]
+    }
   },
   {
     "slug": "najomna-zmluva",
@@ -4629,6 +6853,78 @@
         "title": "Prepis energií",
         "body": "Pri nasťahovaní sa dohodnite, kto bude mať zmluvy na elektrinu a plyn. Ak ich prepisujete na seba, postupujte podľa návodu Zmena dodávateľa elektriny a plynu a zapíšte stav meračov."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Výpovedná lehota",
+          "value": "Najmenej 3 mesiace pri nájme na dobu neurčitú, od 1. dňa mesiaca po doručení výpovede."
+        },
+        {
+          "label": "Vlastník",
+          "value": "Overte zadarmo na katastri (CICA), či prenajímateľ byt naozaj vlastní."
+        },
+        {
+          "label": "Zmluva",
+          "value": "Písomne: byt, nájomné, zálohy na služby, splatnosť, doba nájmu a zábezpeka."
+        },
+        {
+          "label": "Krátkodobý nájom",
+          "value": "Podľa zákona č. 98/2014 Z. z. platia osobitné pravidlá."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Sťahujem sa dnu",
+          "body": "Spíšte preberací protokol so stavmi meračov, vybavením a fotkami."
+        },
+        {
+          "label": "Prenajímateľ chce hotovosť",
+          "body": "Plaťte prevodom, aby ste mali doklad o zaplatení."
+        },
+        {
+          "label": "Odchádzam",
+          "body": "Výpoveď doručte tak, aby lehota začala plynúť od 1. dňa nasledujúceho mesiaca."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Overte vlastníka bytu",
+          "body": "Na liste vlastníctva v CICA.",
+          "action": {
+            "label": "Otvoriť CICA",
+            "url": "https://kataster.vugk.sk/"
+          }
+        },
+        {
+          "title": "Podpíšte písomnú zmluvu",
+          "body": "Vrátane toho, kedy a za čo vráti zábezpeku."
+        },
+        {
+          "title": "Spíšte preberací protokol",
+          "body": "Merače, vybavenie a fotky."
+        },
+        {
+          "title": "Dohodnite energie",
+          "body": "Kto má zmluvy na elektrinu a plyn.",
+          "action": {
+            "label": "Zmena dodávateľa energií",
+            "url": "/navody/zmena-dodavatela-energii/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Prenajímateľ, ktorý byt nevlastní.",
+        "Zábezpeka bez potvrdenia o odovzdaní.",
+        "Výpoveď doručená koncom mesiaca predĺži nájom skoro o mesiac."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Občiansky zákonník (§ 710) – Slov-Lex",
+          "url": "https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/40/"
+        }
+      ]
+    }
   }
 ]
