@@ -1367,7 +1367,87 @@
         "title": "Overte prístup k elektronickej schránke",
         "body": "Po výmene si vyskúšajte prihlásenie na oficiálnom portáli a otvorenie doručenej správy. Ak sa prihlásenie nepodarí, zaznamenajte chybové hlásenie bez osobných údajov a obráťte sa na oficiálnu podporu; bezpečnostné kódy jej neposielajte. Ak používate elektronický podpis, vyskúšajte aj podpis neškodného skúšobného dokumentu bez jeho odoslania na úrad."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Poplatok",
+          "value": "7 € za bežné vydanie (napr. pri zmene údajov). Po strate 25 €. Platí sa eKolkom."
+        },
+        {
+          "label": "Zadarmo",
+          "value": "Občania nad 60 rokov a pri zmene priezviska po sobáši."
+        },
+        {
+          "label": "Kedy bude hotový",
+          "value": "Do 30 dní. Expresne do 2 pracovných dní za príplatok."
+        },
+        {
+          "label": "Kde",
+          "value": "Na ktoromkoľvek oddelení dokladov. Termín si môžete rezervovať, nie je to povinné."
+        },
+        {
+          "label": "Zobrať si",
+          "value": "Pôvodný OP, pri prvom OP rodný list. Fotku urobia priamo na úrade."
+        },
+        {
+          "label": "Prevzatie",
+          "value": "Príde SMS. Osobne, cez blízku osobu alebo poštou na adresu za poplatok."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Stratil som ho alebo mi ho ukradli",
+          "body": "Postup je iný: najprv stratu nahláste. Poplatok je 25 €.",
+          "link": {
+            "label": "Strata občianskeho preukazu",
+            "url": "/navody/strata-obcianskeho-preukazu/"
+          }
+        },
+        {
+          "label": "Mám 15 až 65 rokov",
+          "body": "Pri okienku si zvolíte bezpečnostný osobný kód (BOK) pre elektronické služby."
+        },
+        {
+          "label": "Mám titul alebo ŤZP",
+          "body": "Na zápis titulu prineste diplom, pri ŤZP preukaz ŤZP."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Kúpte si eKolok",
+          "body": "7 € pri bežnom vydaní, 25 € po strate. Nad 60 rokov je vydanie bez základného poplatku."
+        },
+        {
+          "title": "Choďte na oddelenie dokladov",
+          "body": "Na ktorékoľvek v SR. Ak ste si rezervovali termín, v kiosku zadajte PIN (platí 15 minút pred a po termíne).",
+          "action": {
+            "label": "Vybavujem občiansky preukaz",
+            "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_vybavujem-obciansky-preukaz-s"
+          }
+        },
+        {
+          "title": "Pri okienku vás odfotia",
+          "body": "Prinesený pôvodný doklad odovzdáte. Doklady sa iba ukazujú, nekopírujú sa."
+        },
+        {
+          "title": "Prevezmite nový OP",
+          "body": "Do 30 dní, po SMS, na pracovisku uvedenom v žiadosti."
+        }
+      ],
+      "pitfalls": [
+        "Cudzojazyčné doklady musia mať osvedčený preklad do slovenčiny.",
+        "Rezervácia je dobrovoľná, PIN však platí iba 15 minút okolo termínu.",
+        "Pri strate OP platí iný poplatok a lehota 30 dní na žiadosť."
+      ],
+      "checked": "12. 12. 2026",
+      "sources": [
+        {
+          "label": "Slovensko.sk – vybavujem občiansky preukaz",
+          "url": "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_vybavujem-obciansky-preukaz-s"
+        }
+      ]
+    }
   },
   {
     "slug": "cestovny-pas-pre-dieta",
@@ -3301,7 +3381,83 @@
         "title": "Prepočítajte si výsledok",
         "body": "Údaje z potvrdenia o zdaniteľných príjmoch zadajte do kalkulačky ročného zúčtovania na tomto portáli. Výsledok je orientačný; záväzný výpočet urobí zamestnávateľ."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Termín žiadosti",
+          "value": "Do 15. 2. 2027 zamestnávateľovi, u ktorého ste pracovali k 31. 12. 2026."
+        },
+        {
+          "label": "Viac zamestnávateľov",
+          "value": "Potvrdenia o príjmoch si vyžiadajte do 5. 2. 2027, vystaviť ich majú do 10. 2. 2027."
+        },
+        {
+          "label": "Preplatok",
+          "value": "Zamestnávateľ zúčtuje do 31. 3. 2027, preplatok dostanete s výplatou za apríl 2027."
+        },
+        {
+          "label": "Nezdaniteľná časť",
+          "value": "Najviac 5 966,73 € pri základe dane do 26 083,13 €."
+        },
+        {
+          "label": "Kedy nestačí",
+          "value": "Ak ste mali aj iné príjmy (živnosť, prenájom, zahraničie), podávate daňové priznanie do 31. 3. 2027."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Mal som počas roka viac zamestnávateľov",
+          "body": "Od každého predchádzajúceho si vyžiadajte potvrdenie o zdaniteľných príjmoch do 5. 2. 2027 a priložte ho k žiadosti."
+        },
+        {
+          "label": "Chcem poukázať 2 % alebo 3 %",
+          "body": "Spolu so žiadosťou požiadajte zamestnávateľa o potvrdenie o zaplatení dane. Vyhlásenie podáte do 30. 4. 2027.",
+          "link": {
+            "label": "Poukázanie 2 % a 3 % dane",
+            "url": "/navody/poukazanie-2-percent-dane/"
+          }
+        },
+        {
+          "label": "Mám aj živnosť alebo prenájom",
+          "body": "Zamestnávateľ zúčtovanie neurobí. Podávate daňové priznanie typu B do 31. 3. 2027."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Vyžiadajte si potvrdenia o príjmoch",
+          "body": "Iba ak ste mali v roku 2026 viac zamestnávateľov. Termín 5. 2. 2027."
+        },
+        {
+          "title": "Podajte žiadosť o ročné zúčtovanie",
+          "body": "Do 15. 2. 2027 poslednému zamestnávateľovi, so všetkými potvrdeniami."
+        },
+        {
+          "title": "Odhadnite si výsledok",
+          "body": "Z údajov na potvrdení o príjmoch.",
+          "action": {
+            "label": "Kalkulačka ročného zúčtovania",
+            "url": "/kalkulacky/rocne-zuctovanie/"
+          }
+        },
+        {
+          "title": "Preplatok príde s aprílovou výplatou",
+          "body": "Spolu s prípadne nevyplateným daňovým bonusom."
+        }
+      ],
+      "pitfalls": [
+        "Po 15. 2. 2027 už zamestnávateľ zúčtovanie robiť nemusí, zostáva daňové priznanie do 31. 3. 2027.",
+        "Pri iných zdaniteľných príjmoch ročné zúčtovanie nie je možné.",
+        "Bez potvrdení od predchádzajúcich zamestnávateľov zúčtovanie nebude úplné."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Finančná správa SR – ročné zúčtovanie a podiel zaplatenej dane",
+          "url": "https://podpora.financnasprava.sk/697911-Poskytnutie-podielu-zaplatenej-dane-zamestnancom"
+        }
+      ]
+    }
   },
   {
     "slug": "danove-priznanie-zamestnanca",
@@ -3379,7 +3535,75 @@
         "title": "Iba jedna organizácia",
         "body": "Podiel dane poukazujete jednej organizácii. Skontrolujte jej IČO a názov presne podľa zoznamu prijímateľov, chyba môže spôsobiť, že sa podiel nepoukáže."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Termín",
+          "value": "Vyhlásenie do 30. 4. 2027. Ak podávate daňové priznanie, podiel uvediete priamo v ňom do 31. 3. 2027."
+        },
+        {
+          "label": "Koľko",
+          "value": "2 % zaplatenej dane, 3 % ak ste v roku 2026 dobrovoľníčili aspoň 40 hodín."
+        },
+        {
+          "label": "Komu",
+          "value": "Jednej organizácii zo zoznamu prijímateľov na rok 2027."
+        },
+        {
+          "label": "Potvrdenie",
+          "value": "Zamestnávateľ vydá potvrdenie o zaplatení dane do 15. 4. 2027."
+        },
+        {
+          "label": "Kde podať",
+          "value": "Na ktoromkoľvek daňovom úrade alebo elektronicky."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Ročné zúčtovanie mi robí zamestnávateľ",
+          "body": "Požiadajte ho o potvrdenie o zaplatení dane, priložte ho k vyhláseniu a podajte do 30. 4. 2027."
+        },
+        {
+          "label": "Podávam daňové priznanie",
+          "body": "Podiel uvediete v priznaní: typ A oddiel VIII, typ B oddiel XII. Termín 31. 3. 2027."
+        },
+        {
+          "label": "Bol som dobrovoľník",
+          "body": "Pri aspoň 40 hodinách môžete poukázať 3 %. Priložte písomné potvrdenie o dobrovoľníckej činnosti."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Vyberte organizáciu",
+          "body": "Skontrolujte jej IČO a názov presne podľa zoznamu prijímateľov."
+        },
+        {
+          "title": "Vezmite si potvrdenie od zamestnávateľa",
+          "body": "O zaplatení dane, vydá ho do 15. 4. 2027."
+        },
+        {
+          "title": "Podajte vyhlásenie do 30. 4. 2027",
+          "body": "Na daňovom úrade alebo elektronicky. Použite tlačivo pre rok 2026.",
+          "action": {
+            "label": "Finančná správa – podiel zaplatenej dane",
+            "url": "https://podpora.financnasprava.sk/697911-Poskytnutie-podielu-zaplatenej-dane-zamestnancom"
+          }
+        }
+      ],
+      "pitfalls": [
+        "S nedoplatkom na dani nad 5 € podiel poukázať nemôžete.",
+        "Chyba v IČO môže znamenať, že sa podiel nepoukáže.",
+        "Podiel ide iba jednej organizácii."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Finančná správa SR – poskytnutie podielu zaplatenej dane",
+          "url": "https://podpora.financnasprava.sk/697911-Poskytnutie-podielu-zaplatenej-dane-zamestnancom"
+        }
+      ]
+    }
   },
   {
     "slug": "danovy-bonus-na-dieta",
@@ -3420,7 +3644,79 @@
         "title": "Zdroj príjmov",
         "body": "Nárok podmieňuje, aby aspoň 90 % všetkých zdaniteľných príjmov pochádzalo zo Slovenska."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Výška",
+          "value": "100 € mesačne na dieťa do 15 rokov, 50 € mesačne od 15 do 18 rokov."
+        },
+        {
+          "label": "Strop",
+          "value": "Spolu najviac 29 % čiastkového základu dane pri 1 dieťati, 36 % pri 2, 43 % pri 3, 50 % pri 4, 57 % pri 5 a 64 % pri 6 a viac."
+        },
+        {
+          "label": "Krátenie",
+          "value": "Pri ročnom základe dane nad 27 432 € sa bonus na každé dieťa zníži o desatinu rozdielu."
+        },
+        {
+          "label": "Kde",
+          "value": "Mesačne u zamestnávateľa (vyhlásenie na zdanenie príjmov), zúčtuje sa v ročnom zúčtovaní alebo v daňovom priznaní."
+        },
+        {
+          "label": "Podmienka",
+          "value": "Aspoň 90 % všetkých zdaniteľných príjmov musí byť zo Slovenska."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Môj ročný základ dane je nad 27 432 €",
+          "body": "Bonus sa kráti o desatinu rozdielu na každé dieťa. Pri základe dane 30 000 € je to o 256,80 € ročne menej na každé dieťa.",
+          "link": {
+            "label": "Kalkulačka daňového bonusu",
+            "url": "/kalkulacky/danovy-bonus/"
+          }
+        },
+        {
+          "label": "Delíme sa s druhým rodičom",
+          "body": "Dohodnite sa, kto si bonus uplatní za ktoré mesiace, a podľa toho podpíšte vyhlásenie u zamestnávateľa."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Podpíšte zamestnávateľovi vyhlásenie",
+          "body": "Na zdanenie príjmov, s údajmi o deťoch. Bonus potom dostávate mesačne vo výplate."
+        },
+        {
+          "title": "Po skončení roka bonus zúčtujte",
+          "body": "V ročnom zúčtovaní (žiadosť do 15. 2. 2027) alebo v daňovom priznaní (do 31. 3. 2027). Tam sa uplatní strop a krátenie.",
+          "action": {
+            "label": "Ročné zúčtovanie dane",
+            "url": "/navody/rocne-zuctovanie-dane/"
+          }
+        },
+        {
+          "title": "Skontrolujte, či sedí suma",
+          "body": "Porovnajte nárok s tým, čo vám vyplatili počas roka.",
+          "action": {
+            "label": "Kalkulačka daňového bonusu",
+            "url": "/kalkulacky/danovy-bonus/"
+          }
+        }
+      ],
+      "pitfalls": [
+        "Nízky príjem znamená nižší bonus: strop je percento z čiastkového základu dane.",
+        "Hranica krátenia 27 432 € sa mení každý rok podľa priemernej mzdy.",
+        "Ak menej ako 90 % vašich zdaniteľných príjmov je zo Slovenska, nárok nevzniká."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Finančná správa SR – daňový bonus na vyživované dieťa v roku 2026",
+          "url": "https://podpora.financnasprava.sk/549090-Da%C5%88ov%C3%BD-bonus-na-vy%C5%BEivovan%C3%A9-die%C5%A5a-v-roku-2026"
+        }
+      ]
+    }
   },
   {
     "slug": "materska-davka",
@@ -3461,7 +3757,95 @@
         "title": "Otec a iný poistenec",
         "body": "Otec môže poberať materské najviac 28 týždňov, osamelý 31 a pri starostlivosti o dve a viac detí 37 týždňov. Podáva žiadosť pre iného poistenca."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Výška",
+          "value": "75 % denného vymeriavacieho základu, najviac 2 254,70 € za 30-dňový mesiac (nárok vzniknutý v roku 2026)."
+        },
+        {
+          "label": "Dĺžka",
+          "value": "Matka 34 týždňov, osamelá matka 37, pri dvoch a viac deťoch z jedného pôrodu 43. Otec 28 týždňov."
+        },
+        {
+          "label": "Podmienka",
+          "value": "Aspoň 270 dní nemocenského poistenia v posledných dvoch rokoch pred pôrodom."
+        },
+        {
+          "label": "Od kedy",
+          "value": "Spravidla od začiatku 6. týždňa pred očakávaným dňom pôrodu."
+        },
+        {
+          "label": "Žiadosť",
+          "value": "Od 1. 8. 2026 netreba, ak lekár zaznamená očakávaný deň pôrodu elektronicky. Sociálna poisťovňa začne konanie sama."
+        },
+        {
+          "label": "Výplata",
+          "value": "Do konca mesiaca, ktorý nasleduje po mesiaci, za ktorý materské patrí."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Chcem materské od 8. týždňa pred pôrodom",
+          "body": "Vtedy podajte žiadosť sami, elektronicky cez eSlužby alebo na pobočke Sociálnej poisťovne."
+        },
+        {
+          "label": "Tehotenstvo potvrdil lekár v zahraničí",
+          "body": "Žiadosť podávate sami, automatické konanie sa nezačne."
+        },
+        {
+          "label": "Materské bude poberať otec",
+          "body": "Otec môže poberať materské najviac 28 týždňov, osamelý 31 a pri dvoch a viac deťoch 37 týždňov. Podáva žiadosť pre iného poistenca."
+        },
+        {
+          "label": "Koľko dostanem pri mojej mzde",
+          "body": "Hotové sumy pre bežné mzdy sú v tabuľke v kalkulačke materského.",
+          "link": {
+            "label": "Tabuľka materského 2026",
+            "url": "/kalkulacky/materska/#tabulka-materskej"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Skontrolujte 270 dní poistenia",
+          "body": "Započítava sa aj ukončené stredoškolské alebo vysokoškolské štúdium."
+        },
+        {
+          "title": "Nechajte lekára zapísať termín pôrodu elektronicky",
+          "body": "Pri preventívnej prehliadke. Potom Sociálna poisťovňa začne konanie sama a žiadosť nepodávate."
+        },
+        {
+          "title": "Ak chcete iný začiatok, podajte žiadosť",
+          "body": "Elektronicky cez eSlužby alebo na pobočke. Zamestnankyňa ju môže odovzdať zamestnávateľovi, ktorý vyplní potvrdenie.",
+          "action": {
+            "label": "Ako požiadať o materské",
+            "url": "https://www.socpoist.sk/kto-som/zamestnanec/poziadat-o-davku/ako-poziadat-o-materske"
+          }
+        },
+        {
+          "title": "Sledujte stav v Elektronickom účte poistenca",
+          "body": "Materské príde do konca nasledujúceho mesiaca."
+        }
+      ],
+      "pitfalls": [
+        "Bez 270 dní poistenia v posledných dvoch rokoch nárok nevznikne.",
+        "Maximum 2 254,70 € platí pre nároky vzniknuté v roku 2026, pri mzde nad približne 3 048 € mesačne už suma nerastie.",
+        "Žiadosť treba podať, ak chcete materské skôr ako od 6. týždňa pred pôrodom."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "Sociálna poisťovňa – ako požiadať o materské",
+          "url": "https://www.socpoist.sk/kto-som/zamestnanec/poziadat-o-davku/ako-poziadat-o-materske"
+        },
+        {
+          "label": "Sociálna poisťovňa – maximálne sumy dávok 2026",
+          "url": "https://www.socpoist.sk/news/zmena-2026-socialna-poistovna-bude-vyplacat-vyssie-maximalne-sumy-davok-nemocenske-materske"
+        }
+      ]
+    }
   },
   {
     "slug": "zmena-zdravotnej-poistovne",
@@ -3502,7 +3886,71 @@
         "title": "Pozor na lákavé ponuky",
         "body": "Benefity porovnávajte podľa toho, čo reálne využijete. Prihlášku podpisujte iba vtedy, keď poisťovňu skutočne chcete zmeniť."
       }
-    ]
+    ],
+    "answer": {
+      "facts": [
+        {
+          "label": "Prihláška",
+          "value": "Najneskôr do 30. septembra, iba v jednej poisťovni."
+        },
+        {
+          "label": "Zmena platí",
+          "value": "Vždy od 1. januára nasledujúceho roka."
+        },
+        {
+          "label": "Rozmyslel som si to",
+          "value": "Prihlášku môžete bez udania dôvodu písomne vziať späť do 31. októbra."
+        },
+        {
+          "label": "Neskorá prihláška",
+          "value": "Prihláška po 30. septembri sa považuje za podanú 1. januára, zmena nastane až o rok."
+        },
+        {
+          "label": "Preukaz",
+          "value": "Nový preukaz poistenca vydá nová poisťovňa."
+        }
+      ],
+      "cases": [
+        {
+          "label": "Podal som viac prihlášok",
+          "body": "Platí iba jedna. Ostatné musíte vziať späť."
+        },
+        {
+          "label": "Prepoistili ma bez môjho súhlasu",
+          "body": "Podajte sťažnosť poisťovni, ktorá vám vydala nový preukaz. Ak nevyhovie, obráťte sa na Úrad pre dohľad nad zdravotnou starostlivosťou."
+        },
+        {
+          "label": "Som živnostník alebo samoplatiteľ",
+          "body": "Od 1. januára nastavte platby poistného na účet novej poisťovne."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Porovnajte poisťovne",
+          "body": "Podľa zmluvných lekárov vo vašom okolí, príspevkov a elektronických služieb, ktoré naozaj využijete."
+        },
+        {
+          "title": "Do 30. 9. podajte prihlášku",
+          "body": "V jednej poisťovni."
+        },
+        {
+          "title": "Od 1. 1. oznámte zmenu zamestnávateľovi",
+          "body": "Živnostníci a samoplatitelia zmenia platby poistného."
+        }
+      ],
+      "pitfalls": [
+        "Prihláška po 30. septembri posúva zmenu o celý rok.",
+        "Dve prihlášky naraz spôsobia problém, platiť môže iba jedna.",
+        "Benefit, ktorý nevyužijete, nie je dôvod na zmenu."
+      ],
+      "checked": "8. 12. 2026",
+      "sources": [
+        {
+          "label": "ÚDZS – zmena zdravotnej poisťovne",
+          "url": "https://www.udzs-sk.sk/dohlad-nad-zdravotnym-poistenim/informacie-pre-obcanov/zmena-zdravotnej-poistovne/"
+        }
+      ]
+    }
   },
   {
     "slug": "vypoved-a-odstupne",

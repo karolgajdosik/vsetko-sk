@@ -13,7 +13,7 @@ try {
   await page.goto(base+'/',{waitUntil:'networkidle'});
   await page.locator('.hero-art').evaluate(img=>img.decode());
   const info=await page.evaluate(()=>{
-   const nav=document.querySelector('#site-nav'),header=document.querySelector('.top'),tiles=document.querySelector('.home-highlights');
+   const nav=document.querySelector('#site-nav'),header=document.querySelector('.top'),tiles=document.querySelector('.home-answer-grid');
    const links=[...nav.querySelectorAll(':scope > a, :scope > details')];
    const rects=links.map(el=>el.getBoundingClientRect());
    return {scroll:document.documentElement.scrollWidth,viewport:innerWidth,headerHeight:header.getBoundingClientRect().height,
@@ -22,8 +22,8 @@ try {
   });
   assert.ok(info.scroll<=width+1,`Horizontal overflow at ${width}px: ${JSON.stringify(info)}`);
   if(width>760){assert.equal(info.rows,1,`Navigation wraps at ${width}px`);assert.ok(info.headerHeight<110,`Header too tall at ${width}px`)}
-  if(width<=620)assert.equal(info.tilesColumns,1,`Homepage highlights should stack at ${width}px`);
-  if(width>=1024)assert.equal(info.tilesColumns,2,`Homepage highlights should have two columns at ${width}px`);
+  if(width<=620)assert.equal(info.tilesColumns,1,`Homepage quick answers should stack at ${width}px`);
+  if(width>=1024)assert.equal(info.tilesColumns,3,`Homepage quick answers should have three columns at ${width}px`);
   await page.screenshot({path:`layout-${width}.png`,fullPage:true});
   if(width<=430){
    const bottom=page.locator('.mobile-bottom-nav');
