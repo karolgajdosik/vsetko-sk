@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { TAX_2026 } from '../lib/tax-2026.mjs';
+import { NET_WAGE_2026 } from '../lib/net-wage-2026.mjs';
+import { MATERNITY_2026, maternityBenefit } from '../lib/maternity-2026.mjs';
+import { PARENTAL, SICKNESS_2026, SZCO, socialFromBase } from '../lib/work-benefits.mjs';
+import deadlines from '../data/tax-deadlines-2027.json';
+// Every amount below is computed from the same verified parameters the calculators use,
+// so this overview cannot drift from them. Each group links to the calculator that cites the official source.
+const eur = (n: number) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(n);
+const pct = (n: number) => new Intl.NumberFormat('sk-SK', { maximumFractionDigits: 2 }).format(n * 100) + ' %';
+const employeeSocial = Object.values(NET_WAGE_2026.social).reduce((a, b) => a + b, 0);
+const matMax = maternityBenefit({ monthlyGross: 1e5, weeks: MATERNITY_2026.weeks.standard })!;
+const szco = SZCO[2026];
+const szcoMinSocial = socialFromBase(szco.minBase);
+const szcoMicro = socialFromBase(szco.specialBase);
+const szcoMinHealth = Math.round(szco.healthMinBase * SZCO.healthRate * 100) / 100;
+const dateSk = (iso: string) => { const [y, m, d] = iso.split('-'); return `${Number(d)}. ${Number(m)}. ${y}`; };
+const groups = [
+  { title: 'Mzda a dane', href: '/kalkulacky/cista-mzda/', link: 'Kalkulačka čistej mzdy', rows: [
+    ['Nezdaniteľná časť na daňovníka', `${eur(TAX_2026.allowanceMax)} ročne, ${eur(NET_WAGE_2026.monthlyAllowance)} mesačne`],
+    ['Sadzba dane', `19 % do ${eur(TAX_2026.bands[0][0])} ročného základu, potom 25 %, 30 % a 35 %`],
+    ['Odvody zamestnanca', `${pct(employeeSocial)} sociálne + ${pct(NET_WAGE_2026.health)} zdravotné poistenie`],
+    ['Maximálny vymeriavací základ', `${eur(NET_WAGE_2026.maxSocialBase)} mesačne`]
+  ]},
+  { title: 'Deti a rodina', href: '/kalkulacky/materska/', link: 'Kalkulačka materského', rows: [
+    ['Daňový bonus na dieťa', `${eur(TAX_2026.bonusUnder15)} mesačne do 15 rokov, ${eur(TAX_2026.bonus15to18)} od 15 do 18 rokov`],
+    ['Materské', `75 % denného vymeriavacieho základu, najviac ${eur(matMax.month30)} za 30-dňový mesiac`],
+    ['Dĺžka materského', `${MATERNITY_2026.weeks.standard} týždňov, osamelá matka ${MATERNITY_2026.weeks.single}, pri dvojčatách ${MATERNITY_2026.weeks.multiple}`],
+    ['Rodičovský príspevok', `${eur(PARENTAL[2026].higher)} po materskom, inak ${eur(PARENTAL[2026].lower)} (od 1. 1. 2027: ${eur(PARENTAL[2027].higher)} a ${eur(PARENTAL[2027].lower)})`]
+  ]},
+  { title: 'PN', href: '/kalkulacky/nemocenske/', link: 'Kalkulačka PN', rows: [
+    ['Prvé 3 dni', `${pct(SICKNESS_2026.lowRate)} denného vymeriavacieho základu, platí zamestnávateľ`],
+    ['4. až 14. deň', `${pct(SICKNESS_2026.rate)}, platí zamestnávateľ`],
+    ['Od 15. dňa', `${pct(SICKNESS_2026.rate)}, platí Sociálna poisťovňa`]
+  ]},
+  { title: 'Živnostníci (od 1. 7. 2026)', href: '/kalkulacky/odvody-szco/', link: 'Kalkulačka odvodov SZČO', rows: [
+    ['Sociálne poistenie nevzniká', `pri príjmoch do ${eur(szco.noInsuranceUpTo)} za rok`],
+    ['Mikroodvod', `${eur(szcoMicro)} mesačne pri príjmoch do ${eur(szco.specialUpTo)}`],
+    ['Minimálne sociálne poistenie', `${eur(szcoMinSocial)} mesačne`],
+    ['Minimálne zdravotné poistenie', `${eur(szcoMinHealth)} mesačne`]
+  ]},
+  { title: 'Doklady', href: '/navody/strata-obcianskeho-preukazu/', link: 'Strata občianskeho preukazu', rows: [
+    ['Nový občiansky preukaz po strate', '25 €, zadarmo nad 60 rokov a pre držiteľov preukazu ŤZP'],
+    ['Lehota na žiadosť po strate OP', '30 dní od nahlásenia, inak pokuta do 33 €']
+  ]}
+];
+---
+<Base title="Čísla roka 2026: dane, odvody, dávky a termíny" description="Všetky dôležité sumy roka 2026 na jednom mieste: nezdaniteľná časť, odvody, daňový bonus, materské, rodičovský príspevok, PN, odvody živnostníkov a termíny daní." updated="12. 12. 2026">
+<main class="wrap main numbers" id="obsah">
+  <p class="eyebrow">Prehľad · bez vypĺňania</p>
+  <h1>Čísla roka 2026</h1>
+  <p class="intro">Sumy, ktoré sa na Slovensku v roku 2026 najčastejšie hľadajú. Ku každej skupine je kalkulačka s odkazom na oficiálny zdroj.</p>
+
+  <section class="panel numbers-deadlines" aria-labelledby="terminy-heading">
+    <h2 id="terminy-heading">Najbližšie termíny</h2>
+    <ul>{deadlines.map(d => <li><strong>{dateSk(d.date)}</strong> <a href={d.href}>{d.title}</a></li>)}</ul>
+    <a class="numbers-ics" href="/terminy-2027.ics" download>Pridať termíny do kalendára v telefóne (.ics)</a>
+    <p class="numbers-note">Súbor obsahuje iba tieto všeobecné termíny s pripomenutím 7 dní vopred. Nič o vás neobsahuje.</p>
+  </section>
+
+  {groups.map(g => <section class="panel numbers-group" aria-labelledby={'g-' + g.href.replace(/\W+/g, '-')}>
+    <h2 id={'g-' + g.href.replace(/\W+/g, '-')}>{g.title}</h2>
+    <dl>{g.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <p class="numbers-link"><a href={g.href}>{g.link} a zdroje →</a></p>
+  </section>)}
+
+  <p class="numbers-note">Parametre overené 8. 12. 2026 (poplatky za doklady 12. 12. 2026) na stránkach Finančnej správy, Sociálnej poisťovne, MPSVR SR a slovensko.sk.</p>
+</main>
+<style>
+.numbers .panel{padding:1.25rem 1.4rem;margin:0 0 1.2rem}
+.numbers h2{margin:0 0 .7rem;font-size:1.25rem}
+.numbers dl{margin:0;display:grid}
+.numbers dl>div{display:grid;grid-template-columns:minmax(10rem,16rem) 1fr;gap:.2rem 1rem;padding:.55rem 0;border-top:1px solid var(--line,#cbd5e1)}
+.numbers dl>div:first-child{border-top:0}
+.numbers dt{font-weight:700}
+.numbers dd{margin:0;font-variant-numeric:tabular-nums}
+.numbers-link{margin:.7rem 0 0}
+.numbers-deadlines{border:2px solid var(--accent,#2563eb)}
+.numbers-deadlines ul{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.45rem}
+.numbers-deadlines strong{display:inline-block;min-width:7.5rem;font-variant-numeric:tabular-nums}
+.numbers-ics{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;border-radius:10px;background:var(--accent,#2563eb);color:#fff;font-weight:650;text-decoration:none}
+:global(html[data-theme=dark]) .numbers-ics{color:#07101f}
+.numbers-note{font-size:.9rem;color:var(--muted,#52647c)}
+@media (max-width:560px){.numbers dl>div{grid-template-columns:1fr}.numbers .panel{padding:1rem}}
+</style>
+</Base>

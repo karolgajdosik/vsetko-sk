@@ -1,5 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ReadyTable from '../../components/ReadyTable.astro';
+import { parentalAllowance } from '../../lib/work-benefits.mjs';
+const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);
+const rpRows=[1,2,3].flatMap(c=>[true,false].map(m=>{const a=parentalAllowance({year:2026,hadMaternity:m,children:c})!;const b=parentalAllowance({year:2027,hadMaternity:m,children:c})!;return [(c===1?'1 dieťa':c+' deti z jedného pôrodu')+(m?', predtým materské':', bez materského'),eur(a.monthly),eur(b.monthly)];}));
+
 ---
 <Base title="Rodičovský príspevok 2026 a 2027 – kalkulačka" description="Vypočítajte rodičovský príspevok: 500,10 € alebo 364,80 € v roku 2026, 519,60 € alebo 379 € od 1. 1. 2027, so zvýšením o 25 % pri dvojčatách a viacerčatách." updated="8. 12. 2026" sourceLinks={[{label: "MPSVR SR – výška rodičovského príspevku", url: "https://www.employment.gov.sk/sk/rodina-socialna-pomoc/podpora-rodinam-detmi/penazna-pomoc/rodicovsky-prispevok/vyska-prispevku.html"}, {label: "Opatrenie MPSVR SR č. 306/2026 Z. z. (sumy od 1. 1. 2027)", url: "https://static.slov-lex.sk/pdf/SK/ZZ/2026/306/ZZ_2026_306_20270101.pdf"}]}>
   <main class="wrap main paycheck" id="obsah">
@@ -34,6 +39,8 @@ import Base from '../../layouts/Base.astro';
         <p class="muted" id="rp-note"></p>
       </section>
     </div>
+
+    <ReadyTable id="tabulka-rodicovskeho" title="Rodičovský príspevok: všetky sumy" intro="Výška nezávisí od mzdy, iba od toho, či ste predtým poberali materské, a od počtu detí z jedného pôrodu." headers={["Situácia","Mesačne v roku 2026","Mesačne od 1. 1. 2027"]} rows={rpRows} />
 
     <section class="panel" aria-labelledby="rp-method-heading">
       <h2 id="rp-method-heading">Ako sa rodičovský príspevok určuje</h2>

@@ -1,5 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ReadyTable from '../../components/ReadyTable.astro';
+import { maternityBenefit } from '../../lib/maternity-2026.mjs';
+const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);
+const matRows=[800,1000,1200,1400,1500,1600,1800,2000,2200,2500,3000,3100].map(g=>{const a=maternityBenefit({monthlyGross:g,weeks:34})!;const b=maternityBenefit({monthlyGross:g,weeks:37})!;return [eur(g),eur(a.month30),eur(a.total),eur(b.total)];});
+
 ---
 <Base title="Materské 2026 – kalkulačka výšky materskej dávky" description="Vypočítajte orientačnú výšku materského v roku 2026: 75 % denného vymeriavacieho základu, maximum 2 254,70 € za 30-dňový mesiac a súčet za 34, 37 alebo 43 týždňov." updated="8. 12. 2026" sourceLinks={[{label:'Sociálna poisťovňa – maximálne sumy dávok 2026',url:'https://www.socpoist.sk/news/zmena-2026-socialna-poistovna-bude-vyplacat-vyssie-maximalne-sumy-davok-nemocenske-materske'},{label:'Sociálna poisťovňa – materské',url:'https://www.socpoist.sk/socialne-poistenie/nemocenske-poistenie/materske/dalsie-informacie-materske'}]}>
   <main class="wrap main paycheck" id="obsah">
@@ -40,6 +45,8 @@ import Base from '../../layouts/Base.astro';
         <p class="muted" id="mat-note"></p>
       </section>
     </div>
+
+    <ReadyTable id="tabulka-materskej" title="Materské 2026 podľa hrubej mzdy" intro="Hotové sumy pre nároky vzniknuté v roku 2026. Mzda je priemer z rozhodujúceho obdobia, spravidla z minulého roka." headers={["Hrubá mzda","Za 30-dňový mesiac","Spolu za 34 týždňov","Spolu za 37 týždňov (osamelá matka)"]} rows={matRows} note="Od priemernej hrubej mzdy približne 3 048 € sa uplatní maximum 2 254,70 € za 30-dňový mesiac." />
 
     <section class="panel" aria-labelledby="mat-method-heading">
       <h2 id="mat-method-heading">Ako sa materské v roku 2026 počíta</h2>
