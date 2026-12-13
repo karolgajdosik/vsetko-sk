@@ -21,7 +21,7 @@ import Base from '../../layouts/Base.astro';
 </fieldset>
 </form>
 <p id="home-energy-result" role="status" aria-live="polite">—</p>
-<div class="table-scroll"><table><caption>Rozpis ročných nákladov</caption><thead><tr><th scope="col">Položka</th><th scope="col">Elektrina</th><th scope="col">Plyn</th></tr></thead><tbody id="home-energy-table"></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rozpis ročných nákladov"><table><caption>Rozpis ročných nákladov</caption><thead><tr><th scope="col">Položka</th><th scope="col">Elektrina</th><th scope="col">Plyn</th></tr></thead><tbody id="home-energy-table"></tbody></table></div>
 <p class="note">Predvolené hodnoty sú len príklad, nie aktuálny cenník. Vzorec: ročná spotreba × cena za kWh + 12 × mesačné fixné poplatky. Spotrebu plynu máte na faktúre v kWh; ak ju poznáte len v m³, prepočítavací koeficient je uvedený vo vyúčtovaní distribútora. Model nepokrýva dvojtarifné sadzby ani zmenu cien počas roka.</p>
 </section>
 <section class="panel" aria-labelledby="regulated-heading">
