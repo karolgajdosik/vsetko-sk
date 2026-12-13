@@ -57,10 +57,9 @@ Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušn
 
 ## Vetvy, PR a nasadenie
 
-- Spoločný štandard všetkých webov (kontroly PR, automatická oprava chýb, Dependabot) je v [`.github/AUTOMATIZACIA.md`](.github/AUTOMATIZACIA.md); pravidlá zlučovania nižšie pre vsetko-sk platia prednostne.
 - Nikdy nepushuj priamo do `main`. Každá zmena ide cez PR do `main`.
 - `main` sa po každom zlúčení **automaticky nasadí na produkciu** (Cloudflare Pages). Zlúčenie = zverejnenie.
-- `auto-merge.yml` zlúči PR sám, keď prejde `Validate VSETKO24`. Výnimka: PR, ktoré menia `.github/`, `scripts/`, `tests/`, `functions/`, `package.json`, `astro.config.mjs`, `public/_redirects`, `public/_headers` alebo wrangler konfiguráciu, musí vlastník zlúčiť ručne. Ak PR nemá ísť von hneď, otvor ho ako draft.
+- Zlučovanie, nasadenie a opravy chýb sa riadia jednotným štandardom všetkých webov v [`.github/AUTOMATIZACIA.md`](.github/AUTOMATIZACIA.md) (schválené vlastníkom 13. 12. 2026). `auto-merge.yml` zlúči každý PR, keď prejdú všetky kontroly (povinne `verify`). PR, ktorý mení `.github/workflows/`, dostane štítok `zlucit-rucne` a zlúči ho Claude vo vlákne. Ak PR nemá ísť von hneď, otvor ho ako draft alebo mu daj štítok `nezlucovat`.
 - Žiadosť o zmeny (changes requested) blokuje automatické zlúčenie.
 - Testy nikdy nevypínaj ani nepreskakuj, aby CI prešlo.
 - Verzie sa označujú `V<číslo>` v názve PR (napr. „V10.2: …“) pri väčších vydaniach.
