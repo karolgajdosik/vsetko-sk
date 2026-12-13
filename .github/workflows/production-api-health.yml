@@ -37,17 +37,17 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Identify checked-out release
         id: release
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Wait for Cloudflare deployment of checked-out release
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           DEPLOYMENT_SHA: ${{ steps.release.outputs.sha }}
         with:
@@ -90,7 +90,7 @@ jobs:
         id: content
         continue-on-error: true
         run: node scripts/check-production-content.mjs
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: production-content-report
@@ -126,14 +126,14 @@ jobs:
         run: |
           VSETKO_ORIGIN=https://vsetko24.sk node tests/v5-browser.mjs
           VSETKO_ORIGIN=https://vsetko24.sk node tests/v6-browser.mjs
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: production-mobile-calculator-screenshots
           path: production-mobile-*.png
           if-no-files-found: ignore
       - name: Create or resolve API outage issue
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           HEALTH_OUTCOME: ${{ (steps.health.outcome == 'failure' || steps.assistant.outcome == 'failure') && 'failure' || 'success' }}
         with:
@@ -156,7 +156,7 @@ jobs:
               await github.rest.issues.update({owner,repo,issue_number:existing.number,state:'closed'});
             }
       - name: Create or resolve production UI outage issue
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           UI_OUTCOME: ${{ (steps.ui.outcome == 'failure' || steps.coreRoutes.outcome == 'failure' || steps.content.outcome == 'failure' || steps.contactBrowser.outcome == 'failure' || steps.mobile.outcome == 'failure' || steps.assistantBrowser.outcome == 'failure' || steps.v5Browser.outcome == 'failure') && 'failure' || 'success' }}
         with:
