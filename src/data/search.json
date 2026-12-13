@@ -714,6 +714,34 @@
     "keywords": "odvody szco zivnostnik kalkulacka 2026 2027 socialna poistovna mikroodvod zdravotne"
   },
   {
+    "title": "Overenie firmy pred obchodom podľa IČO",
+    "category": "Financie",
+    "url": "/data/firmy/",
+    "description": "Register firiem, účtovné závierky, konkurz a reštrukturalizácia, platiteľ DPH a daňoví dlžníci podľa IČO.",
+    "keywords": "overenie firmy ico rpo konkurz restrukturalizacia insolvencny register upadcov danovi dlznici platitel dph uctovne zavierky ruz"
+  },
+  {
+    "title": "Dôchodková kalkulačka 2027",
+    "category": "Financie",
+    "url": "/kalkulacky/dochodok/",
+    "description": "Dôchodkový vek podľa ročníka a počtu detí a orientačná suma starobného dôchodku s dôchodkovou hodnotou na rok 2027.",
+    "keywords": "dochodok dochodkovy vek kalkulacka 2027 starobny dochodok dochodkova hodnota osobny mzdovy bod pomb socialna poistovna"
+  },
+  {
+    "title": "Ceny benzínu a nafty na Slovensku",
+    "category": "Auto",
+    "url": "/auto/ceny-paliv/",
+    "description": "Týždenné priemerné ceny palív podľa Štatistického úradu SR a kalkulačka ceny cesty.",
+    "keywords": "ceny paliv benzin nafta lpg cng cena pohonnych hmot phm tyzden statisticky urad cena cesty"
+  },
+  {
+    "title": "Náklady domácnosti na elektrinu a plyn",
+    "category": "Bývanie",
+    "url": "/energie/naklady-domacnosti/",
+    "description": "Ročné a mesačné náklady na elektrinu a plyn podľa vlastnej spotreby a cenníka; ako fungujú regulované ceny ÚRSO.",
+    "keywords": "naklady elektrina plyn domacnost zaloha regulovane ceny urso energie 2027 kalkulacka"
+  },
+  {
     "title": "Nemocenské a PN 2026 – kalkulačka",
     "category": "Financie",
     "url": "/kalkulacky/nemocenske/",

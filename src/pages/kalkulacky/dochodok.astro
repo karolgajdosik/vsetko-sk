@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Dôchodková kalkulačka 2027 – dôchodkový vek a výška dôchodku" description="Zistite svoj dôchodkový vek podľa ročníka a počtu detí a orientačnú sumu starobného dôchodku s dôchodkovou hodnotou 20,9360 € od 1. 1. 2027." updated="12. 12. 2026" sourceLinks={[{label: "MPSVR SR – aktuálna dôchodková hodnota", url: "https://www.employment.gov.sk/sk/socialne-poistenie-dochodkovy-system/dochodkovy-system/vypocet-dochodku/dochodkova-hodnota.html"}, {label: "MPSVR SR – ako počíta dôchodková prognóza", url: "https://www.employment.gov.sk/files/sk/socialne-poistenie-dochodkovy-system/dochodkovy-system/dochodkova-prognoza/metodologicky-prehlad-vypoctu/ako-pocita-dochodkova-prognoza_final.html"}, {label: "Sociálna poisťovňa", url: "https://www.socpoist.sk/"}]}>
+  <main class="wrap main paycheck" id="obsah">
+    <nav class="crumbs" aria-label="Navigácia"><a href="/kalkulacky/">Kalkulačky</a> / Dôchodok</nav>
+    <p class="eyebrow">Dôchodok · rok 2027 · bezplatne</p>
+    <h1>Kedy pôjdem do dôchodku a koľko dostanem?</h1>
+    <p class="intro">Kalkulačka určí dôchodkový vek podľa dátumu narodenia a počtu vychovaných detí a orientačne spočíta starobný dôchodok z vášho osobného mzdového bodu. Výpočet prebieha len vo vašom prehliadači.</p>
+
+    <div class="paycheck-layout">
+      <section class="panel" aria-labelledby="pension-input-heading">
+        <h2 id="pension-input-heading">Vaše údaje</h2>
+        <form id="pension-form" novalidate>
+          <label class="input-label" for="pension-birth">Dátum narodenia</label>
+          <input id="pension-birth" type="date" min="1940-01-01" value="1965-06-15" required />
+          <p class="muted">Kalkulačka pozná dôchodkový vek ročníkov 1963 až 1968. Pre neskoršie ročníky ho štát ešte neurčil.</p>
+          <label class="input-label" for="pension-children">Počet vychovaných detí</label>
+          <input id="pension-children" type="number" min="0" max="20" step="1" value="0" inputmode="numeric" />
+          <p class="muted">Muž si môže dôchodkový vek znížiť za deti, len ak si ho za tie isté deti neuplatní matka.</p>
+          <label class="input-label" for="pension-pomb">Priemerný osobný mzdový bod (POMB)</label>
+          <input id="pension-pomb" type="number" min="0" max="3" step="0.0001" value="1" inputmode="decimal" />
+          <p class="muted">Nájdete ho v dôchodkovej prognóze od Sociálnej poisťovne. Ak ho nepoznáte, 1,0 znamená, že ste celý život zarábali približne priemernú mzdu; polovičná mzda je asi 0,5.</p>
+          <label class="input-label" for="pension-years">Odpracované roky (obdobie dôchodkového poistenia)</label>
+          <input id="pension-years" type="number" min="0" max="60" step="1" value="40" inputmode="numeric" />
+          <label class="input-label" for="pension-adh">Aktuálna dôchodková hodnota (€)</label>
+          <select id="pension-adh"><option value="20.936">20,9360 € – nárok vznikne v roku 2027</option><option value="19.7633">19,7633 € – nárok vznikol v roku 2026</option></select>
+          <p role="alert" id="pension-error" hidden>Skontrolujte zadané údaje: POMB môže byť najviac 3 a odpracované roky najviac 60.</p>
+        </form>
+        <p class="limitation"><strong>Model:</strong> starobný dôchodok z 1. piliera bez dôchodku z 2. piliera, bez krátenia pri predčasnom dôchodku a bez zvýšenia za prácu po dôchodkovom veku. Nezahŕňa rodičovský dôchodok, 13. dôchodok ani minimálny dôchodok. O nároku a sume rozhoduje Sociálna poisťovňa.</p>
+      </section>
+
+      <section class="panel paycheck-results" aria-labelledby="pension-result-heading">
+        <h2 id="pension-result-heading">Výsledok</h2>
+        <p class="result-label">Orientačný starobný dôchodok mesačne</p>
+        <output id="pension-total" class="net" aria-live="polite">—</output>
+        <div class="stats">
+          <div><span>Dôchodkový vek</span><strong id="pension-age">—</strong></div>
+          <div><span>Dôchodkový vek dosiahnete</span><strong id="pension-date">—</strong></div>
+          <div><span>Zníženie za deti</span><strong id="pension-reduction">—</strong></div>
+          <div><span>Výpočet</span><strong id="pension-formula">—</strong></div>
+        </div>
+        <p class="muted" id="pension-note"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="pension-method-heading">
+      <h2 id="pension-method-heading">Ako sa dôchodok počíta</h2>
+      <p>Suma starobného dôchodku je súčin troch čísel: <strong>priemerného osobného mzdového bodu</strong> (pomer vašich zárobkov k priemernej mzde za celý pracovný život), <strong>obdobia dôchodkového poistenia</strong> v rokoch a <strong>aktuálnej dôchodkovej hodnoty</strong> platnej v roku, keď vám vznikne nárok. Výsledok sa zaokrúhľuje na 10 eurocentov nahor.</p>
+      <p>Aktuálna dôchodková hodnota je v roku 2026 <strong>19,7633 €</strong> a od 1. 1. 2027 <strong>20,9360 €</strong>. Zvyšuje sa každý rok podľa rastu priemernej mzdy v 3. štvrťroku, ktorý zverejňuje Štatistický úrad SR.</p>
+      <p>Dôchodkový vek bez detí je pre ročník 1963 63 rokov a 6 mesiacov, pre ročník 1964 63 rokov a 8 mesiacov, pre ročník 1965 63 rokov a 10 mesiacov, pre ročník 1966 64 rokov, pre ročník 1967 64 rokov a 1 mesiac a pre ročník 1968 64 rokov a 2 mesiace. Za každé vychované dieťa sa znižuje o 6 mesiacov, najviac o 18 mesiacov.</p>
+      <h3>Príklad</h3>
+      <p>Človek s POMB 1,0 a 40 rokmi poistenia, ktorému vznikne nárok v roku 2027, dostane 1,0 × 40 × 20,9360 = 837,44 €, po zaokrúhlení 837,50 € mesačne.</p>
+    </section>
+
+    <section class="panel faq" aria-labelledby="pension-faq-heading">
+      <h2 id="pension-faq-heading">Časté otázky</h2>
+      <h3>Kde zistím svoj osobný mzdový bod?</h3>
+      <p>V dôchodkovej prognóze, ktorú posiela Sociálna poisťovňa, alebo v jej elektronických službách. Bez neho je výsledok len hrubý odhad.</p>
+      <h3>Oplatí sa počkať s odchodom do dôchodku?</h3>
+      <p>Ak vám nárok vznikne až v roku 2027, výpočet použije vyššiu dôchodkovú hodnotu. Už priznané dôchodky sa každý rok valorizujú samostatne.</p>
+      <h3>Musím o dôchodok požiadať?</h3>
+      <p>Áno, žiadosť sa podáva v pobočke Sociálnej poisťovne. Dôchodok sa spätne vypláca najviac za tri roky.</p>
+      <p class="muted">Výška dôchodkovej hodnoty a tabuľky dôchodkového veku boli redakčne skontrolované 12. 12. 2026. Pozrite si aj <a href="/kalkulacky/odvody-szco/">odvody SZČO</a> a <a href="/kalkulacky/cista-mzda/">čistú mzdu</a>.</p>
+      <p><a href="/kalkulacky/">← Späť na všetky kalkulačky</a></p>
+    </section>
+  </main>
+  <style>
+    .paycheck{padding-block:1.5rem 3rem}.crumbs{font-size:.9rem;margin-bottom:1rem;color:var(--muted,#667085)}.intro{max-width:65rem;line-height:1.65}.paycheck-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;margin:1.5rem 0}.panel{padding:1.3rem;border:1px solid #8290a544;border-radius:1rem}.panel h2{margin-top:0}.input-label{font-weight:700;display:block;margin:.5rem 0}.paycheck input[type=number]{font:inherit;font-size:1.2rem;max-width:100%;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.75rem}.paycheck-choice{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;font-weight:600}.paycheck-choice input{width:1.2rem;height:1.2rem;margin-top:.15rem}.muted,.limitation{font-size:.9rem;line-height:1.6;color:var(--muted,#667085)}.limitation{margin-top:1.5rem}.result-label{margin-bottom:0}.net{display:block;font-size:clamp(2rem,5vw,3.3rem);font-weight:800;margin:.3rem 0 1rem;color:var(--primary,#087b83)}.stats{display:grid;gap:0}.stats>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid #94a3b844}.stats span{flex:1}.stats strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.minor{font-size:.91rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}.actions button,.reset-btn{border-radius:.6rem;border:1px solid #8290a588;padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:600}.actions button:first-child{background:var(--primary,#087b83);color:white}.secondary{background:transparent;color:inherit}#paycheck-error{color:#a11b27;font-weight:600}.panel ul{padding-left:1.3rem;line-height:1.85;overflow-wrap:anywhere}@media(max-width:810px){.paycheck-layout{grid-template-columns:1fr}.panel{padding:1rem}}@media print{.paycheck-layout{display:block}.paycheck-layout .panel{break-inside:avoid;margin-bottom:1rem}.paycheck .actions,.paycheck .reset-btn,.paycheck .crumbs{display:none!important}.paycheck .panel{box-shadow:none!important}}
+  .schedule{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}.schedule th,.schedule td{padding:.45rem .6rem;white-space:nowrap;border-bottom:1px solid #94a3b844;text-align:right}.schedule th:first-child,.schedule td:first-child{text-align:left}.table-wrap{overflow-x:auto}.paycheck select{font:inherit;font-size:1.05rem;width:100%;border:1px solid #94a3b8;border-radius:.6rem;padding:.7rem;background:transparent;color:inherit}.faq h3{margin-bottom:.3rem}.faq p{margin-top:0;line-height:1.65}
+  </style>
+  <script>
+    import { retirementAge, oldAgePension } from '../../lib/pension-2027.mjs';
+    const money = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' });
+    const out = (id: string) => document.getElementById(id) as HTMLElement;
+    const input = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const skDate = (iso: string) => { const [y, m, d] = iso.split('-'); return Number(d) + '. ' + Number(m) + '. ' + y; };
+    const monthsLabel = (n: number) => n === 0 ? 'bez zníženia' : n + ' mesiacov';
+    function calculate() {
+      const age = retirementAge({ birthDate: input('pension-birth').value, children: input('pension-children').valueAsNumber || 0 });
+      const pension = oldAgePension({ pomb: input('pension-pomb').valueAsNumber, years: input('pension-years').valueAsNumber, adh: Number((document.getElementById('pension-adh') as HTMLSelectElement).value) });
+      out('pension-error').hidden = Boolean(pension);
+      out('pension-total').textContent = pension ? money.format(pension.monthly) : '—';
+      out('pension-formula').textContent = pension ? input('pension-pomb').value + ' × ' + pension.period + ' × ' + (document.getElementById('pension-adh') as HTMLSelectElement).value.replace('.', ',') + ' €' : '—';
+      if (!age) { for (const id of ['age', 'date', 'reduction']) out('pension-' + id).textContent = '—'; out('pension-note').textContent = 'Zadajte platný dátum narodenia.'; return; }
+      if (!age.supported) { for (const id of ['age', 'date', 'reduction']) out('pension-' + id).textContent = 'zatiaľ neurčený'; out('pension-note').textContent = 'Dôchodkový vek pre ročník ' + age.year + ' štát ešte neurčil. Sumu dôchodku kalkulačka spočíta aj tak.'; return; }
+      out('pension-age').textContent = age.ageYears + ' r. ' + age.ageMonths + ' m.';
+      out('pension-date').textContent = skDate(age.reached);
+      out('pension-reduction').textContent = monthsLabel(age.reductionMonths);
+      out('pension-note').textContent = 'Suma je orientačná. Presnú sumu určí Sociálna poisťovňa z vašej histórie zárobkov.';
+    }
+    const form = document.getElementById('pension-form') as HTMLFormElement;
+    form.addEventListener('input', calculate);
+    form.addEventListener('change', calculate);
+    calculate();
+  </script>
+</Base>

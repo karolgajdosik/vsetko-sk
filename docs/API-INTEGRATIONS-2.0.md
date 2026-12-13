@@ -37,3 +37,13 @@
 ## Ekonomické údaje – ďalší krok
 - Funkčné MVP pre vybrané ročné ukazovatele cez verejné World Bank API (bez kľúča): /api/ukazovatele.
 - Toto nie je náhrada za STATdata. STATdata je samostatná plánovaná integrácia; nové oficiálne endpointy sú /opendata/cube/dataset/download-url a /opendata/cube/dataset/{dataCubePublicId}/rows/{rows}/columns/{columns}/context/{context}. Pred nasadením konkrétnych ukazovateľov overiť identifikátory kociek a odpovede API.
+
+## Overenie firmy (`/api/overenie-firmy`, V11.9)
+
+Endpoint kontroluje IČO v troch zdrojoch naraz; každý zdroj má vlastný stav `found`, `not_found`, `unavailable` alebo `not_configured`. Výpadok zdroja sa nikdy nezobrazí ako „bez záznamu“.
+
+| Zdroj | Prístup | Poznámka |
+| --- | --- | --- |
+| Register účtovných závierok (RÚZ) | `https://www.registeruz.sk/cruz-public/api/` (bez kľúča) | Účtovná jednotka a posledné tri závierky. |
+| Insolvenčný register REPLIK (nahradil Register úpadcov od 1. 10. 2025) | SOAP `https://replik-ws.justice.sk/ru-verejnost-ws/`, operácia `getKonaniePodlaICO` (produkcia bez registrácie) | Konkurz, reštrukturalizácia, oddlženie, likvidácia. |
+| Finančná správa – informačné zoznamy | `https://iz.opendata.financnasprava.sk/api/data/{ds}/search?column=ico&search=…`, hlavička `key` | Datasety `ds_dphs` (platitelia DPH), `ds_dphz` (dôvody na zrušenie registrácie DPH), `ds_dsdd` (daňoví dlžníci). Potrebuje bezplatný kľúč v premennej `FS_OPENDATA_KEY` v Cloudflare Pages. Bez kľúča stránka odkáže na zoznamy Finančnej správy. Po získaní kľúča over názvy stĺpcov cez `GET /api/lists`. |

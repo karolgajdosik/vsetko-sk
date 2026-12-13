@@ -1,0 +1,15 @@
+{
+  "week": 49,
+  "year": 2026,
+  "published": "2026-12-11",
+  "source": "Štatistický úrad SR – priemerné ceny pohonných látok v SR, týždenne (sp0207ts)",
+  "sourceUrl": "https://statdata.statistics.sk/public/ui/dc/domov/data-view/view/2512c606-472a-42d7-99a4-f5a60ac45435/sp0207ts?lang=sk",
+  "fuels": [
+    {"id": "benzin95", "name": "Benzín 95", "unit": "€/l", "price": 1.533, "change": -0.002},
+    {"id": "benzinPremium", "name": "Prémiový benzín", "unit": "€/l", "price": 1.736, "change": 0.002},
+    {"id": "nafta", "name": "Nafta", "unit": "€/l", "price": 1.802, "change": -0.001},
+    {"id": "naftaPremium", "name": "Prémiová nafta", "unit": "€/l", "price": 2.010, "change": 0.002},
+    {"id": "lpg", "name": "LPG", "unit": "€/l", "price": 0.984, "change": -0.001},
+    {"id": "cng", "name": "CNG", "unit": "€/kg", "price": 2.103, "change": 0}
+  ]
+}
