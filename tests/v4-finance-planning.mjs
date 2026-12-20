@@ -41,7 +41,11 @@ export async function checkFinancePlanning(browser, origin) {
     await page.locator('#monthly').fill('125.25');
     await page.locator('#rate').fill('0');
     await page.locator('#years').fill('2');
-    assert.ok((await page.locator('#primary-result').innerText()).includes(euros.format(3006)));
+    // The calculator script loads asynchronously; on a slow production network it can run after the fills.
+    const expected = euros.format(3006);
+    await page.waitForFunction(text => document.querySelector('#primary-result')?.textContent?.includes(text), expected, { timeout: 15000 })
+      .catch(() => {});
+    assert.ok((await page.locator('#primary-result').innerText()).includes(expected));
     console.log('PASS V4 mobile net worth, euro cents, negative net value, input limits, reset and regular savings projection');
   } finally {
     await page.close();
