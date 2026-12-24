@@ -14,9 +14,9 @@ test('production monitor does not persist its issue-writing GitHub token in chec
 
 
 test('production monitor uses Node 24 compatible official Actions', () => {
-  assert.match(workflow, /^      - uses: actions\/checkout@v5$/m);
-  assert.match(workflow, /^      - uses: actions\/setup-node@v5$/m);
-  assert.match(workflow, /^      - uses: actions\/upload-artifact@v6$/m);
+  assert.match(workflow, /^      - uses: actions\/checkout@v7$/m);
+  assert.match(workflow, /^      - uses: actions\/setup-node@v7$/m);
+  assert.match(workflow, /^      - uses: actions\/upload-artifact@v7$/m);
   assert.match(workflow, /^          node-version: '22'$/m);
   for (const outdated of ['actions/checkout@v4', 'actions/setup-node@v4', 'actions/upload-artifact@v4']) {
     assert.ok(!workflow.includes('- uses: ' + outdated), 'outdated action: ' + outdated);
@@ -27,7 +27,7 @@ test('production monitor uses Node 24 compatible official Actions', () => {
 test('production outage issue steps use Node.js 24 GitHub Script', () => {
   const scripts = [...workflow.matchAll(/^        uses: actions\/github-script@v(\d+)$/gm)];
   assert.equal(scripts.length, 3, 'expected deployment gate and API/UI issue automation steps');
-  assert.ok(scripts.every(match => match[1] === '8'), 'all script steps must use github-script@v8');
+  assert.ok(scripts.every(match => match[1] === '9'), 'all script steps must use github-script@v9');
 });
 
 test('production checks wait for the exact checked-out Cloudflare release', () => {
