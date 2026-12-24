@@ -2230,7 +2230,7 @@
         },
         {
           "label": "ÚGKK SR – Overenie vlastníctva",
-          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+          "url": "https://www.skgeodesy.sk/sk/kataster/cica/"
         }
       ]
     }
@@ -3346,7 +3346,7 @@
     ],
     "source": {
       "label": "ÚGKK SR – overenie vlastníctva nehnuteľnosti",
-      "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+      "url": "https://www.skgeodesy.sk/sk/kataster/cica/"
     },
     "updated": "12. 11. 2026",
     "keywords": "list vlastníctva a kataster",
@@ -3494,7 +3494,7 @@
       "sources": [
         {
           "label": "ÚGKK SR – Overenie vlastníctva",
-          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+          "url": "https://www.skgeodesy.sk/sk/kataster/cica/"
         }
       ]
     }
@@ -3565,16 +3565,16 @@
       "outcome": "Byt je právne nadobudnutý, úhrada bezpečne zrealizovaná, nehnuteľnosť prevzatá a služby prepísané.",
       "links": [
         {
-          "label": "Overenie vlastníctva – oficiálny rozcestník katastra",
-          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+          "label": "ÚGKK SR – úvodná stránka katastra",
+          "url": "https://www.skgeodesy.sk/sk/"
         },
         {
           "label": "CICA – informatívny list vlastníctva",
-          "url": "https://beta.skgeodesy.sk/sk/kataster/cica/"
+          "url": "https://www.skgeodesy.sk/sk/kataster/cica/"
         },
         {
           "label": "ESKN – návrh na vklad a elektronické podania",
-          "url": "https://beta.skgeodesy.sk/sk/kataster/eskn-portal/"
+          "url": "https://kataster.skgeodesy.sk/eskn-portal/"
         },
         {
           "label": "Zákon č. 145/1995 Z. z. – položka 11",
@@ -3584,18 +3584,18 @@
       "screenGuide": [
         {
           "title": "Overte vlastníctvo a ťarchy",
-          "instruction": "Otvorte rozcestník katastra a vyberte CICA pre informatívne overenie. Skontrolujte vlastníkov, ťarchy a plomby.",
-          "url": "https://beta.skgeodesy.sk/sk/kataster/cica/"
+          "instruction": "Otvorte CICA pre informatívne overenie. Skontrolujte vlastníkov, ťarchy a plomby.",
+          "url": "https://www.skgeodesy.sk/sk/kataster/cica/"
         },
         {
           "title": "Rozhodnite o type výpisu",
           "instruction": "Informatívny výpis nemusí stačiť na právny úkon. Pri požiadavke na úradný dokument použite ESKN alebo osobné vybavenie.",
-          "url": "https://beta.skgeodesy.sk/sk/kataster/eskn-portal/"
+          "url": "https://kataster.skgeodesy.sk/eskn-portal/"
         },
         {
           "title": "Pripravte podanie na vklad",
           "instruction": "Po právnej kontrole zmlúv overte požadované prílohy a možnosti elektronického podania návrhu na vklad.",
-          "url": "https://beta.skgeodesy.sk/sk/kataster/eskn-portal/"
+          "url": "https://kataster.skgeodesy.sk/eskn-portal/"
         }
       ]
     },
@@ -3697,7 +3697,7 @@
         },
         {
           "label": "ÚGKK SR – Overenie vlastníctva",
-          "url": "https://beta.skgeodesy.sk/sk/situacie/overenie-vlastnictva/"
+          "url": "https://www.skgeodesy.sk/sk/kataster/cica/"
         }
       ]
     }
