@@ -45,7 +45,7 @@ Nastavenie v Cloudflare Pages: preset Astro, build `npm run build`, výstup `dis
 | --- | --- |
 | `validate.yml` (Validate VSETKO24) | Na každom PR a pushi do `main`: `npm test`, build, odkazy, prehliadačové testy. |
 | `auto-merge.yml` | Po úspešnej validácii PR ho automaticky zlúči (squash). PR, ktoré menia `.github/`, `scripts/`, `tests/`, `functions/`, `package.json`, `astro.config.mjs` alebo Cloudflare konfiguráciu, vyžadujú ručné zlúčenie. |
-| `production-api-health.yml` | Po nasadení a denne o 6:20 UTC kontroluje produkčné stránky a API. Pri chybe otvorí issue, po náprave ho zavrie. |
+| `production-api-health.yml` | Po nasadení a každý pondelok o 6:20 UTC kontroluje produkčné stránky a API. Pri chybe otvorí issue, po náprave ho zavrie. |
 | `v3-quality-audit.yml` | Prístupnosť (axe), oficiálne zdroje a výkon (Lighthouse) pri zmenách v `src/` alebo `public/`. |
 
 ## Obsah a dôveryhodnosť
