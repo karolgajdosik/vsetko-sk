@@ -27,7 +27,7 @@ on:
     types: [completed]
   workflow_dispatch:
   schedule:
-    - cron: '20 6 * * *'
+    - cron: '20 6 * * 1'  # raz týždenne (pondelok); po každom nasadení beží tiež
 permissions:
   contents: read
   checks: read

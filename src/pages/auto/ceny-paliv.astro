@@ -16,7 +16,7 @@ const published = `${Number(d)}. ${Number(m)}. ${y}`;
 <div class="table-scroll" tabindex="0" role="region" aria-labelledby="fuel-table-heading"><table><caption>Priemerné ceny pohonných látok v SR, {fuel.week}. týždeň {fuel.year}</caption><thead><tr><th scope="col">Palivo</th><th scope="col">Cena</th><th scope="col">Zmena oproti predchádzajúcemu týždňu</th></tr></thead><tbody>
 {fuel.fuels.map(f => <tr><th scope="row">{f.name}</th><td>{price.format(f.price)} {f.unit}</td><td>{change(f.change)}</td></tr>)}
 </tbody></table></div>
-<p class="note">Zdroj: <a href={fuel.sourceUrl} target="_blank" rel="noopener noreferrer">{fuel.source} ↗</a>. Štatistický úrad zverejňuje nové údaje spravidla v piatok; tabuľku aktualizujeme redakčne.</p>
+<p class="note">Zdroj: <a href={fuel.sourceUrl} target="_blank" rel="noopener noreferrer">{fuel.source} ↗</a>. Štatistický úrad zverejňuje nové údaje každý týždeň, spravidla v piatok; tabuľku aktualizujeme približne raz mesačne, najnovšie hodnoty nájdete v zdroji.</p>
 </section>
 <section class="panel" aria-labelledby="trip-heading">
 <h2 id="trip-heading">Koľko ma bude stáť cesta?</h2>

@@ -12,7 +12,7 @@ on:
   pull_request_review:
     types: [submitted, dismissed]
   schedule:
-    - cron: "23 * * * *"   # poistka: PR, ktorých kontroly dobehli neskôr (napr. Cloudflare Pages)
+    - cron: "23 5 * * *"   # poistka raz denne: PR, ktorých kontroly dobehli neskôr (napr. Cloudflare Pages)
   workflow_dispatch:
 
 permissions:
