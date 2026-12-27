@@ -513,3 +513,15 @@ test('RPO: HTTP 429 remains retryable and can recover on the second attempt',asy
  });
  assert.equal(calls,2,'Throttling should keep the bounded retry behavior');
 });
+
+test('crawlers cannot spend the shared AI allowance', async () => {
+  const { onRequest } = await import('../functions/api/_middleware.js');
+  const status = async (route, ua) => (await onRequest({
+    request: new Request(`https://vsetko24.sk/api/${route}`, { headers: { 'user-agent': ua } }),
+    next: () => new Response('ok'),
+  })).status;
+  assert.equal(await status('assistant', 'Chrome/159.0 (compatible; meta-webindexer/1.1)'), 403);
+  assert.equal(await status('assistant', 'Mozilla/5.0 (Linux; Android 13; CUBOT P80) Chrome/159.0'), 200);
+  assert.equal(await status('assistant', 'VSETKO24-production-health-check'), 200);
+  assert.equal(await status('ecb-rates', 'Googlebot/2.1'), 200);
+});
