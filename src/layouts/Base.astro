@@ -27,6 +27,8 @@ const breadcrumbJson = crumbItems.length > 1 ? JSON.stringify({'@context':'https
 <!doctype html>
 <html lang="sk" data-theme="auto">
 <head>
+{/* Cloudflare Web Analytics počíta aj zmenu adresy bez načítania stránky (filter, karta, #odkaz) ako nové zobrazenie. Beží pred ich skriptom a udalosť mu zastaví; prechody medzi stránkami sa počítajú ďalej. */}
+<script is:inline>try{window.navigation&&navigation.addEventListener('navigate',function(e){if(e.destination.sameDocument)e.stopImmediatePropagation();});}catch(e){}</script>
 <script is:inline>
 (function(){try{const v=localStorage.getItem('v24-theme');document.documentElement.dataset.theme=v==='dark'||(v!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';const n=Number(localStorage.getItem('v24-font'));if(n>=100&&n<=150)document.documentElement.style.fontSize=n+'%';}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}})();
 </script>
