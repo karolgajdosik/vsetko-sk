@@ -6587,7 +6587,7 @@
       "steps": [
         {
           "title": "Porovnajte poisťovne",
-          "body": "Podľa zmluvných lekárov vo vašom okolí, príspevkov a elektronických služieb, ktoré naozaj využijete."
+          "body": "Podľa zmluvných lekárov vo vašom okolí, príspevkov a elektronických služieb, ktoré naozaj využijete.", "action": {"label": "Porovnať príspevky poisťovní na lieky", "url": "https://doplatkyliekov.sk/vyhody-poistovni/"}
         },
         {
           "title": "Do 30. 9. podajte prihlášku",
