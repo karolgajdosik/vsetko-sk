@@ -600,3 +600,62 @@ html[data-theme] .orbit-site .orbit-header .orbit-dropdown>div{top:calc(100% + 8
  html[data-theme] .orbit-site .orbit-header #site-nav .orbit-open-center{margin:6px 0 0;text-align:center;padding:13px}
  html[data-theme] .orbit-site .orbit-header summary{padding:14px 12px}
 }
+
+/* ===== V13: inner pages share the homepage look – dark header with a 3D ring, blue key facts, open lists ===== */
+.orbit-inner{overflow-x:clip}
+html[data-theme] .orbit-site.orbit-inner .main{padding-top:0;padding-block-start:0}
+html[data-theme] .orbit-inner .page-hero{position:relative;isolation:isolate;display:flow-root;min-height:276px;margin:0 0 32px;padding:26px 330px 36px 0;color:#eef3ff}
+/* Painted edge to edge without causing horizontal scrolling. */
+.orbit-inner .page-hero::before{content:"";position:absolute;z-index:-2;inset:0;left:calc(50% - 50vw);width:100vw;background:radial-gradient(ellipse 46% 120% at 78% 45%,#14337f 0,#0a1737 52%,#060c1c 100%)}
+.orbit-inner .page-ring{position:absolute;z-index:-1;right:0;top:50%;width:300px;height:300px;transform:translateY(-50%);pointer-events:none}
+html[data-theme] .orbit-inner .page-hero :is(h1,.intro,p,li,span){color:inherit}
+html[data-theme] .orbit-inner .page-hero h1{margin:10px 0 0;max-width:22ch;color:#fff;font-size:clamp(2.1rem,4.2vw,3.2rem);font-weight:850;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+html[data-theme] .orbit-inner .page-hero :is(.intro,h1+p){margin:16px 0 0;max-width:62ch;color:#cbd7f1;font-size:1.05rem;line-height:1.55}
+html[data-theme] .orbit-inner .page-hero a:not(.primary){color:#b4ccff}
+html[data-theme] .orbit-inner .page-hero .eyebrow{margin:0;padding:0;border:0;color:#a9bbe2;font-size:.95rem;font-weight:550;letter-spacing:0;line-height:1.5;text-transform:none}
+.orbit-inner .page-hero :is(.guide-breadcrumbs,.breadcrumbs,.crumbs,nav[aria-label="Navigácia"]){margin:0 0 8px;color:#a9bbe2;font-size:.95rem;line-height:1.6}
+.orbit-inner .page-hero :is(.guide-breadcrumbs,.breadcrumbs,.crumbs,nav[aria-label="Navigácia"]) a{display:inline;padding:0;min-height:0;font-size:inherit;font-weight:550}
+.orbit-inner .page-hero :is(.guide-breadcrumbs,.breadcrumbs,.crumbs,nav[aria-label="Navigácia"])~.eyebrow{display:none}
+html[data-theme] .orbit-inner .page-hero .mc-tabs{margin:0 0 22px;border-bottom-color:#2c4078}
+html[data-theme] .orbit-inner .page-hero .mc-tabs a{color:#cbd7f1}
+html[data-theme] .orbit-inner .page-hero .mc-tabs a[aria-current=page]{color:#fff;border-bottom-color:#35d6e8}
+html[data-theme] .orbit-inner .page-hero :is(.auto-hero-actions,.offices-nav) a:not(.primary){background:#0c1836;border-color:#4a63ac;color:#eef3ff}
+html[data-theme] .orbit-inner .page-hero :focus-visible{outline-color:#35d6e8}
+
+/* Key facts: the blue band from the homepage */
+html[data-theme] .orbit-inner :is(.hub-facts,.ga-facts){border:0;border-radius:20px;padding:26px 30px;background:#1f4fe6;color:#fff}
+html[data-theme] .orbit-inner :is(.hub-facts,.ga-facts) :is(h2,dt,dd,a,p){color:#fff}
+.orbit-inner :is(.hub-facts,.ga-facts) h2{font-size:1.6rem;font-weight:850;letter-spacing:-.03em}
+html[data-theme] .orbit-inner :is(.hub-facts,.ga-facts) dl>div{border-top-color:#ffffff4d}
+
+/* Headings and lists: open rows instead of boxes */
+html[data-theme] .orbit-inner .main h2{font-weight:800;letter-spacing:-.025em}
+html[data-theme] .orbit-inner :is(.guide-item,.calc-item,.office-card,.auto-card,a.card,.hub-links a,main a:has(>strong+span),.finance-shortcut-grid a,.list>.article,.guide-related-grid .card){background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 20px;min-height:0;transform:none}
+html[data-theme] .orbit-inner :is(.guide-item,.calc-item,.office-card,.auto-card,a.card,.hub-links a,main a:has(>strong+span),.finance-shortcut-grid a,.list>.article,.guide-related-grid .card):is(:hover,:focus-visible){border-top-color:var(--accent)}
+html[data-theme] .orbit-inner :is(.guide-item,.calc-item,.office-card,.auto-card,a.card,.hub-links a,main a:has(>strong+span),.finance-shortcut-grid a,.list>.article,.guide-related-grid .card):is(:hover,:focus-visible) :is(h2,h3,strong){color:var(--accent)}
+html[data-theme] .orbit-inner :is(.guide-item,.calc-item,.office-card,.auto-card,a.card,.hub-links a,main a:has(>strong+span),.finance-shortcut-grid a,.list>.article,.guide-related-grid .card) :is(h2,h3){margin:6px 0 8px;font-size:1.2rem;line-height:1.3;font-weight:750}
+html[data-theme] .orbit-inner :is(.guide-item,.calc-item,.office-card,.auto-card,a.card,.hub-links a,main a:has(>strong+span),.finance-shortcut-grid a,.list>.article,.guide-related-grid .card) :is(.tag,.office-tag){padding:0;background:none;font-size:.9rem;font-weight:600}
+html[data-theme] .orbit-inner .main .eyebrow{letter-spacing:0;text-transform:none;font-size:.95rem;font-weight:600}
+
+.orbit-inner .filter-buttons{margin-top:14px}
+/* Zero-specificity defaults for controls that a page left unstyled */
+:where(.orbit-inner main button){min-height:44px;padding:.6rem 1rem;border:1px solid #7f90a9;border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+:where(.orbit-inner main) :where(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){padding:.7rem .8rem;border:1px solid #7f90a9;font:inherit}
+:where(.orbit-inner main fieldset){min-width:0}
+:where(.orbit-inner main) .child-row input{min-width:0}
+
+/* One blue for every pressed filter, button and result */
+html[data-theme] .orbit-inner :is(.guide-filter,.filter-button)[aria-pressed=true]{background:#2455ed;border-color:#2455ed;color:#fff}
+html[data-theme] .orbit-inner .center .tool :is(#task-add,.task-form button,.fields>button),html[data-theme] .orbit-inner .import-label{background:#2455ed;border-color:#2455ed;color:#fff}
+html[data-theme] .orbit-inner .net{color:var(--accent)}
+
+@media(max-width:760px){
+ html[data-theme] .orbit-inner .page-hero{min-height:0;padding:20px 0 28px;margin-bottom:24px}
+ .orbit-inner .page-ring{top:-22px;right:-20px;width:116px;height:136px;object-fit:cover;object-position:left;transform:none}
+ .orbit-inner .page-hero>:is(.eyebrow,.guide-breadcrumbs,.breadcrumbs,.crumbs,nav[aria-label="Navigácia"]){min-height:84px;padding-right:104px}
+ html[data-theme] .orbit-inner .page-hero>.mc-tabs{margin-top:78px}
+ html[data-theme] .orbit-inner .page-hero>.page-ring+h1{margin-top:84px}
+ .orbit-inner .page-hero>.mc-tabs~:is(.eyebrow,nav){min-height:0;padding-right:0}
+ html[data-theme] .orbit-inner :is(.hub-facts,.ga-facts){padding:20px}
+}
+@media print{.orbit-inner .page-hero::before,.orbit-inner .page-ring{display:none}html[data-theme] .orbit-inner .page-hero,html[data-theme] .orbit-inner .page-hero *{color:#000}}

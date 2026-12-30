@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import { withPageHero } from '../lib/page-hero.mjs';
 import CompletionMetrics from '../components/CompletionMetrics.astro';
 import metaDescriptions from '../data/meta-descriptions.json';
 const {title='VŠETKO24.sk',description: pageDescription='Praktické návody a kalkulačky pre Slovensko.',updated,sourceLinks=[],image}=Astro.props;
@@ -22,6 +23,7 @@ const crumbItems = segments.length === 0 || section === 'navody' || section === 
   ...segments.slice(0, -1).map((segment, i) => ({name: sectionNames[segment] ?? segment, url: new URL('/' + segments.slice(0, i + 1).join('/') + '/', origin).href})),
   {name: title, url: canonical}
 ];
+const slotHtml = path === '/' ? null : withPageHero(await Astro.slots.render('default') ?? '', section);
 const breadcrumbJson = crumbItems.length > 1 ? JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbItems.map((item, i) => ({'@type':'ListItem',position:i + 1,name:item.name,item:item.url}))}) : null;
 ---
 <!doctype html>
@@ -45,7 +47,7 @@ const breadcrumbJson = crumbItems.length > 1 ? JSON.stringify({'@context':'https
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/pwa-icon-192.png" />
-<link rel="stylesheet" href="/site.css?v=10.5.0" />
+<link rel="stylesheet" href="/site.css?v=10.6.0" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="sk_SK" />
 <meta property="og:site_name" content="VŠETKO24.sk" />
@@ -64,7 +66,7 @@ const breadcrumbJson = crumbItems.length > 1 ? JSON.stringify({'@context':'https
 <body class:list={["orbit-site", path === "/" ? "orbit-home" : "orbit-inner"]} data-design="v10.2">
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 <SiteHeader />
-<slot />
+{slotHtml === null ? <slot /> : <Fragment set:html={slotHtml} />}
 <CompletionMetrics />
 <nav class="mobile-bottom-nav" aria-label="Rýchla mobilná navigácia">
 <a href="/cisla-2027/" aria-current={section==='cisla-2027'?'page':undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Čísla</span></a>

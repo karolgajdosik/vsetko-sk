@@ -66,6 +66,8 @@ try {
   await page.locator('#contract-renewal').fill('2028-05-30');
   await page.locator('#contract-form button[type=submit]').click();
   await page.getByRole('button',{name:'Vytvoriť prípad: Kontrolná zmluva'}).click();
+  // The click navigates; the target page fills the form from its module script.
+  await page.waitForFunction(() => document.querySelector('#end-current')?.value);
   assert.equal(await page.locator('#end-current').inputValue(), '150.00');
   assert.equal(await page.locator('#end-date').inputValue(), '2028-05-30');
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('v24-v7-contract-end-v1')).entries.length), 1);
