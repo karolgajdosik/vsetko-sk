@@ -1,0 +1,69 @@
+---
+// Anonymný podnet na zlepšenie. Prijíma ho spoločná adresa všetkých našich webov mestovcislach.sk/api/podnet
+// (kľúč na e-maily a ochrana pred zneužitím sú na jednom mieste). Stránku, ktorej sa týka, určí odkazujúca stránka, z appky #z=.
+import Base from '../layouts/Base.astro';
+import operations from '../data/site-operations.json';
+const DRUHY = ['Nápad na zlepšenie', 'Niečo nefunguje', 'Nesprávny údaj', 'Niečo iné'];
+---
+<Base title="Nahlásiť podnet" description="Čo máme na portáli VŠETKO24.sk zlepšiť? Pošlite nám nápad, chybu alebo neaktuálny údaj. Bez registrácie a anonymne.">
+<main id="obsah" class="wrap main">
+<p class="eyebrow">Podnet na zlepšenie</p><h1>Čo máme zlepšiť?</h1>
+<p class="lead">Chýba vám návod, niečo nefunguje alebo máte nápad? Napíšte nám. Čítame každý podnet.</p>
+<form class="panel pf" id="pf" novalidate>
+  <fieldset>
+    <legend>O čo ide</legend>
+    <div class="pf-druhy">{DRUHY.map((d, i) => <label><input type="radio" name="druh" value={d} checked={i === 0} /><span>{d}</span></label>)}</div>
+  </fieldset>
+  <div>
+    <label class="pf-l" for="pf-text">Váš podnet</label>
+    <textarea id="pf-text" name="text" rows="6" maxlength="1500" required aria-describedby="pf-pozn" placeholder="Napríklad: chýba mi návod, ako prepísať elektromer."></textarea>
+  </div>
+  <p class="pf-z" hidden>Podnet sa týka stránky <b></b> <button type="button">Netýka sa jej</button></p>
+  <label class="pf-pasca" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off" /></label>
+  <button class="pf-tl" type="submit">Odoslať podnet</button>
+  <p class="pf-stav" role="status" aria-live="polite"></p>
+  <p class="pf-pozn" id="pf-pozn">Podnet je anonymný. Nepíšte doň, prosím, mená, kontakty, rodné čísla ani iné osobné údaje. Ak chcete odpoveď, napíšte nám na <a href={'mailto:' + operations.privacyEmail}>{operations.privacyEmail}</a>. <a href="/ochrana-sukromia/#podnet">Čo sa s podnetom stane</a>.</p>
+</form>
+</main>
+</Base>
+
+<script is:inline>
+(function () {
+  var f = document.getElementById('pf'), stav = f.querySelector('.pf-stav'), tl = f.querySelector('.pf-tl'), text = document.getElementById('pf-text'), z = f.querySelector('.pf-z');
+  var stranka = new URLSearchParams(location.hash.slice(1)).get('z') || '';
+  // stránka, z ktorej človek prišiel (len z tohto webu, bez parametrov)
+  try { var od = new URL(document.referrer); if (!stranka && od.origin === location.origin && od.pathname !== '/podnet/') stranka = od.pathname; } catch (x) { /* bez odkazujúcej stránky */ }
+  if (/^\/[\w\-./%]{1,200}$/.test(stranka)) { z.querySelector('b').textContent = stranka; z.hidden = false; }
+  else if (stranka !== 'appka') stranka = '';
+  z.querySelector('button').addEventListener('click', function () { stranka = ''; z.hidden = true; text.focus(); });
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries([...new FormData(f)].map(function (x) { return [x[0], String(x[1]).trim()]; }));
+    if (d.text.length < 5) { stav.textContent = 'Napíšte, prosím, aspoň pár slov.'; text.focus(); return; }
+    tl.disabled = true; stav.textContent = 'Odosielam…';
+    try {
+      var r = await fetch('https://mestovcislach.sk/api/podnet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(d, { stranka: stranka })) });
+      stav.textContent = (await r.json()).sprava;
+      if (r.ok) f.reset();
+    } catch (x) { stav.textContent = 'Podnet sa neodoslal. Skúste to, prosím, neskôr alebo nám napíšte e-mail.'; }
+    tl.disabled = false;
+  });
+})();
+</script>
+
+<style>
+  .pf { display: grid; gap: 22px; max-width: 760px; }
+  .pf fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .pf p { margin: 0; }
+  .pf legend, .pf-l { display: block; padding: 0; margin-bottom: 10px; font-weight: 700; }
+  .pf-druhy { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pf-druhy label { position: relative; cursor: pointer; } .pf-druhy input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pf-druhy span { display: flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; }
+  .pf-druhy input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+  .pf-druhy input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .pf textarea { box-sizing: border-box; width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+  .pf-tl { justify-self: start; min-height: 50px; padding: 0 26px; border: 0; border-radius: 12px; background: #2456e6; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .pf-tl:disabled { opacity: .6; cursor: wait; }
+  .pf-z { overflow-wrap: anywhere; } .pf .pf-z button { min-height: 32px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+  .pf-stav { font-weight: 700; } .pf-stav:empty { display: none; } .pf-pozn { font-size: .92rem; }
+  .pf-pasca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
