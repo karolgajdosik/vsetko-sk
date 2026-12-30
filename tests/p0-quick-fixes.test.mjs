@@ -1,20 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync, statSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {rateLimited, onRequestPost} from '../functions/api/assistant.js';
 
 const read = path => readFileSync(path, 'utf8');
 
-test('homepage hero image is served as responsive AVIF/WebP instead of a heavy PNG', () => {
-  const home = read('src/pages/index.astro');
-  assert.doesNotMatch(home, /v10-orbit\.png/);
-  assert.match(home, /type="image\/avif"/);
-  assert.match(home, /srcset="[^"]*480w/);
-  for (const width of [480, 960, 1536]) for (const ext of ['avif', 'webp']) {
-    const file = `public/images/v10-orbit-${width}.${ext}`;
-    assert.ok(existsSync(file), file);
-    assert.ok(statSync(file).size < 250_000, `${file} should stay small`);
-  }
+test('homepage hero is a light inline SVG and the 3D library loads only on demand', () => {
+  const home = read('src/pages/index.astro') + read('src/components/HomeRing.astro');
+  const ui = read('src/lib/home-ring-ui.mjs');
+  assert.doesNotMatch(home, /<img/, 'the hero must not wait for a picture');
+  assert.match(home, /ringSvg\(/, 'the ring is rendered at build time');
+  assert.doesNotMatch(home + ui, /from 'three'/);
+  assert.match(ui, /await import\('\.\/ring3d\.mjs'\)/);
+  assert.match(read('src/lib/ring3d.mjs'), /failIfMajorPerformanceCaveat/);
+  assert.match(read('src/lib/ring3d.mjs'), /prefers-reduced-motion/);
 });
 
 test('static assets get long cache headers and basic security headers', () => {

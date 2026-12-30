@@ -10,7 +10,7 @@ Tento súbor je pre každého, kto na projekte pracuje (Claude aj ľudí). Ak je
 ## Stack
 
 - Astro 5, statický výstup, `site: https://vsetko24.sk`, `trailingSlash: 'always'` (všetky interné odkazy končia `/`).
-- Node.js 22. Jediná závislosť je `astro`; nepridávaj nové npm balíky bez dôvodu a bez súhlasu vlastníka. Repozitár zatiaľ nemá `package-lock.json`; lokálne vygenerovaný lockfile nekomituj bez dohody.
+- Node.js 22. Závislosti sú `astro` a `three` (len 3D prstenec na úvode, načíta sa až po stránke; schválené 30. 12. 2026); nepridávaj nové npm balíky bez dôvodu a bez súhlasu vlastníka. Repozitár zatiaľ nemá `package-lock.json`; lokálne vygenerovaný lockfile nekomituj bez dohody.
 - Cloudflare Pages + Pages Functions (`functions/api/*.js`). Žiadna databáza, žiadne platené API.
 - Bez frameworkov na frontende: Astro komponenty a čisté `.mjs` moduly v `src/lib/`.
 

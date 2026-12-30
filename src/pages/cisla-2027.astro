@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { NET_WAGE_2026, NET_WAGE_2027, netWage } from '../lib/net-wage-2026.mjs';
+import { MATERNITY_2026, MATERNITY_2027, maternityBenefit } from '../lib/maternity-2026.mjs';
+import { PARENTAL, SICKNESS_2026, SICKNESS_2027, SZCO, socialFromBase } from '../lib/work-benefits.mjs';
+import { PENSION } from '../lib/pension-2027.mjs';
+import { MINIMUM_WAGE } from '../lib/year-2027.mjs';
+import deadlines from '../data/tax-deadlines-2027.json';
+// Amounts come from the same verified parameters as the calculators, so this overview cannot drift from them.
+const eur = (n: number) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(n);
+const adh = (n: number) => new Intl.NumberFormat('sk-SK', { minimumFractionDigits: 4 }).format(n) + ' €';
+const dateSk = (iso: string) => { const [y, m, d] = iso.split('-'); return `${Number(d)}. ${Number(m)}. ${y}`; };
+const matMax = (p: any) => maternityBenefit({ monthlyGross: 1e5 }, p)!.month30;
+const pnMax = (p: any) => Math.ceil(Math.round(p.maxDailyBase * p.rate * 30 * 1e6) / 1e5) / 10;
+const health = (y: 2026 | 2027) => Math.round(SZCO[y].healthMinBase * SZCO.healthRate * 100) / 100;
+const net = (gross: number, p: any) => netWage({ gross }, p)!.net;
+const groups = [
+  { id: 'mzda', title: 'Mzda a dane', href: '/kalkulacky/cista-mzda/', link: 'Kalkulačka čistej mzdy', rows: [
+    ['Minimálna mzda, hrubá', eur(MINIMUM_WAGE[2027]), eur(MINIMUM_WAGE[2026])],
+    ['Minimálna mzda, čistá', eur(net(MINIMUM_WAGE[2027], NET_WAGE_2027)), eur(net(MINIMUM_WAGE[2026], NET_WAGE_2026))],
+    ['Čistá mzda z hrubej 1 500 €', eur(net(1500, NET_WAGE_2027)), eur(net(1500, NET_WAGE_2026))],
+    ['Nezdaniteľná časť mesačne', eur(NET_WAGE_2027.monthlyAllowance), eur(NET_WAGE_2026.monthlyAllowance)],
+    ['Daň 19 % do mesačného základu', eur(NET_WAGE_2027.bands[0][0]), eur(NET_WAGE_2026.bands[0][0])],
+    ['Najvyšší vymeriavací základ', eur(NET_WAGE_2027.maxSocialBase), eur(NET_WAGE_2026.maxSocialBase)]
+  ]},
+  { id: 'rodina', title: 'Deti a rodina', href: '/kalkulacky/materska/', link: 'Kalkulačka materského', rows: [
+    ['Najvyššie materské za 30 dní', eur(matMax(MATERNITY_2027)), eur(matMax(MATERNITY_2026))],
+    ['Rodičovský príspevok po materskom', eur(PARENTAL[2027].higher), eur(PARENTAL[2026].higher)],
+    ['Rodičovský príspevok bez materského', eur(PARENTAL[2027].lower), eur(PARENTAL[2026].lower)],
+    ['Daňový bonus na dieťa do 15 rokov', '100 € mesačne', '100 € mesačne'],
+    ['Daňový bonus od 15 do 18 rokov', '50 € mesačne', '50 € mesačne']
+  ]},
+  { id: 'pn', title: 'PN', href: '/kalkulacky/nemocenske/', link: 'Kalkulačka PN', rows: [
+    ['Najvyššie nemocenské za 30 dní', eur(pnMax(SICKNESS_2027)), eur(pnMax(SICKNESS_2026))],
+    ['Prvé 3 dni', '25 % základu', '25 % základu'],
+    ['Od 4. dňa', '55 % základu', '55 % základu']
+  ]},
+  { id: 'szco', title: 'Živnostníci', href: '/kalkulacky/odvody-szco/', link: 'Kalkulačka odvodov SZČO', rows: [
+    ['Najnižšie sociálne poistenie', eur(socialFromBase(SZCO[2027].minBase)), eur(socialFromBase(SZCO[2026].minBase))],
+    ['Mikroodvod', eur(socialFromBase(SZCO[2027].specialBase)), eur(socialFromBase(SZCO[2026].specialBase))],
+    ['Najnižšie zdravotné poistenie', eur(health(2027)), eur(health(2026))]
+  ]},
+  { id: 'dochodok', title: 'Dôchodok', href: '/kalkulacky/dochodok/', link: 'Dôchodková kalkulačka', rows: [
+    ['Aktuálna dôchodková hodnota', adh(PENSION.adh[2027]), adh(PENSION.adh[2026])]
+  ]}
+];
+---
+<Base title="Čísla roka 2027: mzda, dane, odvody a dávky" description="Všetky dôležité sumy od 1. januára 2027 vedľa roka 2026: minimálna mzda 972 €, nezdaniteľná časť, materské, rodičovský príspevok, PN, odvody živnostníkov a termíny." updated="30. 12. 2026" sourceLinks={[{label:'Sociálna poisťovňa – zmeny od 1. januára 2027',url:'https://www.socpoist.sk/Zmeny2027'},{label:'MPSVR SR – minimálna mzda 2027',url:'https://www.employment.gov.sk/sk/uvodna-stranka/informacie-media/aktuality/minimalna-mzda-bude-opat-stupat-roku-2027-dosiahne-sumu-972-eur.html'},{label:'Opatrenie č. 155/2026 Z. z. o životnom minime',url:'https://static.slov-lex.sk/static/SK/ZZ/2026/155/vyhlasene_znenie.portal'}]}>
+<main class="wrap main numbers" id="obsah">
+  <h1>Čísla roka 2027</h1>
+  <p class="intro">Sumy platné od 1. januára 2027 a vedľa nich rok 2026. Ku každej skupine je kalkulačka.</p>
+  {groups.map(g => <section class="panel" aria-labelledby={'g-' + g.id}>
+    <h2 id={'g-' + g.id}>{g.title}</h2>
+    <table><thead><tr><th scope="col">Údaj</th><th scope="col">2027</th><th scope="col">2026</th></tr></thead>
+    <tbody>{g.rows.map(([k, now, before]) => <tr><th scope="row">{k}</th><td><strong>{now}</strong></td><td>{before}</td></tr>)}</tbody></table>
+    <p><a href={g.href}>{g.link} a zdroje</a></p>
+  </section>)}
+  <section class="panel" aria-labelledby="terminy-heading">
+    <h2 id="terminy-heading">Termíny v roku 2027</h2>
+    <ul>{deadlines.map(d => <li><strong>{dateSk(d.date)}</strong> <a href={d.href}>{d.title}</a></li>)}</ul>
+    <a class="numbers-ics" href="/terminy-2027.ics" download>Pridať termíny do kalendára v telefóne (.ics)</a>
+  </section>
+  <p class="numbers-note">Sumy pre živnostníkov v stĺpci 2026 platia od 1. 7. 2026. Nezdaniteľná časť a pásma dane na rok 2027 sú vypočítané zo zákonných násobkov životného minima 295,22 €. Overené 30. 12. 2026.</p>
+  <p class="numbers-note">Robíte zúčtovanie za minulý rok? Použite <a href="/cisla-2026/">Čísla roka 2026</a>. Zákony, ktoré parlament práve prerokúva, ukazujú <a href="https://faktickapoznamka.sk/zakony/v-procese/" target="_blank" rel="noopener noreferrer">zákony v procese na faktickapoznamka.sk ↗</a>.</p>
+</main>
+<style>
+.numbers .panel{padding:1.25rem 1.4rem;margin:0 0 1.2rem}
+.numbers h2{margin:0 0 .7rem;font-size:1.25rem}
+.numbers table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.numbers th,.numbers td{padding:.6rem .4rem;border-top:1px solid var(--line,#cbd5e1);text-align:right;vertical-align:baseline}
+.numbers thead th{border-top:0;color:var(--muted,#52647c);font-size:.9rem}
+.numbers th:first-child{text-align:left;padding-left:0;font-weight:600}
+.numbers td strong{font-size:1.1rem}
+.numbers ul{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.45rem}
+.numbers li strong{display:inline-block;min-width:7.5rem;font-variant-numeric:tabular-nums}
+.numbers-ics{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1rem;border-radius:10px;background:var(--accent,#2563eb);color:#fff;font-weight:650;text-decoration:none}
+:global(html[data-theme=dark]) .numbers-ics{color:#07101f}
+.numbers-note{font-size:.95rem;color:var(--muted,#52647c)}
+@media (max-width:560px){.numbers .panel{padding:1rem}.numbers table{font-size:.9rem}.numbers td strong{font-size:1rem}}
+@media (max-width:400px){.numbers .panel{padding:.9rem .8rem}.numbers tr{display:grid;grid-template-columns:1fr 1fr}.numbers th:first-child{grid-column:1/-1;padding-bottom:0}.numbers :is(td,th):not(:first-child){border-top:0}.numbers thead th:first-child{display:none}}
+</style>
+</Base>

@@ -11,9 +11,9 @@ try {
  for(const width of [320,375,430,768,1024,1280,1920]){
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.goto(base+'/',{waitUntil:'networkidle'});
-  await page.locator('.hero-art').evaluate(img=>img.decode());
+  assert.equal(await page.locator('#vr-svg path').count(),4,'Homepage ring must be visible without WebGL');
   const info=await page.evaluate(()=>{
-   const nav=document.querySelector('#site-nav'),header=document.querySelector('.top'),tiles=document.querySelector('.home-answer-grid');
+   const nav=document.querySelector('#site-nav'),header=document.querySelector('.top'),tiles=document.querySelector('.home-sit-grid');
    const links=[...nav.querySelectorAll(':scope > a, :scope > details')];
    const rects=links.map(el=>el.getBoundingClientRect());
    return {scroll:document.documentElement.scrollWidth,viewport:innerWidth,headerHeight:header.getBoundingClientRect().height,
@@ -22,8 +22,8 @@ try {
   });
   assert.ok(info.scroll<=width+1,`Horizontal overflow at ${width}px: ${JSON.stringify(info)}`);
   if(width>760){assert.equal(info.rows,1,`Navigation wraps at ${width}px`);assert.ok(info.headerHeight<110,`Header too tall at ${width}px`)}
-  if(width<=620)assert.equal(info.tilesColumns,1,`Homepage quick answers should stack at ${width}px`);
-  if(width>=1024)assert.equal(info.tilesColumns,3,`Homepage quick answers should have three columns at ${width}px`);
+  if(width<=620)assert.equal(info.tilesColumns,1,`Homepage situations should stack at ${width}px`);
+  if(width>=1024)assert.equal(info.tilesColumns,2,`Homepage situations should have two columns at ${width}px`);
   await page.screenshot({path:`layout-${width}.png`,fullPage:true});
   if(width<=430){
    const bottom=page.locator('.mobile-bottom-nav');
@@ -56,13 +56,42 @@ try {
  }
  for(const width of [320,375,430,768,1024]){
   const page=await browser.newPage({viewport:{width,height:850}});
-  for(const route of ['/cisla-2026/','/kalkulacky/','/navody/','/byvanie/','/moje-centrum/','/financie/','/auto/','/urady/','/ai/','/hladat/']){
+  for(const route of ['/cisla-2027/','/cisla-2026/','/kalkulacky/','/navody/','/byvanie/','/moje-centrum/','/financie/','/auto/','/urady/','/ai/','/hladat/']){
    const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
    assert.equal(response.status(),200,`Broken page ${route}`);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    assert.ok(overflow<=1,`Horizontal overflow at ${width}px on ${route}: ${overflow}px`);
    if(width<=430)assert.ok(await page.locator('.mobile-bottom-nav').isVisible(),`Missing mobile dock on ${route}`);
   }
+  await page.close();
+ }
+ // Homepage ring: wage slider, year switch, months and a complete quiz.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/',{waitUntil:'load'});
+  const text=async selector=>(await page.locator(selector).textContent()).replace(/\s/g,'');
+  assert.equal(await text('#vr-net'),'1138,20€');
+  assert.doesNotMatch(await page.locator('main').innerText(),/NaN|undefined/);
+  await page.locator('[data-year="2026"]').click();
+  assert.equal(await text('#vr-net'),'1134,51€');
+  await page.locator('[data-year="2027"]').click();
+  await page.locator('#vr-gross').fill('972');
+  assert.equal(await text('#vr-net'),'772,11€');
+  await page.locator('#vr-t-year').click();
+  const month=await page.locator('#vr-month').textContent();
+  await page.locator('#vr-next').click();
+  assert.notEqual(await page.locator('#vr-month').textContent(),month);
+  assert.ok(await page.locator('#vr-tasks a').count()>=2);
+  await page.locator('#vr-t-quiz').click();
+  for(let i=0;i<8;i++){
+   assert.equal(await page.locator('.vr-opts button').count(),3);
+   await page.locator('.vr-opts button').first().click();
+   assert.equal(await page.locator('.vr-opts .ok').count(),1,'Correct answer must be shown');
+   await page.locator('.vr-next').click();
+  }
+  assert.match(await page.locator('#vr-quiz').textContent(),/Rozsvietili ste \d z 8/);
+  assert.deepEqual(errors,[]);
   await page.close();
  }
  // End-to-end visitor journeys: homepage search, results and unknown query.

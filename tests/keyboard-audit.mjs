@@ -8,7 +8,10 @@ export async function checkKeyboardAudit(browser,base){
   assert.equal(await page.locator('main #search').count(),1,'Skip link does not bypass primary search');
   await page.keyboard.press('Tab');assert.equal(await page.locator('.skip').evaluate(e=>e===document.activeElement),true);
   await page.keyboard.press('Enter');assert.equal(await page.locator('main').evaluate(e=>e===document.activeElement),true,'Skip destination receives focus');
-  await page.keyboard.press('Tab');assert.equal(await page.locator('#search').evaluate(e=>e===document.activeElement),true,'Search is the next keyboard action');
+  await page.keyboard.press('Tab');assert.equal(await page.locator('#vr-t-pay').evaluate(e=>e===document.activeElement),true,'Homepage tabs are the next keyboard action');
+  await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#vr-t-year').getAttribute('aria-selected'),'true','Arrow keys switch homepage tabs');
+  let steps=0;while(steps++<20&&!await page.locator('#search').evaluate(e=>e===document.activeElement))await page.keyboard.press('Tab');
+  assert.ok(steps<=20,'Search is reachable with the Tab key');
   await page.setViewportSize({width:340,height:234});
   const toggle=page.locator('.mobile-menu-toggle');await toggle.press('Enter');
   const menu=await page.locator('#site-nav').evaluate(e=>({height:e.getBoundingClientRect().height,bottom:e.getBoundingClientRect().bottom,overflow:getComputedStyle(e).overflowY,scrollable:e.scrollHeight>e.clientHeight}));

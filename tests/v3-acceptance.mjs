@@ -8,7 +8,9 @@ export async function checkV3Acceptance(browser, base) {
     try {
       await page.goto(base + '/kalkulacky/cista-mzda/', {waitUntil: 'load'});
       await page.waitForFunction(() => document.querySelector('#paycheck-net').textContent !== '—');
-      assert.equal(amount(await page.locator('#paycheck-net').textContent()), 1134.51, 'Salary: independent 1500 EUR fixture');
+      assert.equal(amount(await page.locator('#paycheck-net').textContent()), 1138.2, 'Salary: independent 1500 EUR fixture for 2027');
+      await page.locator('#paycheck-year').selectOption('2026');
+      assert.equal(amount(await page.locator('#paycheck-net').textContent()), 1134.51, 'Salary: independent 1500 EUR fixture for 2026');
       await page.locator('#paycheck-allowance').uncheck();
       assert.equal(amount(await page.locator('#paycheck-net').textContent()), 1040.04, 'Salary without allowance');
       await page.locator('#paycheck-gross').fill('-1');
@@ -16,7 +18,7 @@ export async function checkV3Acceptance(browser, base) {
       assert.equal(await page.locator('#paycheck-net').textContent(), '—');
       await page.locator('#paycheck-form button[type=reset]').click();
       await page.waitForFunction(() => document.querySelector('#paycheck-error').hidden && document.querySelector('#paycheck-net').textContent !== '—');
-      assert.equal(amount(await page.locator('#paycheck-net').textContent()), 1134.51);
+      assert.equal(amount(await page.locator('#paycheck-net').textContent()), 1138.2, 'Reset returns to 2027');
 
       await page.goto(base + '/kalkulacky/naklady-na-byvanie/', {waitUntil: 'load'});
       await page.waitForFunction(() => document.querySelector('#reserve-six').textContent !== '—');
