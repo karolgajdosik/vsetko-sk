@@ -53,6 +53,7 @@ Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušn
 
 - Aktuálny vizuál je V10 (Graphite & Electric Blue). Všetky spoločné štýly sú v jednom súbore `public/site.css`: najprv základ, potom sekcia V10 (bývalý `design-v10.css`).
 - Všetky podstránky majú spoločnú tmavú hlavičku s 3D prstencom podľa témy: skladá ju `src/lib/page-hero.mjs` v `Base.astro` z drobčekov, `h1` a prvého odseku, na stránkach sa nerobí nič navyše. Obrázky sú `public/images/ring-*.webp`, štýly v sekcii V13 v `site.css`.
+- Obsah sa prispôsobuje aj širokým monitorom (sekcia V14 v `site.css`): od 1 400 px ide obsah na 92 % okna (najviac 2 240 px), od 1 700 px sa panely skladajú do dvoch stĺpcov a text drží najviac 86 znakov v riadku. Kontroluj 1 920, 2 370 a 2 560 px.
 - Pri zmene CSS zvýš verziu v `?v=` v `src/layouts/Base.astro`, inak PWA a cache podržia starý súbor.
 - Kontroluj mobil (360 px a 390 px), svetlú aj tmavú tému a Safari.
 

@@ -658,4 +658,25 @@ html[data-theme] .orbit-inner .net{color:var(--accent)}
  .orbit-inner .page-hero>.mc-tabs~:is(.eyebrow,nav){min-height:0;padding-right:0}
  html[data-theme] .orbit-inner :is(.hub-facts,.ga-facts){padding:20px}
 }
+/* ===== V14: content follows the width of large monitors; text keeps a readable line ===== */
+@media(min-width:1400px){
+ html[data-theme] .orbit-site .wrap{max-width:min(92vw,2240px)}
+ html[data-theme] .orbit-inner .page-hero{padding-right:480px;min-height:330px;padding-top:34px}
+ html[data-theme] .orbit-inner .page-hero h1{font-size:clamp(3.2rem,2.7vw,4.2rem)}
+ html[data-theme] .orbit-inner .page-hero :is(.intro,h1+p){font-size:1.15rem}
+ .orbit-inner .page-ring{width:370px;height:370px;right:3vw}
+ .orbit-inner .page-hero::before{background:radial-gradient(ellipse 40% 120% at 84% 45%,#14337f 0,#0a1737 52%,#060c1c 100%)}
+ .orbit-inner .main :is(p,li){max-width:86ch}
+ html[data-theme] .orbit-inner .main :is(.grid,.list,.offices-grid,.auto-grid,.auto-info-grid,.hub-links,.finance-shortcut-grid){grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}
+ .orbit-home .home-sit-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px}
+}
+@media(min-width:1700px){
+ .orbit-inner .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:stretch;grid-auto-flow:dense}
+ .orbit-inner .main>*{grid-column:1/-1;min-width:0}
+ .orbit-inner .main>:is(.panel,.claim-form,.claim-result,.ga-facts,.ga-cases,.ga-steps,.ga-pitfalls){grid-column:auto;max-width:none;width:auto}
+ .orbit-inner .main>.panel:nth-last-child(1 of .panel:not([hidden],.guide-search,.ready-table)):nth-child(odd of .panel:not([hidden],.guide-search,.ready-table)){grid-column:1/-1}
+ .orbit-inner .main>:is(.guide-search,.ready-table){grid-column:1/-1}
+ html[data-theme] .orbit-inner .main>section>.grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ .orbit-inner .month-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+}
 @media print{.orbit-inner .page-hero::before,.orbit-inner .page-ring{display:none}html[data-theme] .orbit-inner .page-hero,html[data-theme] .orbit-inner .page-hero *{color:#000}}
