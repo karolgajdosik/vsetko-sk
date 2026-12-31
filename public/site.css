@@ -680,3 +680,8 @@ html[data-theme] .orbit-inner .net{color:var(--accent)}
  .orbit-inner .month-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 }
 @media print{.orbit-inner .page-hero::before,.orbit-inner .page-ring{display:none}html[data-theme] .orbit-inner .page-hero,html[data-theme] .orbit-inner .page-hero *{color:#000}}
+
+/* podnet na zlepšenie: pás na konci každej stránky */
+.podnet-pas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:22px;padding-bottom:22px}
+.podnet-pas p{margin:0}.podnet-pas b{margin-right:6px}
+.podnet-pas a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1.5px solid var(--accent);border-radius:12px;color:var(--ink);font-weight:700;text-decoration:none}
