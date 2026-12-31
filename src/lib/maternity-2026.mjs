@@ -2,6 +2,10 @@
 // 75 % of the daily assessment base, capped at a daily base of 100,2083 €.
 export const MATERNITY_2026 = Object.freeze({ rate: 0.75, maxDailyBase: 100.2083, weeks: Object.freeze({ standard: 34, single: 37, multiple: 43, other: 28 }) });
 
+// Entitlements arising in 2027 (socpoist.sk/Zmeny2027, checked 30. 12. 2026).
+export const MATERNITY_2027 = Object.freeze({ ...MATERNITY_2026, maxDailyBase: 106.5206 });
+export const MATERNITY = Object.freeze({ 2026: MATERNITY_2026, 2027: MATERNITY_2027 });
+
 // Monthly benefit amounts are rounded up to whole 10 cents, as in the official 2026 maximums.
 const tenCentsUp = n => Math.ceil(Math.round(n * 1e6) / 1e5) / 10;
 

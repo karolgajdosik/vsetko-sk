@@ -3,6 +3,7 @@ export const expectedHeadings = Object.freeze({
   '/zivot-a-vzdelavanie/': 'Práca, rodina a vzdelávanie',
   '/faq/': 'Časté otázky',
   '/generator-reklamacie/': 'Generátor reklamačného listu',
+  '/cisla-2027/': 'Čísla roka 2027',
   '/cisla-2026/': 'Čísla roka 2026',
   '/kalkulacky/naklady-na-byvanie/': 'Koľko vás skutočne stojí bývanie?',
   '/ai/': 'Spýtajte sa asistenta',

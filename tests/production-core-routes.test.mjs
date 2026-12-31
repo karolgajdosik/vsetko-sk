@@ -17,7 +17,7 @@ test('core smoke checks homepage and both newly merged category routes', async (
 });
 
 test('core production routes have expected page headings', () => {
-  const expected = ['/faq/', '/generator-reklamacie/', '/cisla-2026/', '/kalkulacky/naklady-na-byvanie/'];
+  const expected = ['/faq/', '/generator-reklamacie/', '/cisla-2026/', '/cisla-2027/', '/kalkulacky/naklady-na-byvanie/'];
   for (const route of expected) {
     assert.ok(coreRoutes.includes(route), 'Missing live smoke route: ' + route);
     assert.ok(expectedHeadings[route], 'Missing expected heading for ' + route);

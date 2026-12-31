@@ -2,115 +2,96 @@
 import Icon from '../components/DesignIcon.astro';
 import Base from '../layouts/Base.astro';
 import DueReminders from '../components/DueReminders.astro';
-import articles from '../data/search.json';
-import scenarios from '../data/scenarios.json';
-import deadlines from '../data/tax-deadlines-2027.json';
-import { netWage } from '../lib/net-wage-2026.mjs';
-import { maternityBenefit } from '../lib/maternity-2026.mjs';
-import { PARENTAL } from '../lib/work-benefits.mjs';
-import { annuity } from '../lib/calculations.mjs';
-const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR'}).format(n);
-const dateSk=(iso:string)=>{const [y,m,d]=iso.split('-');return `${Number(d)}. ${Number(m)}. ${y}`;};
-// Answers shown without any typing; values come from the same verified modules as the calculators.
-const quickAnswers=[
- {q:'Čistá mzda z 1 500 € hrubého',a:eur(netWage({gross:1500})!.net),href:'/kalkulacky/cista-mzda/#tabulka-cistej-mzdy',more:'Tabuľka pre ďalšie mzdy'},
- {q:'Nový občiansky po strate',a:'25 €',href:'/navody/strata-obcianskeho-preukazu/',more:'Postup a lehoty'},
- {q:'Najvyššie materské (30 dní)',a:eur(maternityBenefit({monthlyGross:1e5,weeks:34})!.month30),href:'/kalkulacky/materska/#tabulka-materskej',more:'Materské podľa mzdy'},
- {q:'Rodičovský príspevok po materskom',a:eur(PARENTAL[2026].higher),href:'/kalkulacky/rodicovsky-prispevok/#tabulka-rodicovskeho',more:'Všetky sumy'},
- {q:'Splátka hypotéky 150 000 € / 30 rokov / 4 %',a:eur(Math.round(annuity(150000,4,30)*100)/100),href:'/kalkulacky/hypotekarna-kalkulacka/#tabulka-splatok',more:'Tabuľka splátok'},
- {q:'Daňový bonus na dieťa do 15 rokov',a:'100 € mesačne',href:'/navody/danovy-bonus-na-dieta/',more:'Strop a krátenie'}
+import HomeRing from '../components/HomeRing.astro';
+import { NET_WAGE } from '../lib/net-wage-2026.mjs';
+import { MATERNITY, maternityBenefit } from '../lib/maternity-2026.mjs';
+import { PARENTAL, SZCO, socialFromBase } from '../lib/work-benefits.mjs';
+import { MINIMUM_WAGE } from '../lib/year-2027.mjs';
+const eur=(n:number)=>new Intl.NumberFormat('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' €';
+// Amounts come from the same modules as the calculators, so the homepage cannot drift from them.
+const maternity=(y:2026|2027)=>maternityBenefit({monthlyGross:1e5,weeks:34},MATERNITY[y])!.month30;
+const changes:[string,number,number,string][]=[
+ ['Minimálna mzda',MINIMUM_WAGE[2026],MINIMUM_WAGE[2027],'/kalkulacky/cista-mzda/'],
+ ['Najvyššie materské za 30 dní',maternity(2026),maternity(2027),'/kalkulacky/materska/'],
+ ['Rodičovský príspevok po materskom',PARENTAL[2026].higher,PARENTAL[2027].higher,'/kalkulacky/rodicovsky-prispevok/'],
+ ['Nezdaniteľná časť mesačne',NET_WAGE[2026].monthlyAllowance,NET_WAGE[2027].monthlyAllowance,'/kalkulacky/cista-mzda/'],
+ ['Najnižšie sociálne odvody živnostníka',socialFromBase(SZCO[2026].minBase),socialFromBase(SZCO[2027].minBase),'/kalkulacky/odvody-szco/']
 ];
-const categories=[{icon:'🗂️',name:'Moje centrum',slug:'moje-centrum',desc:'Úlohy, termíny a mesačný rozpočet bez registrácie'},{icon:'📊',name:'Dáta a API',slug:'data',desc:'Otvorené údaje a plánované živé integrácie'},{icon:'🧭',name:'Čísla roka 2026',slug:'cisla-2026',desc:'Sumy, odvody, dávky a termíny bez vypĺňania'},{icon:'🧮',name:'Kalkulačky',slug:'kalkulacky',desc:'Praktické výpočty pre každý deň'},{icon:'💶',name:'Financie',slug:'financie',desc:'Hypotéky, úvery a rozpočet'},{icon:'🚗',name:'Auto',slug:'auto',desc:'Prepis, STK a elektromobilita'},{icon:'🏛️',name:'Úrady',slug:'urady',desc:'Doklady a životné situácie'}];
+const situations:[string,string,string][]=[
+ ['Stratil som občiansky','25 €, žiadosť do 30 dní','/navody/strata-obcianskeho-preukazu/'],
+ ['Narodilo sa nám dieťa','rodný list a prvé doklady','/navody/rodny-list/'],
+ ['Kupujem auto','prepis a poistenie','/navody/prepis-auta/'],
+ ['Chcem kúpiť byt','rozpočet a hypotéka','/navody/kupa-bytu/'],
+ ['Sťahujem sa','zmena trvalého pobytu','/navody/zmena-trvaleho-pobytu/'],
+ ['Chcem začať podnikať','odvody a ohlásenie','/navody/zacatie-podnikania/'],
+ ['Zvažujem elektromobil','náklady a nabíjanie','/navody/kupa-elektromobilu/'],
+ ['Dostal som výpoveď','odstupné a lehoty','/navody/vypoved-a-odstupne/']
+];
 ---
-<Base title="Praktický sprievodca Slovenskom" description="VŠETKO24.sk – praktické návody pre životné situácie na Slovensku, bezplatné kalkulačky a vyhľadávanie informácií o financiách, aute a úradoch."><main id="obsah" tabindex="-1"><section class="orbit-stage" aria-label="Váš každodenný život, lepšie zorganizovaný">
-  <div class="wrap">
-    <DueReminders />
-    <div class="orbit-hero">
-      <div class="orbit-intro">
-        <p class="orbit-eyebrow">Slovensko 2026 · bez registrácie</p>
-        <h1>Koľko, dokedy<br/><span>a kam s tým.</span></h1>
-        <p class="orbit-lead">Hotové odpovede o úradoch, daniach, dávkach a aute.<br class="mobile-break"/> Overené sumy a lehoty bez vypĺňania.</p>
-      </div>
-      <div class="orbit-visual" aria-hidden="true"><picture><source type="image/avif" srcset="/images/v10-orbit-480.avif 480w, /images/v10-orbit-960.avif 960w, /images/v10-orbit-1536.avif 1536w" sizes="(max-width: 760px) min(120vw, 552px), 760px"/><img class="hero-art" src="/images/v10-orbit-960.webp" srcset="/images/v10-orbit-480.webp 480w, /images/v10-orbit-960.webp 960w, /images/v10-orbit-1536.webp 1536w" sizes="(max-width: 760px) min(120vw, 552px), 760px" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"/></picture></div>
-      <div class="orbit-actions">
-        <div class="orbit-search-wrap">
-          <form id="search-form" class="orbit-search" role="search" autocomplete="off">
-            <Icon name="search"/>
-            <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="suggestions" aria-expanded="false" placeholder="Čo dnes potrebujete vyriešiť?" aria-label="Hľadať na portáli" enterkeyhint="search" autocomplete="off"/>
-            <button type="submit" aria-label="Hľadať"><Icon name="arrow"/></button>
-          </form>
-          <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="Návrhy vyhľadávania"></div>
-        </div>
-        <div class="orbit-shortcuts">
-          <a href="/generator-reklamacie/"><Icon name="document"/><span>Vybaviť reklamáciu</span></a>
-          <a href="/cisla-2026/"><Icon name="coins"/><span>Čísla roka 2026</span></a>
-          <a href="/terminy-2027.ics" download><Icon name="calendar"/><span>Termíny do telefónu</span></a>
-        </div>
-        <p class="orbit-privacy">Bez povinného účtu · Súkromie pod vašou kontrolou</p>
-      </div>
-    </div>
-    <section class="orbit-overview" aria-labelledby="orbit-overview-title">
-      <h2 id="orbit-overview-title">Odpovede bez vypĺňania</h2>
-      <div class="orbit-bento">
-        <a class="orbit-tile orbit-household" href="/cisla-2026/">
-          <div><h3>Čísla<br/> roka 2026</h3><p>Sumy, odvody, dávky<br/> a termíny na jednom mieste.</p></div>
-          <Icon name="home" class="orbit-house-icon"/><span class="orbit-tile-arrow"><Icon name="arrow"/></span>
-        </a>
-        <a class="orbit-tile orbit-money" href="/kalkulacky/">
-          <h3>Hotové<br/> tabuľky</h3>
-          <svg class="orbit-sparkline" viewBox="0 0 280 90" aria-hidden="true"><defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#245bff" stop-opacity=".25"/><stop offset="1" stop-color="#245bff" stop-opacity="0"/></linearGradient></defs><path d="M8 68 57 43 105 64 150 30 195 43 267 8V90H8Z" fill="url(#spark-fill)"/><path d="M8 68 57 43 105 64 150 30 195 43 267 8" fill="none" stroke="#306aff" stroke-width="3"/>{[[8,68],[57,43],[105,64],[150,30],[195,43],[267,8]].map(([cx,cy])=><circle cx={cx} cy={cy} r="3.5" fill="white" stroke="#306aff" stroke-width="2"/>)}</svg>
-          <span class="orbit-tile-arrow"><Icon name="arrow"/></span>
-        </a>
-        <a class="orbit-tile orbit-process" href="/navody/">
-          <h3>Vybavte to<br/> jednoducho</h3><div class="orbit-steps" aria-hidden="true"><span>1</span><i></i><span>2</span><i></i><span>3</span></div><span class="orbit-tile-arrow"><Icon name="arrow"/></span>
-        </a>
-      </div>
-    </section>
-    <nav class="orbit-categories" aria-label="Hlavné oblasti">
-      <a href="/financie/"><Icon name="coins"/><span>Financie a bývanie</span><Icon name="arrow"/></a>
-      <a href="/auto/"><Icon name="car"/><span>Auto a doprava</span><Icon name="arrow"/></a>
-      <a href="/urady/"><Icon name="office"/><span>Úrady a život</span><Icon name="arrow"/></a>
-    </nav>
-  </div>
-</section><div class="wrap main"><section id="search-results" class="hidden" aria-live="polite"><h2>Výsledky vyhľadávania</h2><div id="results" class="list"></div><p id="no-results" class="panel hidden">Nenašli sme zodpovedajúcu tému. Skúste iné slová.</p></section><section class="home-answers" aria-labelledby="home-answers-title"><div class="section-heading"><div><span class="section-kicker">RÝCHLE ODPOVEDE</span><h2 id="home-answers-title">Najčastejšie otázky, hneď s číslom</h2></div><a class="section-link" href="/cisla-2026/">Všetky čísla roka 2026 ↗</a></div><div class="home-answer-grid">{quickAnswers.map(x=><a class="home-answer" href={x.href}><span>{x.q}</span><strong>{x.a}</strong><small>{x.more} →</small></a>)}</div></section><section class="home-deadlines panel" aria-labelledby="home-deadlines-title"><h2 id="home-deadlines-title">Najbližšie termíny</h2><ul>{deadlines.map(d=><li><strong>{dateSk(d.date)}</strong> <a href={d.href}>{d.title}</a></li>)}</ul><a class="primary" href="/terminy-2027.ics" download>Pridať do kalendára v telefóne</a></section><section class="smart-guide-section"><div class="section-heading"><div><span class="section-kicker">ŽIVOTNÉ SITUÁCIE</span><h2>Čo práve riešite?</h2></div><a class="section-link" href="/navody/">Všetky situácie ↗</a></div><div class="smart-guide-grid">{scenarios.slice(0,6).map(s=><a class="smart-guide-link" href={`/navody/${s.guides[0]}/`}><span class="tag">{s.category}</span><strong>{s.title} ↗</strong><small>{s.description}</small></a>)}</div></section><section class="live-data-section"><div class="section-heading"><div><span class="section-kicker">OFICIÁLNE DÁTA</span><h2>Slovensko v číslach</h2></div><a class="section-link" href="/data/">Všetky dáta ↗</a></div><div class="live-data-grid"><div class="live-data-card"><span class="tag">ECB · 1 EUR</span><strong id="live-czk">—</strong><span>CZK · česká koruna</span><small id="live-czk-date">Načítavam…</small></div><div class="live-data-card"><span class="tag">ECB · 1 EUR</span><strong id="live-usd">—</strong><span>USD · americký dolár</span><small id="live-usd-date">Načítavam…</small></div><div class="live-data-card"><span class="tag">World Bank</span><strong id="live-population">—</strong><span>Počet obyvateľov SR</span><small id="live-population-year">Načítavam…</small></div></div><p class="note" id="live-data-status" role="status" aria-live="polite">Údaje sa načítavajú.</p></section><section class="home-quick"><div class="section-heading"><div><span class="section-kicker">RÝCHLY ŠTART</span><h2>Čo potrebuješ vyriešiť?</h2></div><p>Vyber si oblasť alebo jednoducho začni vyhľadávať.</p></div><div class="grid">{categories.map(c=><a class="card" href={'/'+c.slug+'/'}><div class="emoji">{c.icon}</div><h3>{c.name} →</h3><div class="muted">{c.desc}</div></a>)}</div></section><section class="home-topics"><div class="section-heading"><div><span class="section-kicker">OBJAVUJ</span><h2>Praktické témy</h2></div><a class="section-link" href="/navody/">Preskúmať sprievodcu ↗</a></div><div class="list">{articles.slice(0,12).map(a=><a class="article" href={a.url}><span class="tag">{a.category}</span><h3>{a.title} →</h3><p class="muted">{a.description}</p></a>)}</div></section><section class="data-preview"><div><span class="section-kicker">PREPOJENÉ S REÁLNYM SVETOM</span><h2>Údaje, ktoré majú zmysel.</h2><p>Kurzy mien, ekonomické ukazovatele, firmy a nabíjacie stanice. Z dôveryhodných zdrojov a bez zbytočného hľadania.</p><a class="primary" href="/data/">Preskúmať dáta a API ↗</a></div><div class="data-tiles"><a href="/data/kurzy/"><span>↗</span><strong>Kurzy ECB</strong><small>Referenčné výmenné kurzy</small></a><a href="/data/nabijacky/"><span>⚡</span><strong>Nabíjačky</strong><small>Mapa staníc na Slovensku</small></a><a href="/data/firmy/"><span>⌕</span><strong>Overenie IČO</strong><small>Oficiálny register firiem</small></a><a href="/data/ukazovatele/"><span>▥</span><strong>Slovensko v číslach</strong><small>Ekonomické ukazovatele</small></a></div></section><p class="more-link"><a class="primary" href="/kalkulacky/">Všetky kalkulačky →</a></p><section class="notice"><strong>Transparentne:</strong> Vyhľadávanie funguje nad katalógom portálu. Asistent ponúka lokálne vyhľadávanie aj online režim, ktorý môže využívať generatívnu AI. Odpovede si overte v uvedených zdrojoch; do otázok nevkladajte osobné ani citlivé údaje. Pri právnych a úradných postupoch overujte aktuálne podmienky v odkazovaných oficiálnych zdrojoch.</section></div>
+<Base title="Praktický sprievodca Slovenskom" description="VŠETKO24.sk – praktické návody pre životné situácie na Slovensku, bezplatné kalkulačky a vyhľadávanie informácií o financiách, aute a úradoch."><main id="obsah" tabindex="-1">
+<HomeRing />
+<div class="wrap home-due"><DueReminders /></div>
+<section class="home-new" aria-labelledby="home-new-title"><div class="wrap">
+ <h2 id="home-new-title">Od 1. januára platia nové sumy</h2>
+ <p class="home-lead">Biela časť je suma v roku 2026, tyrkysová je nárast od januára 2027.</p>
+ <ul class="home-chg">{changes.map(([label,before,after,href])=><li><a href={href}>{label}</a><span class="bar" aria-hidden="true"><u></u><i style={`width:${(before/after*100).toFixed(2)}%`}></i></span><span class="sum"><span><span class="sr-only">v roku 2026 </span>{eur(before)}</span> <b><span class="sr-only">od januára 2027 </span>{eur(after)}</b></span></li>)}</ul>
+ <p class="home-src"><a href="/cisla-2027/">Všetky čísla roka 2027 so zdrojmi</a></p>
+</div></section>
+<section class="home-sit" aria-labelledby="home-sit-title"><div class="wrap">
+ <h2 id="home-sit-title">Čo práve riešite?</h2>
+ <div class="orbit-search-wrap">
+  <form id="search-form" class="orbit-search" role="search" autocomplete="off">
+   <Icon name="search"/>
+   <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="suggestions" aria-expanded="false" placeholder="Napríklad občiansky, auto, dieťa" aria-label="Hľadať na portáli" enterkeyhint="search" autocomplete="off"/>
+   <button type="submit" aria-label="Hľadať"><Icon name="arrow"/></button>
+  </form>
+  <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="Návrhy vyhľadávania"></div>
+ </div>
+ <div class="home-sit-grid">{situations.map(([label,hint,href])=><a href={href}>{label}<span>{hint}</span></a>)}</div>
+ <p class="home-all"><a href="/navody/">Všetky návody</a><a href="/kalkulacky/">Kalkulačky</a></p>
+</div></section>
 </main>
-<style>
-.home-answers{margin-bottom:40px}
-.home-answer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.home-answer{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line,#dce4ef);border-radius:16px;background:var(--surface,#fff);color:var(--ink);text-decoration:none}
-.home-answer:hover{border-color:var(--accent,#184bd4);text-decoration:none}
-.home-answer span{font-size:14px;color:var(--muted,#52647c)}
-.home-answer strong{font-size:clamp(24px,3vw,30px);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.home-answer small{font-size:13px;color:var(--accent,#184bd4);font-weight:650}
-.home-deadlines{padding:22px 24px;margin-bottom:48px}
-.home-deadlines h2{margin:0 0 12px}
-.home-deadlines ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
-.home-deadlines li strong{display:inline-block;min-width:110px;font-variant-numeric:tabular-nums}
-@media (max-width:900px){.home-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.home-answer-grid{grid-template-columns:1fr}}
-</style><script>
-import articles from '../data/search.json';
-import {searchPortal} from '../lib/search.mjs';
-const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const form=document.querySelector<HTMLFormElement>('#search-form')!;const input=document.querySelector<HTMLInputElement>('#search')!;const area=document.querySelector<HTMLElement>('#search-results')!;const results=document.querySelector<HTMLElement>('#results')!;const empty=document.querySelector<HTMLElement>('#no-results')!;
-const suggestions=document.querySelector<HTMLElement>('#suggestions')!;
-function matches(q:string){return searchPortal(articles,q).map(hit=>hit.item);}
-function suggest(){const q=input.value.trim();suggestions.replaceChildren();if(q.length<2){suggestions.classList.add('hidden');input.setAttribute('aria-expanded','false');return;}for(const a of matches(q).slice(0,6)){const link=document.createElement('a');link.href=a.url;link.setAttribute('role','option');link.textContent=a.title+' · '+a.category;suggestions.append(link);}suggestions.classList.toggle('hidden',!suggestions.children.length);input.setAttribute('aria-expanded',String(!!suggestions.children.length));}
-function search(query:string){const q=norm(query);suggestions.classList.add('hidden');input.setAttribute('aria-expanded','false');if(!q){area.classList.add('hidden');return;}const found=matches(q);area.classList.remove('hidden');results.replaceChildren();for(const a of found){const link=document.createElement('a');link.className='article';link.href=a.url;const tag=document.createElement('span');tag.className='tag';tag.textContent=a.category;const h=document.createElement('h3');h.textContent=a.title+' →';const p=document.createElement('p');p.className='muted';p.textContent=a.description;link.append(tag,h,p);results.append(link);}empty.classList.toggle('hidden',found.length>0);area.scrollIntoView({behavior:'smooth',block:'start'});}
-input.addEventListener('input',suggest);
-input.addEventListener('keydown',e=>{if(e.key==='Escape'){suggestions.classList.add('hidden');input.setAttribute('aria-expanded','false');}if(e.key==='ArrowDown'){const first=suggestions.querySelector<HTMLAnchorElement>('a');if(first){e.preventDefault();first.focus();}}});
-suggestions.addEventListener('keydown',e=>{const links=Array.from(suggestions.querySelectorAll<HTMLAnchorElement>('a'));const at=links.indexOf(document.activeElement as HTMLAnchorElement);if(e.key==='ArrowDown'){e.preventDefault();links[(at+1)%links.length]?.focus();}if(e.key==='ArrowUp'){e.preventDefault();if(at<=0)input.focus();else links[at-1].focus();}if(e.key==='Escape'){suggestions.classList.add('hidden');input.focus();}});
-document.addEventListener('click',e=>{if(!form.contains(e.target as Node)&&!suggestions.contains(e.target as Node)){suggestions.classList.add('hidden');input.setAttribute('aria-expanded','false');}});
-form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())window.location.href='/hladat/?q='+encodeURIComponent(input.value.trim());});
-</script></Base>
-
 <script>
-const fmt=(n:number,d=2)=>new Intl.NumberFormat('sk-SK',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
-async function api(url:string){const r=await fetch(url);if(!r.ok)throw Error(String(r.status));return r.json();}
-Promise.allSettled([api('/api/ecb-rates'),api('/api/ukazovatele')]).then(([a,b])=>{
-let ok=0;
-if(a.status==='fulfilled'&&Array.isArray(a.value.rates)){for(const code of ['CZK','USD']){const rate=a.value.rates.find((x:{currency:string})=>x.currency===code);if(rate&&Number.isFinite(rate.rate)){document.getElementById('live-'+code.toLowerCase())!.textContent=fmt(rate.rate,4);document.getElementById('live-'+code.toLowerCase()+'-date')!.textContent='Referenčný kurz '+rate.date;ok++;}}}
-if(b.status==='fulfilled'&&Array.isArray(b.value.indicators)){const p=b.value.indicators.find((x:{code:string})=>x.code==='SP.POP.TOTL');if(p&&Number.isFinite(p.value)){document.getElementById('live-population')!.textContent=fmt(p.value,0);document.getElementById('live-population-year')!.textContent='Údaj za rok '+p.year;ok++;}}
-document.getElementById('live-data-status')!.textContent=ok===3?'Kurzy ECB sú referenčné; počet obyvateľov je posledný dostupný ročný údaj.':ok?'Časť údajov momentálne nie je dostupná.':'Údaje sa momentálne nepodarilo načítať.';
-});
+import {searchPortal} from '../lib/search.mjs';
+import articles from '../data/search.json';
+const form=document.querySelector<HTMLFormElement>('#search-form')!;
+const input=document.querySelector<HTMLInputElement>('#search')!;
+const suggestions=document.querySelector<HTMLElement>('#suggestions')!;
+const close=()=>{suggestions.classList.add('hidden');input.setAttribute('aria-expanded','false');};
+function suggest(){
+ const q=input.value.trim();suggestions.replaceChildren();
+ if(q.length<2)return close();
+ for(const {item} of searchPortal(articles,q).slice(0,6)){const link=document.createElement('a');link.href=item.url;link.setAttribute('role','option');link.textContent=item.title;suggestions.append(link);}
+ const any=suggestions.children.length>0;
+ suggestions.classList.toggle('hidden',!any);input.setAttribute('aria-expanded',String(any));
+}
+input.addEventListener('input',suggest);
+input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowDown'){const first=suggestions.querySelector<HTMLAnchorElement>('a');if(first){e.preventDefault();first.focus();}}});
+suggestions.addEventListener('keydown',e=>{const links=Array.from(suggestions.querySelectorAll<HTMLAnchorElement>('a'));const at=links.indexOf(document.activeElement as HTMLAnchorElement);if(e.key==='ArrowDown'){e.preventDefault();links[(at+1)%links.length]?.focus();}if(e.key==='ArrowUp'){e.preventDefault();if(at<=0)input.focus();else links[at-1].focus();}if(e.key==='Escape'){close();input.focus();}});
+document.addEventListener('click',e=>{if(!form.contains(e.target as Node)&&!suggestions.contains(e.target as Node))close();});
+form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())window.location.href='/hladat/?q='+encodeURIComponent(input.value.trim());});
 </script>
+<style>
+.home-due:not(:has(:global(#due-reminders:not([hidden])))){display:none}
+.home-new,.home-sit{padding-block:clamp(44px,6vw,64px)}
+.home-new{background:#1f4fe6;color:#fff}
+h2{margin:0;font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:850;letter-spacing:-.035em;line-height:1.1}
+.home-new h2,.home-new a{color:#fff}
+.home-lead{color:#e6edff;margin:12px 0 0;font-size:1.05rem}
+.home-chg{list-style:none;margin:28px 0 0;padding:0}
+.home-chg li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2.4fr) 230px;gap:8px 22px;align-items:center;padding:15px 0;border-top:1px solid #ffffff4d}
+.home-chg a{font-size:1.1rem;font-weight:650;text-decoration:none}.home-chg a:hover{text-decoration:underline}
+.bar{position:relative;height:30px;border-radius:8px;background:#0d2f9e;overflow:hidden}
+.bar i,.bar u{position:absolute;inset:0 auto 0 0}.bar i{background:#fff}.bar u{width:100%;background:#0fd0e6}
+.sum{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sum b{font-size:1.3rem;font-weight:850;margin-left:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home-src{margin:22px 0 0}.home-src a,.home-all a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-underline-offset:3px}
+.orbit-search-wrap{max-width:660px;margin-top:22px}
+.home-sit-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:26px}
+.home-sit-grid a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-height:72px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:650;font-size:1.1rem}
+.home-sit-grid a span{color:var(--muted);font-size:1rem;font-weight:500;text-align:right}
+.home-sit-grid a:hover{border-color:var(--accent);color:var(--accent)}
+.home-all{display:flex;flex-wrap:wrap;gap:4px 28px;margin:18px 0 0}.home-all a{color:var(--accent)}
+@media(max-width:860px){.home-chg li{grid-template-columns:minmax(0,1fr) auto}.home-chg .bar{grid-row:2;grid-column:1/-1;height:18px}.home-sit-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.home-chg li{grid-template-columns:minmax(0,1fr)}.home-chg .bar{grid-row:auto}.sum{text-align:left;white-space:normal}.sum>*{white-space:nowrap}.home-sit-grid a{grid-template-columns:minmax(0,1fr);gap:2px;align-content:center}.home-sit-grid a span{text-align:left}}
+</style></Base>

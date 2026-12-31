@@ -1,0 +1,95 @@
+---
+// Homepage hero: one ring with three modes (wage split, year 2027, quiz). The SVG is rendered at build time;
+// the 3D version replaces it after the page has loaded, if the device has hardware WebGL.
+import { netWage, NET_WAGE_2027 } from '../lib/net-wage-2026.mjs';
+import { ringSvg } from '../lib/ring-svg.mjs';
+import { WAGE_COLORS as C, wageRing } from '../lib/home-ring.mjs';
+import { MINIMUM_WAGE } from '../lib/year-2027.mjs';
+const GROSS = 1500;
+const w = netWage({ gross: GROSS }, NET_WAGE_2027)!;
+const eur = (n: number, d = 2) => new Intl.NumberFormat('sk-SK', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n) + ' €';
+const hex = (c: number) => '#' + c.toString(16).padStart(6, '0');
+const ring = wageRing(w);
+const rows = [['net', 'Na účet', w.net], ['social', 'Sociálne poistenie', w.social], ['health', 'Zdravotné poistenie', w.health], ['tax', 'Daň', w.tax]] as const;
+const tabs = [['pay', 'Výplata'], ['year', 'Rok 2027'], ['quiz', 'Kvíz']];
+---
+<section class="vr" id="prstenec" data-mode="pay" aria-label="Výplata, termíny a kvíz">
+  <div class="wrap vr-in">
+    <div class="vr-text">
+      <h1>Koľko vám z výplaty naozaj zostane</h1>
+      <div class="vr-tabs" role="tablist" aria-label="Čo má prstenec ukázať">
+        {tabs.map(([id, label], i) => <button type="button" role="tab" id={'vr-t-' + id} data-tab={id} aria-controls={'vr-p-' + id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{label}</button>)}
+      </div>
+      <div class="vr-pane" id="vr-p-pay" role="tabpanel" aria-labelledby="vr-t-pay">
+        <div class="vr-gross"><label for="vr-gross">Hrubá mzda mesačne</label><output id="vr-gross-out" for="vr-gross">{eur(GROSS, 0)}</output></div>
+        <input type="range" id="vr-gross" min={MINIMUM_WAGE[2027]} max="5000" step="4" value={GROSS} />
+        <div class="vr-years" role="group" aria-label="Rok"><button type="button" data-year="2026" aria-pressed="false">2026</button><button type="button" data-year="2027" aria-pressed="true">2027</button></div>
+        <dl class="vr-rows">{rows.map(([id, label, value]) => <div><dt><i style={`background:${hex(C[id])}`}></i>{label}</dt><dd id={'vr-' + id}>{eur(value)}</dd></div>)}</dl>
+        <p class="vr-gain" id="vr-gain">Pri rovnakej hrubej mzde vám v roku 2027 zostane o <b>3,69 €</b> mesačne viac ako v roku 2026.</p>
+        <p class="vr-more"><a href="/kalkulacky/cista-mzda/">Podrobný výpočet a zdroje</a></p>
+      </div>
+      <div class="vr-pane" id="vr-p-year" role="tabpanel" aria-labelledby="vr-t-year" hidden>
+        <p class="vr-lead">Vysunuté mesiace majú termín, ktorý sa neoplatí zmeškať.</p>
+        <div class="vr-month"><button type="button" id="vr-prev" aria-label="Predchádzajúci mesiac">‹</button><h2 id="vr-month" aria-live="polite">Február</h2><button type="button" id="vr-next" aria-label="Ďalší mesiac">›</button></div>
+        <ul class="vr-tasks" id="vr-tasks"></ul>
+        <p class="vr-more"><a href="/terminy-2027.ics" download>Pridať termíny do kalendára v telefóne</a></p>
+      </div>
+      <div class="vr-pane" id="vr-p-quiz" role="tabpanel" aria-labelledby="vr-t-quiz" hidden><div id="vr-quiz"></div></div>
+    </div>
+    <div class="vr-stage" id="vr-stage">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g id="vr-svg" set:html={ringSvg(ring.parts, ring.start)} /></svg>
+      <div class="vr-mid" aria-hidden="true"><b id="vr-mid-1">{eur(w.net)}</b><span id="vr-mid-2">čistá mzda</span></div>
+    </div>
+  </div>
+</section>
+<script>
+import '../lib/home-ring-ui.mjs';
+</script>
+<style is:global>
+.vr{background:radial-gradient(ellipse 60% 70% at 72% 42%,#14337f 0,#0a1737 48%,#060c1c 100%);color:#eef3ff;overflow:clip}
+.vr .vr-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:24px;align-items:start;padding-block:30px 38px}
+.vr-text{display:grid;min-width:0}
+.vr .vr-tabs{order:-1;display:flex;flex-wrap:wrap;gap:6px;background:#0c1836;border-radius:14px;padding:5px;margin-bottom:26px;justify-self:start;max-width:100%}
+.vr button{font:inherit;color:inherit;cursor:pointer;box-shadow:none}
+.vr-tabs button{border:0;background:none;border-radius:10px;min-height:44px;padding:0 18px;font-weight:650;color:#c3d0ee}
+.vr-tabs button[aria-selected=true]{background:#245bff;color:#fff}
+.vr :focus-visible{outline:3px solid #35d6e8;outline-offset:3px}
+.vr h1{margin:0;color:#fff;font-size:clamp(2.1rem,4.4vw,3.35rem);font-weight:850;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+.vr p{margin:0}.vr a{color:#a9c5ff;text-decoration:underline;text-underline-offset:3px}
+.vr-pane[hidden]{display:none!important}.vr-pane{min-height:430px}
+.vr-lead{color:#c3d0ee;margin-top:14px!important}
+.vr-gross{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin-top:26px;font-weight:650}
+.vr-gross output{font-size:1.9rem;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.vr input[type=range]{display:block;width:100%;height:44px;margin:2px 0 6px;accent-color:#3f76ff}
+.vr-years{display:flex;gap:6px;margin-bottom:14px}
+.vr-years button{border:1px solid #4a63ac;background:none;border-radius:10px;min-height:44px;padding:0 14px;font-weight:650}
+.vr-years button[aria-pressed=true]{background:#e6edff;color:#0a1737;border-color:#e6edff}
+.vr-rows{margin:0}.vr-rows div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #243768}
+.vr-rows dt{display:flex;align-items:center;gap:12px}.vr-rows i{flex:none;width:14px;height:14px;border-radius:4px}
+.vr-rows dd{margin:0;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vr .vr-gain{margin-top:12px;font-size:1.05rem}.vr-gain b{color:#7fe9f4}.vr .vr-more{margin-top:12px}.vr-more a{display:inline-flex;align-items:center;min-height:32px}
+.vr-month{display:flex;align-items:center;gap:12px;margin-top:22px}
+.vr .vr-month h2{flex:1;margin:0;color:#fff;font-size:1.75rem;font-weight:850;letter-spacing:-.03em}
+.vr-month button{width:46px;height:46px;border-radius:12px;border:1px solid #4a63ac;background:#0c1836;font-size:1.3rem;line-height:1}
+.vr-tasks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.vr-tasks li{position:relative;padding-left:20px}.vr-tasks li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:3px;background:#5f8dff}
+.vr .vr-tasks a{color:#d8e2f8;text-decoration-color:#5a74bb}.vr-tasks .due{font-size:1.2rem;font-weight:650;line-height:1.35}.vr .vr-tasks .due a{color:#fff}.vr-tasks .due::before{background:#ff7a59}
+.vr-q{font-size:1.45rem;font-weight:750;letter-spacing:-.02em;line-height:1.25;margin-top:20px!important;min-height:2.5em}
+.vr-opts{display:grid;gap:10px;margin-top:16px}
+.vr-opts button{text-align:left;min-height:54px;padding:8px 18px;border-radius:14px;border:1px solid #4a63ac;background:#0c1836;font-weight:650;font-size:1.08rem;font-variant-numeric:tabular-nums}
+.vr-opts button:hover:enabled{border-color:#8fb0ff;filter:none}.vr-opts button:disabled{color:#fff;cursor:default;opacity:1}
+.vr-opts .ok{background:#0b6876;border-color:#35d6e8}.vr-opts .bad{background:#5a2433;border-color:#ff7a8c}
+.vr .vr-why{margin-top:14px;color:#d3def6}
+.vr .vr-next{background:#245bff;color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 22px;font-weight:700;margin-top:12px}
+.vr-stage{position:relative;height:min(600px,72vh);min-height:470px;min-width:0}
+.vr-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y;animation:vr-in .5s both}
+@keyframes vr-in{from{opacity:0}}
+.vr-stage svg{position:absolute;inset:0;margin:auto;width:min(100%,520px);height:100%}
+.vr-stage svg text{fill:#fff;font:700 17px Inter,system-ui,sans-serif;text-anchor:middle}
+.vr-stage.is-3d svg{display:none}
+.vr-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;text-shadow:0 2px 18px #040a1a}
+.vr-mid b{font-size:clamp(25px,3.1vw,40px);font-weight:850;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.vr-mid span{font-size:15px;color:#d0dcf8;margin-top:4px}
+@media(max-width:860px){.vr .vr-in{grid-template-columns:minmax(0,1fr);gap:6px;padding-block:4px 32px}.vr-stage{order:-1;height:330px;min-height:0;margin-inline:-14px}.vr-pane{min-height:0}.vr .vr-tabs{width:100%;margin-bottom:20px}.vr-tabs button{flex:1 1 auto;padding:0 8px}.vr[data-mode=quiz] .vr-stage{height:236px}.vr[data-mode=quiz] h1{font-size:1.7rem}.vr-q{font-size:1.3rem;margin-top:12px!important;min-height:0}}
+@media(prefers-reduced-motion:reduce){.vr-stage canvas{animation:none}}
+</style>

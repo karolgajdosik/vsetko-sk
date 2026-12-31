@@ -51,7 +51,7 @@ test('mobile navigation provides five direct functional section links',()=>{
  const source=read('src/layouts/Base.astro') + read('src/components/SiteHeader.astro');
  assert.match(source,/class="mobile-bottom-nav"/);
  assert.match(source,/class="mobile-quick-actions"/);
- for(const href of ['/cisla-2026/','/kalkulacky/','/ai/','/navody/','/moje-centrum/'])assert.ok(source.includes('href="'+href+'"'));
+ for(const href of ['/cisla-2027/','/kalkulacky/','/ai/','/navody/','/moje-centrum/'])assert.ok(source.includes('href="'+href+'"'));
  const css=read('public/site.css');
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(css,/\.mobile-bottom-nav/);

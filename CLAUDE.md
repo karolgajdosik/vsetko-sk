@@ -10,7 +10,7 @@ Tento súbor je pre každého, kto na projekte pracuje (Claude aj ľudí). Ak je
 ## Stack
 
 - Astro 5, statický výstup, `site: https://vsetko24.sk`, `trailingSlash: 'always'` (všetky interné odkazy končia `/`).
-- Node.js 22. Jediná závislosť je `astro`; nepridávaj nové npm balíky bez dôvodu a bez súhlasu vlastníka. Repozitár zatiaľ nemá `package-lock.json`; lokálne vygenerovaný lockfile nekomituj bez dohody.
+- Node.js 22. Závislosti sú `astro` a `three` (len 3D prstenec na úvode, načíta sa až po stránke; schválené 30. 12. 2026); nepridávaj nové npm balíky bez dôvodu a bez súhlasu vlastníka. Repozitár zatiaľ nemá `package-lock.json`; lokálne vygenerovaný lockfile nekomituj bez dohody.
 - Cloudflare Pages + Pages Functions (`functions/api/*.js`). Žiadna databáza, žiadne platené API.
 - Bez frameworkov na frontende: Astro komponenty a čisté `.mjs` moduly v `src/lib/`.
 
@@ -52,6 +52,8 @@ Pri úprave konkrétnej oblasti stačí počas práce spúšťať len príslušn
 ## Dizajn
 
 - Aktuálny vizuál je V10 (Graphite & Electric Blue). Všetky spoločné štýly sú v jednom súbore `public/site.css`: najprv základ, potom sekcia V10 (bývalý `design-v10.css`).
+- Všetky podstránky majú spoločnú tmavú hlavičku s 3D prstencom podľa témy: skladá ju `src/lib/page-hero.mjs` v `Base.astro` z drobčekov, `h1` a prvého odseku, na stránkach sa nerobí nič navyše. Obrázky sú `public/images/ring-*.webp`, štýly v sekcii V13 v `site.css`.
+- Obsah sa prispôsobuje aj širokým monitorom (sekcia V14 v `site.css`): od 1 400 px ide obsah na 92 % okna (najviac 2 240 px), od 1 700 px sa panely skladajú do dvoch stĺpcov a text drží najviac 86 znakov v riadku. Kontroluj 1 920, 2 370 a 2 560 px.
 - Pri zmene CSS zvýš verziu v `?v=` v `src/layouts/Base.astro`, inak PWA a cache podržia starý súbor.
 - Kontroluj mobil (360 px a 390 px), svetlú aj tmavú tému a Safari.
 

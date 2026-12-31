@@ -25,6 +25,9 @@ export function parentalAllowance({ year = 2026, hadMaternity = false, children 
 
 /* ---------- PN: náhrada príjmu a nemocenské pre zamestnanca, PN vzniknutá od 1. 1. 2026 ---------- */
 export const SICKNESS_2026 = Object.freeze({ maxDailyBase: 100.2083, employerDays: 14, lowRateDays: 3, lowRate: 0.25, rate: 0.55 });
+// PN vzniknutá v roku 2027: mení sa len maximálny denný vymeriavací základ (socpoist.sk/Zmeny2027, overené 30. 12. 2026).
+export const SICKNESS_2027 = Object.freeze({ ...SICKNESS_2026, maxDailyBase: 106.5206 });
+export const SICKNESS = Object.freeze({ 2026: SICKNESS_2026, 2027: SICKNESS_2027 });
 
 export function sicknessBenefit({ monthlyGross, days }, p = SICKNESS_2026) {
   if (!Number.isFinite(monthlyGross) || monthlyGross < 0 || !Number.isInteger(days) || days < 1 || days > 366) return null;
