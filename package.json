@@ -17,6 +17,6 @@
   },
   "dependencies": {
     "astro": "^5.0.0",
-    "three": "0.160.0"
+    "three": "0.188.0"
   }
 }
